@@ -268,4 +268,5 @@ The supporting guides are in Chinese.
   <a href="https://github.com/kaijuTAT" title="@kaijuTAT"><img src="docs/media/contributors/kaijuTAT.svg" width="64" height="64" alt="@kaijuTAT"></a>
   <a href="https://github.com/MakerWang0629" title="@MakerWang0629"><img src="docs/media/contributors/MakerWang0629.svg" width="64" height="64" alt="@MakerWang0629"></a>
   <a href="https://github.com/Tongshiyan" title="@Tongshiyan"><img src="docs/media/contributors/Tongshiyan.svg" width="64" height="64" alt="@Tongshiyan"></a>
+  <a href="https://github.com/usernamevvvy" title="@usernamevvvy"><img src="docs/media/contributors/usernamevvvy.svg" width="64" height="64" alt="@usernamevvvy"></a>
 </p>
