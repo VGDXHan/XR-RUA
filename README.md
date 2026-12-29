@@ -18,7 +18,8 @@
 
 <p align="center">
   <a href="#demos">实机演示</a> ·
-  <a href="#features">执行对比</a> ·
+  <a href="#features">项目对比</a> ·
+  <a href="#timing">真机时序</a> ·
   <a href="#architecture">系统架构</a> ·
   <a href="#setup">配置速查</a> ·
   <a href="#quickstart">快速开始</a> ·
@@ -53,13 +54,42 @@
 
 <a id="features"></a>
 
-## ⚡ Fast-RUA 与 XR-RUA 的执行对比
+## ⚡ PEAR、OpenRUA、Fast-RUA 与 XR-RUA
 
-**机械臂还在动，模型能做什么？** 左侧以 [Fast-RUA](https://roboterax.github.io/Fast-RUA/) 的同步调用为例，模型提交整段代码，等执行结果返回后再开始下一轮。右侧的 XR-RUA 可以边生成边执行，运动期间持续更新三维场景，条件允许时提前起草下一步。
+**机械臂还在动，模型能做什么？** XR-RUA 在运动中持续更新三维场景，允许两臂独立接收动作。满足条件时，模型还能提前起草下一步。用户中途改口，系统就按最新观测重新规划。
 
 <p align="center">
-  <a href="docs/media/xr-rua-comparison.zh.svg"><img src="docs/media/xr-rua-comparison.zh.svg" width="100%" alt="Fast-RUA 同步示例中推理与执行交替进行。XR-RUA 让代码生成和动作执行重叠，持续跟踪目标，双臂异步规划，收到新指令后按实测状态重规划。"></a>
+  <a href="docs/media/xr-rua-comparison.zh.svg"><img src="docs/media/xr-rua-comparison.zh.svg" width="100%" alt="PEAR 预测位姿增量，OpenRUA 通过 ROS 2 编程，Fast-RUA 调用 Python 工具。XR-RUA 逐句调度，结合实时感知、提前推理和双臂异步执行。"></a>
 </p>
+
+各项目的典型流程见 [PEAR 论文](https://arxiv.org/abs/2611.18562) · [OpenRUA](https://github.com/terminalworld/OpenRUA) · [Fast-RUA](https://roboterax.github.io/Fast-RUA/) · [XR-RUA 执行器](x1_rua/agent/executor.py)。
+
+<a id="timing"></a>
+
+## ⏱️ 真机时序对比 · 推理与动作怎样并行？
+
+在早期 GLM 仿真完成的 34 次任务中，双臂同时等待模型的时间占比中位数为 **27%**。下面用两次 X1 真机运行的三个片段，展示 XR-RUA 如何让原本需要排队的工作同时进行。
+
+<p align="center">
+  <a href="docs/media/xr-rua-timing.zh.svg"><img src="docs/media/xr-rua-timing.zh.svg" width="100%" alt="同一组片段串行重排与 XR-RUA 真机时序对照。抓取调用提前 493 ms，3.012 s 的草稿生成全过程与当前动作重叠，左右臂指令窗口重叠 564 ms。"></a>
+</p>
+
+**读图方法**　左侧把同一组片段按先后顺序重排，右侧保留真机日志时序，橙色表示重叠。各行独立计时。三项数据衡量的是不同事件，不能相加，也不能据此推算相对其他项目的端到端提速。
+
+<details>
+<summary>查看 A1、B1 真机事件时间戳和计算方法</summary>
+
+时间以各次运行开始为零点，单位为秒。A1 和 B1 是两次独立运行，表中列出控制日志里的关键事件。
+
+| 片段 | 事件时间戳（秒） | 计算结果 |
+| --- | --- | --- |
+| A1 · 第 3 轮 | `23.441579` 开始调用右臂 `grasp`，`23.934698` 模型结束生成，`24.373571` 下发右臂首条指令 | 抓取调用比生成结束早 **493 ms**。实际下发指令在生成结束后。 |
+| A1 · 第 3 至 4 轮 | `23.939758` 开始起草第 4 轮，`26.951854` 草稿生成完毕，`31.323536` 第 3 轮等待结束，`31.330064` 采用草稿 | 草稿生成耗时 **3.012 s**，全部落在第 3 轮执行期间。 |
+| B1 · 第 2 至 4 轮 | `19.922097` 左臂提交抓罐末段轨迹，`20.634685` 右臂下发首条提杯指令，`21.198488` 左臂轨迹返回，`21.462838` 右臂轨迹返回 | 从右臂首条指令到左臂返回，指令窗口重叠 **564 ms**。 |
+
+第一行从 A1 的第 23 秒截取，第三行从 B1 的第 20 秒截取。图中记录的是调用和控制事件，未用外部传感器测量机械臂的实际运动时间。
+
+</details>
 
 > **真机回看**　用户把雪碧换成可乐时，观察右手的杯子。X1 保持右手持杯，左手放回雪碧再拿可乐。[▶ 查看中途改指令的原速视频（1:52）](docs/demos/2/RUA-合剪.mp4)
 
@@ -68,7 +98,7 @@
 
 - **什么时候能先执行？** [流式执行器](x1_rua/agent/executor.py)可以先提交完整的顶层表达式和赋值。循环和条件分支等待整轮回复结束，带监测的调用等待参数齐全。
 - **提前生成的代码会直接驱动机械臂吗？** [后台推理](x1_rua/agent/lookahead.py)只生成草稿。当前同步动作正常返回、上下文和场景通过复核后，前台才会采用草稿。
-- **两臂何时同步？** [左右臂独立排队](#moveit-2-双臂异步规划)，[轨迹协调器](x1_rua/station/coordinator.py)按统一时钟检查冲突。倾倒前，两臂都要到达准备位。
+- **两臂何时同步？** [左右臂独立排队](#moveit-2-双臂异步规划)，[轨迹协调器](x1_rua/station/coordinator.py)以 50 Hz 为目标频率协调下发，并检查轨迹冲突。倾倒前，两臂都要到达准备位。
 - **执行中如何改指令？** [会话管理器](x1_rua/agent/session.py)中断当前轮次，模型结合[最新场景](x1_rua/station/scene.py)重新决策，再[按需读取技能](#为垂类任务添加技能)。
 
 </details>

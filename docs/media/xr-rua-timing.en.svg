@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="626" viewBox="0 0 1440 626" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Illustrative serial replay and XR-RUA hardware event timelines</title>
+<rect x="0" y="0" width="1440" height="626" rx="16" fill="#faf7ef"/>
+<path d="M0 72V16Q0 0 16 0H1424Q1440 0 1440 16V72Z" fill="#203849"/>
+<path d="M744 0H1424Q1440 0 1440 16V72H744Z" fill="#165e8c"/>
+<defs><pattern id="wait" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="10" height="10" fill="#e5eaed"/><path d="M0 0V10" stroke="#c2cfd7" stroke-width="3"/></pattern></defs>
+<text x="147" y="46" font-size="27" font-weight="700" text-anchor="middle" fill="white">Mechanism</text>
+<text x="518" y="46" font-size="27" font-weight="700" text-anchor="middle" fill="white">Serial order · illustration</text>
+<text x="969" y="46" font-size="27" font-weight="700" text-anchor="middle" fill="white">XR-RUA · hardware log</text>
+<text x="1327" y="46" font-size="27" font-weight="700" text-anchor="middle" fill="white">Measured</text>
+<path d="M293 86v130" stroke="#d7d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M744 86v130" stroke="#d7d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1195 86v130" stroke="#d7d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="141" font-size="26" font-weight="700" text-anchor="start" fill="#165e8c">Stream execution</text>
+<text x="25" y="180" font-size="23" font-weight="500" text-anchor="start" fill="#526979">A1 · Turn 3</text>
+<text x="1317" y="149" font-size="40" font-weight="700" text-anchor="middle" fill="#0b6a5b">493 ms</text>
+<text x="1317" y="184" font-size="22" font-weight="500" text-anchor="middle" fill="#526979">Grasp call lead</text>
+<path d="M315 118h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M315 184h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M518.79 141v17m-6 -6 6 6 6 -6" stroke="#526979" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="315" y="162" width="201.79" height="44" rx="5" fill="url(#wait)"/>
+<text x="415.9" y="192" font-size="20" font-weight="500" text-anchor="middle" fill="#526979">Wait for code</text>
+<rect x="315" y="96" width="203.79" height="44" rx="5" fill="#165e8c"/>
+<text x="416.9" y="126" font-size="21" font-weight="700" text-anchor="middle" fill="white">Write code</text>
+<rect x="518.79" y="162" width="203.21" height="44" rx="5" fill="#0b6a5b"/>
+<text x="620.4" y="192" font-size="20" font-weight="700" text-anchor="middle" fill="white">Plan grasp</text>
+<path d="M766 118h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M766 184h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<rect x="862.28" y="86" width="107.52" height="130" rx="2" fill="#f9d19a"/>
+<path d="M862.28 86v130" stroke="#bd6216" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+<path d="M969.79 86v130" stroke="#bd6216" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+<rect x="766" y="96" width="203.79" height="44" rx="5" fill="#165e8c"/>
+<text x="867.9" y="126" font-size="21" font-weight="700" text-anchor="middle" fill="white">Write code</text>
+<rect x="862.28" y="162" width="203.21" height="44" rx="5" fill="#0b6a5b"/>
+<text x="963.88" y="192" font-size="20" font-weight="700" text-anchor="middle" fill="white">Plan grasp</text>
+<path d="M0 230H1440" stroke="#d7d6cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M293 244v130" stroke="#d7d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M744 244v130" stroke="#d7d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1195 244v130" stroke="#d7d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="299" font-size="26" font-weight="700" text-anchor="start" fill="#165e8c">Lookahead</text>
+<text x="25" y="338" font-size="23" font-weight="500" text-anchor="start" fill="#526979">A1 · Turns 3–4</text>
+<text x="1317" y="307" font-size="40" font-weight="700" text-anchor="middle" fill="#0b6a5b">3.012 s</text>
+<text x="1317" y="342" font-size="22" font-weight="500" text-anchor="middle" fill="#526979">Draft duration</text>
+<path d="M315 276h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M315 342h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M604.08 299v17m-6 -6 6 6 6 -6" stroke="#526979" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="315" y="320" width="287.08" height="44" rx="5" fill="url(#wait)"/>
+<text x="458.54" y="350" font-size="20" font-weight="500" text-anchor="middle" fill="#526979">Wait for grasp</text>
+<rect x="315" y="254" width="289.08" height="44" rx="5" fill="#0b6a5b"/>
+<text x="459.54" y="284" font-size="21" font-weight="700" text-anchor="middle" fill="white">Grasp with both arms</text>
+<rect x="604.08" y="320" width="117.92" height="44" rx="5" fill="#165e8c"/>
+<text x="663.04" y="350" font-size="20" font-weight="700" text-anchor="middle" fill="white">Draft</text>
+<path d="M766 276h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M766 342h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<rect x="766.0" y="244" width="117.92" height="130" rx="2" fill="#f9d19a"/>
+<path d="M766.00 244v130" stroke="#bd6216" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+<path d="M883.92 244v130" stroke="#bd6216" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+<rect x="885.92" y="320" width="169.41" height="44" rx="5" fill="#d9e5ed"/>
+<text x="970.63" y="350" font-size="20" font-weight="500" text-anchor="middle" fill="#526979">Wait for check</text>
+<rect x="766" y="254" width="289.08" height="44" rx="5" fill="#0b6a5b"/>
+<text x="910.54" y="284" font-size="21" font-weight="700" text-anchor="middle" fill="white">Grasp with both arms</text>
+<rect x="766.0" y="320" width="117.92" height="44" rx="5" fill="#165e8c"/>
+<text x="824.96" y="350" font-size="20" font-weight="700" text-anchor="middle" fill="white">Draft</text>
+<path d="M0 388H1440" stroke="#d7d6cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M293 402v130" stroke="#d7d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M744 402v130" stroke="#d7d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1195 402v130" stroke="#d7d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="457" font-size="26" font-weight="700" text-anchor="start" fill="#165e8c">Across turns</text>
+<text x="25" y="496" font-size="23" font-weight="500" text-anchor="start" fill="#526979">B1 · Turns 2–4</text>
+<text x="1317" y="465" font-size="40" font-weight="700" text-anchor="middle" fill="#0b6a5b">564 ms</text>
+<text x="1317" y="500" font-size="22" font-weight="500" text-anchor="middle" fill="#526979">Command overlap</text>
+<path d="M315 434h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M315 500h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M555.69 457v17m-6 -6 6 6 6 -6" stroke="#526979" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="315" y="478" width="238.69" height="44" rx="5" fill="url(#wait)"/>
+<text x="434.34" y="508" font-size="20" font-weight="500" text-anchor="middle" fill="#526979">Wait for left arm</text>
+<rect x="315" y="412" width="240.69" height="44" rx="5" fill="#0b6a5b"/>
+<text x="435.34" y="442" font-size="21" font-weight="700" text-anchor="middle" fill="white">Grasp can · L</text>
+<rect x="555.69" y="478" width="166.31" height="44" rx="5" fill="#0b6a5b"/>
+<text x="638.84" y="508" font-size="20" font-weight="700" text-anchor="middle" fill="white">Lift cup · R</text>
+<path d="M766 434h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M766 500h407" stroke="#99adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<rect x="893.46" y="402" width="113.23" height="130" rx="2" fill="#f9d19a"/>
+<path d="M893.46 402v130" stroke="#bd6216" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+<path d="M1006.69 402v130" stroke="#bd6216" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+<rect x="766" y="412" width="240.69" height="44" rx="5" fill="#0b6a5b"/>
+<text x="886.34" y="442" font-size="21" font-weight="700" text-anchor="middle" fill="white">Grasp can · L</text>
+<rect x="893.46" y="478" width="166.31" height="44" rx="5" fill="#0b6a5b"/>
+<text x="976.62" y="508" font-size="20" font-weight="700" text-anchor="middle" fill="white">Lift cup · R</text>
+<path d="M0 546H1440" stroke="#d7d6cb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="577" width="30" height="18" rx="3" fill="#165e8c"/>
+<text x="65" y="594" font-size="22" font-weight="500" text-anchor="start" fill="#526979">Model</text>
+<rect x="190" y="577" width="30" height="18" rx="3" fill="#0b6a5b"/>
+<text x="231" y="594" font-size="22" font-weight="500" text-anchor="start" fill="#526979">Action</text>
+<rect x="417" y="577" width="30" height="18" rx="3" fill="url(#wait)"/>
+<text x="458" y="594" font-size="22" font-weight="500" text-anchor="start" fill="#526979">Waiting</text>
+<rect x="590" y="577" width="30" height="18" rx="3" fill="#f9c781"/>
+<text x="631" y="594" font-size="22" font-weight="500" text-anchor="start" fill="#526979">Overlap</text>
+<text x="1415" y="594" font-size="20" font-weight="500" text-anchor="end" fill="#526979">Scale varies by row. Overlap does not measure end-to-end speedup.</text>
+</svg>

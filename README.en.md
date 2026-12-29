@@ -19,6 +19,7 @@
 <p align="center">
   <a href="#demos">Demos</a> ·
   <a href="#features">Comparison</a> ·
+  <a href="#timing">Timing</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#setup">Requirements</a> ·
   <a href="#quickstart">Quickstart</a> ·
@@ -53,13 +54,42 @@ Each arm can start its grasp independently. To pour, both arms first reach their
 
 <a id="features"></a>
 
-## ⚡ Fast-RUA vs. XR-RUA in motion
+## ⚡ PEAR, OpenRUA, Fast-RUA and XR-RUA
 
-**What can the model do while the arms are moving?** In the synchronous [Fast-RUA](https://roboterax.github.io/Fast-RUA/) example on the left, the model submits a block of code and waits for its result before the next turn. On the right, XR-RUA can start executing as code streams in, update the 3D scene during motion, and draft the next step when conditions allow.
+**What can the model do while the arms are moving?** XR-RUA updates the 3D scene during motion and schedules each arm independently. During eligible motions, the model can draft the next step. If the user changes the order, the agent replans from fresh observations.
 
 <p align="center">
-  <a href="docs/media/xr-rua-comparison.en.svg"><img src="docs/media/xr-rua-comparison.en.svg" width="100%" alt="The synchronous Fast-RUA example alternates generation and execution. XR-RUA overlaps them, tracks objects continuously, plans each arm independently, and replans from live feedback when interrupted."></a>
+  <a href="docs/media/xr-rua-comparison.en.svg"><img src="docs/media/xr-rua-comparison.en.svg" width="100%" alt="PEAR predicts pose deltas, OpenRUA writes ROS 2 programs, and Fast-RUA calls Python tools. XR-RUA combines statement streaming, live tracking, lookahead and independent arm schedules."></a>
 </p>
+
+For the workflows shown above, see [PEAR](https://arxiv.org/abs/2611.18562), [OpenRUA](https://github.com/terminalworld/OpenRUA), [Fast-RUA](https://roboterax.github.io/Fast-RUA/) and the [XR-RUA executor](x1_rua/agent/executor.py).
+
+<a id="timing"></a>
+
+## ⏱️ When do inference and motion overlap on the X1?
+
+Across 34 completed runs in early GLM simulations, the median share of task time both arms spent waiting for the model was **27%**. Three excerpts from two X1 hardware runs show where XR-RUA can overlap work.
+
+<p align="center">
+  <a href="docs/media/xr-rua-timing.en.svg"><img src="docs/media/xr-rua-timing.en.svg" width="100%" alt="Serial illustration and XR-RUA hardware events. A grasp call started 493 ms early, drafting took 3.012 s during execution, and arm command windows overlapped by 564 ms."></a>
+</p>
+
+**Reading the chart.** The left column arranges the same intervals in sequence. The right preserves their logged timing, with overlaps in orange. Each row has its own scale. These intervals cannot be added together or used to infer end-to-end speedups over other projects.
+
+<details>
+<summary>Inspect event times and calculations for hardware runs A1 and B1</summary>
+
+Times are in seconds from the start of each run. A1 and B1 are independent recordings.
+
+| Excerpt | Logged events (seconds) | Measurement |
+| --- | --- | --- |
+| A1 · Turn 3 | `23.441579` right-arm `grasp` call starts, `23.934698` generation ends, `24.373571` first right-arm command sent | The call started **493 ms** before generation ended. The first command went out afterward. |
+| A1 · Turns 3–4 | `23.939758` turn 4 draft starts, `26.951854` draft ready, `31.323536` turn 3 wait completes, `31.330064` draft adopted | All **3.012 s** of drafting fell within turn 3 execution. |
+| B1 · Turns 2–4 | `19.922097` left arm submits final grasp segment, `20.634685` first right-arm lift command, `21.198488` left trajectory returns, `21.462838` right trajectory returns | The interval from the first right-arm command to the left trajectory returning was **564 ms**. |
+
+The first row starts at 23 s in A1 and the third at 20 s in B1. The measurements come from software and controller events. Physical motion was not independently timed.
+
+</details>
 
 > **Watch the right hand.** When the user changes the order from Sprite to Coke, the X1 keeps hold of the cup while its left arm returns the Sprite and picks up a Coke. [▶ Watch the switch at normal speed (1:52)](docs/demos/2/RUA-合剪.mp4)
 
@@ -68,7 +98,7 @@ Each arm can start its grasp independently. To pour, both arms first reach their
 
 - **What can run early?** The [streaming executor](x1_rua/agent/executor.py) can submit complete top-level expressions and assignments. Loops and branches wait for the full response. Monitored calls require all arguments first.
 - **Can a draft move the arms?** [Lookahead](x1_rua/agent/lookahead.py) only drafts code. The foreground turn can use it after the synchronous motion succeeds and the context and scene checks pass.
-- **When do the arms synchronize?** [Each arm has its own queue](#two-arms-one-scene). The [coordinator](x1_rua/station/coordinator.py) checks both trajectories on a shared clock. A pour waits for both arms to reach their ready poses.
+- **When do the arms synchronize?** [Each arm has its own queue](#two-arms-one-scene). The [coordinator](x1_rua/station/coordinator.py) checks both trajectories for conflicts and targets 50 Hz dispatch. A pour waits for both arms to reach their ready poses.
 - **What happens when the user changes the order?** The [session manager](x1_rua/agent/session.py) interrupts the turn. The agent checks the [latest scene](x1_rua/station/scene.py), replans, and [loads skills as needed](#adding-domain-specific-skills).
 
 </details>

@@ -1,102 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="622" viewBox="0 0 1440 622" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" role="img" aria-labelledby="title">
-<title id="title">Fast-RUA 同步调用示例与 XR-RUA 全双工执行对比</title>
-<rect x="0" y="0" width="1440" height="622" rx="16" fill="#faf7ef"/>
-<rect x="712" y="70" width="728" height="494" rx="0" fill="#e4f2fa"/>
-<rect x="0" y="0" width="1440" height="60" rx="16" fill="#203849"/>
-<rect x="0" y="38" width="1440" height="32" rx="0" fill="#203849"/>
-<path d="M712 0H1424Q1440 0 1440 16V70H712Z" fill="#165e8c"/>
-<text x="89" y="45" font-size="26" font-weight="700" text-anchor="middle" fill="white">对比维度</text>
-<text x="204" y="46" font-size="33" font-weight="700" text-anchor="start" fill="white">Fast-RUA</text>
-<text x="390" y="44" font-size="24" font-weight="500" text-anchor="start" fill="#e0e9ed">整段提交 · 同步示例</text>
-<text x="739" y="46" font-size="33" font-weight="700" text-anchor="start" fill="white">XR-RUA</text>
-<text x="902" y="44" font-size="24" font-weight="500" text-anchor="start" fill="#e2f4ff">逐句调度 · 全双工交互</text>
-<path d="M178 15V55" stroke="#607583" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M178 70V564" stroke="#d6d7ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M0 240H1440" stroke="#d6d7ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M0 348H1440" stroke="#d6d7ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M0 456H1440" stroke="#d6d7ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M0 564H1440" stroke="#d6d7ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="89" y="148" font-size="26" font-weight="700" text-anchor="middle" fill="#203849">执行时序</text>
-<text x="89" y="181" font-size="21" font-weight="500" text-anchor="middle" fill="#526979">时间推进</text>
-<path d="M74 201h30m-9 -9 9 9-9 9" stroke="#526979" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="89" y="303" font-size="26" font-weight="700" text-anchor="middle" fill="#203849">场景感知</text>
-<text x="89" y="411" font-size="26" font-weight="700" text-anchor="middle" fill="#203849">运动规划</text>
-<text x="89" y="519" font-size="26" font-weight="700" text-anchor="middle" fill="#203849">执行反馈</text>
-<text x="199" y="132" font-size="22" font-weight="600" text-anchor="start" fill="#526979">模型</text>
-<path d="M279 124H690" stroke="#92a8b5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 6"/>
-<text x="199" y="194" font-size="22" font-weight="600" text-anchor="start" fill="#526979">动作</text>
-<path d="M279 186H690" stroke="#92a8b5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 6"/>
-<text x="734" y="132" font-size="22" font-weight="600" text-anchor="start" fill="#526979">模型</text>
-<path d="M815 124H1418" stroke="#92a8b5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 6"/>
-<text x="734" y="194" font-size="22" font-weight="600" text-anchor="start" fill="#526979">动作</text>
-<path d="M815 186H1418" stroke="#92a8b5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 6"/>
-<path d="M424 139v33" stroke="#97a8b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
-<path d="M554 139v33" stroke="#97a8b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
-<rect x="279" y="100" width="145" height="48" rx="6" fill="#526979"/>
-<text x="351.5" y="132" font-size="23" font-weight="700" text-anchor="middle" fill="white">整段生成</text>
-<rect x="424" y="162" width="130" height="48" rx="6" fill="#687c87"/>
-<text x="489.0" y="194" font-size="23" font-weight="700" text-anchor="middle" fill="white">执行动作</text>
-<rect x="554" y="100" width="136" height="48" rx="6" fill="#526979"/>
-<text x="622.0" y="132" font-size="23" font-weight="700" text-anchor="middle" fill="white">下轮推理</text>
-<rect x="952" y="148" width="117" height="14" rx="0" fill="#b4dfd6"/>
-<path d="M952 146v18" stroke="#0b6a5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
-<path d="M1069 146v18" stroke="#0b6a5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
-<rect x="1140" y="148" width="156" height="14" rx="0" fill="#b4dfd6"/>
-<path d="M1140 146v18" stroke="#0b6a5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
-<path d="M1296 146v18" stroke="#0b6a5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
-<rect x="815" y="100" width="254" height="48" rx="6" fill="#165e8c"/>
-<text x="942.0" y="132" font-size="23" font-weight="700" text-anchor="middle" fill="white">流式生成代码</text>
-<rect x="952" y="162" width="344" height="48" rx="6" fill="#0b6a5b"/>
-<text x="1124.0" y="194" font-size="23" font-weight="700" text-anchor="middle" fill="white">执行已提交的动作</text>
-<rect x="1140" y="100" width="278" height="48" rx="6" fill="#165e8c"/>
-<text x="1279.0" y="132" font-size="23" font-weight="700" text-anchor="middle" fill="white">提前起草下一步</text>
-<g transform="translate(207 274)" fill="none" stroke="#526979" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="36" height="17" rx="5"/><circle cx="12" cy="14.5" r="4.5"/><circle cx="29" cy="14.5" r="3.5"/><path d="M16 23v5h8v-5M9 36l7-8m8 0 7 8M20 31v5" stroke-dasharray="2 3"/></g>
-<text x="254" y="302" font-size="24" font-weight="700" text-anchor="start" fill="#526979">按需采图</text>
-<path d="M423 294h30m-9 -9 9 9-9 9" stroke="#526979" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<g transform="translate(497 274)" fill="none" stroke="#526979" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="26" height="23" rx="3"/><path d="M10 12V8a3 3 0 0 1 3-3h21a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3h-5M4 31l7-8 5 4 6-8 7 8"/><circle cx="11" cy="19" r="2"/></g>
-<text x="544" y="302" font-size="24" font-weight="700" text-anchor="start" fill="#526979">多视角快照</text>
-<path d="M935 294h30m-9 -9 9 9-9 9" stroke="#165e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M1151 294h30m-9 -9 9 9-9 9" stroke="#165e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<g transform="translate(207 382)" fill="none" stroke="#526979" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 36h19l-2-5H6zM9 31l-1-12m7 12 1-12m-1-6 8-6M17 19l10-7m2-1 4 6m-7 4 4-5 6 1m-10 4 2 5m8-9 2 5"/><circle cx="12" cy="16" r="5"/><circle cx="26" cy="8" r="4"/></g>
-<text x="254" y="410" font-size="24" font-weight="700" text-anchor="start" fill="#526979">逆运动学</text>
-<path d="M423 402h30m-9 -9 9 9-9 9" stroke="#526979" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<g transform="translate(497 382)" fill="none" stroke="#526979" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 29C6 6 34 34 34 11" stroke-width="2.7"/><circle cx="6" cy="32" r="3"/><circle cx="34" cy="8" r="3"/><path d="M6 25V8h21M13 32h21V15" stroke-dasharray="2 4" stroke-width="1.5"/></g>
-<text x="544" y="410" font-size="24" font-weight="700" text-anchor="start" fill="#526979">轨迹插值</text>
-<path d="M935 402h30m-9 -9 9 9-9 9" stroke="#165e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M1151 402h30m-9 -9 9 9-9 9" stroke="#165e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<g transform="translate(207 490)" fill="none" stroke="#526979" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="16"/><path d="M20 10v11l8 4"/></g>
-<text x="254" y="518" font-size="24" font-weight="700" text-anchor="start" fill="#526979">等待返回</text>
-<path d="M423 510h30m-9 -9 9 9-9 9" stroke="#526979" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<g transform="translate(497 490)" fill="none" stroke="#526979" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h20l5 5v27H7zM13 12h10M13 18h13M14 26l4 4 8-8"/></g>
-<text x="544" y="518" font-size="24" font-weight="700" text-anchor="start" fill="#526979">下轮读结果</text>
-<path d="M935 510h30m-9 -9 9 9-9 9" stroke="#165e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M1151 510h30m-9 -9 9 9-9 9" stroke="#165e8c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<g transform="translate(732 274)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="36" height="17" rx="5"/><circle cx="12" cy="14.5" r="4.5"/><circle cx="29" cy="14.5" r="3.5"/><path d="M16 23v5h8v-5M9 36l7-8m8 0 7 8M20 31v5" stroke-dasharray="2 3"/></g>
-<text x="779" y="302" font-size="24" font-weight="700" text-anchor="start" fill="#165e8c">连续采集</text>
-<g transform="translate(981 274)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14V5h10m12 0h10v9M4 26v9h10m12 0h10v-9M9 20h4m14 0h4M20 9v4m0 14v4"/><circle cx="20" cy="20" r="7"/><circle cx="20" cy="20" r="1.5" fill="#165e8c"/></g>
-<text x="1028" y="302" font-size="24" font-weight="700" text-anchor="start" fill="#165e8c">目标跟踪</text>
-<g transform="translate(1199 274)" fill="none" stroke="#0b6a5b" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3l9 5v10l9 5v10l-9 5-9-5-9 5-9-5V23l9-5V8zM11 8l9 5 9-5M20 13v10l-9 5-9-5m9-5 18 10 9-5M11 28v10m18-10v10m-9-15 9-5m-9 5v10"/></g>
-<text x="1246" y="291" font-size="24" font-weight="700" text-anchor="start" fill="#0b6a5b">三维场景更新</text>
-<text x="1246" y="319" font-size="21" font-weight="500" text-anchor="start" fill="#526979">1 cm 障碍体素</text>
-<g transform="translate(732 382)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 35h14M6 35V22m5 13V22m-5-6 5-7m0 8 3-5m1-2 4 5-4 4M24 35h14m-5 0V22m-5 13V22m5-6-5-7m0 8-3-5m-1-2-3 5 4 4"/><circle cx="8" cy="19" r="4"/><circle cx="31" cy="19" r="4"/><circle cx="13" cy="8" r="3"/><circle cx="26" cy="8" r="3"/></g>
-<text x="779" y="399" font-size="24" font-weight="700" text-anchor="start" fill="#165e8c">双臂异步规划</text>
-<text x="779" y="427" font-size="21" font-weight="500" text-anchor="start" fill="#526979">MoveIt 2</text>
-<g transform="translate(981 382)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3L5 9v10c0 8 6 14 15 18 9-4 15-10 15-18V9zM13 20l5 5 10-11"/></g>
-<text x="1028" y="410" font-size="24" font-weight="700" text-anchor="start" fill="#165e8c">碰撞复核</text>
-<g transform="translate(1199 382)" fill="none" stroke="#0b6a5b" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="34" height="28" rx="4"/><path d="M4 21h8l4-10 6 18 4-12 3 4h7"/></g>
-<text x="1246" y="399" font-size="24" font-weight="700" text-anchor="start" fill="#0b6a5b">协调下发</text>
-<text x="1246" y="427" font-size="21" font-weight="500" text-anchor="start" fill="#526979">目标频率 50 Hz</text>
-<g transform="translate(732 490)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h26q4 0 4 4v17q0 4-4 4H19l-9 7v-7H7q-4 0-4-4V9q0-4 4-4zM10 17h5l3-7 4 14 3-7h5"/></g>
-<text x="779" y="507" font-size="24" font-weight="700" text-anchor="start" fill="#165e8c">用户改口</text>
-<text x="779" y="535" font-size="21" font-weight="500" text-anchor="start" fill="#526979">动作执行中</text>
-<g transform="translate(981 490)" fill="none" stroke="#ae4619" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="16"/><path d="M15 14v12m10-12v12" stroke-width="4"/></g>
-<text x="1028" y="518" font-size="24" font-weight="700" text-anchor="start" fill="#ae4619">中断动作</text>
-<g transform="translate(1199 490)" fill="none" stroke="#0b6a5b" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="24" height="24" rx="4"/><path d="M14 3v5m6-5v5m6-5v5M14 32v5m6-5v5m6-5v5M3 14h5m-5 6h5m-5 6h5m24-12h5m-5 6h5m-5 6h5"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#0b6a5b" fill-opacity=".16"/></g>
-<text x="1246" y="507" font-size="24" font-weight="700" text-anchor="start" fill="#0b6a5b">按实测重规划</text>
-<text x="1246" y="535" font-size="21" font-weight="500" text-anchor="start" fill="#526979">保留已完成步骤</text>
-<text x="23" y="601" font-size="21" font-weight="500" text-anchor="start" fill="#526979">时序仅示意先后与重叠关系，条长不代表实测耗时。</text>
-<rect x="1008" y="584" width="30" height="16" rx="3" fill="#165e8c"/>
-<text x="1049" y="601" font-size="21" font-weight="600" text-anchor="start" fill="#526979">模型推理</text>
-<rect x="1200" y="584" width="30" height="16" rx="3" fill="#0b6a5b"/>
-<text x="1241" y="601" font-size="21" font-weight="600" text-anchor="start" fill="#526979">动作执行</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="534" viewBox="0 0 1440 534" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">PEAR、OpenRUA、Fast-RUA 与 XR-RUA 的感知、决策和执行路径</title>
+<rect x="0" y="0" width="1440" height="534" rx="16" fill="#faf7ef"/>
+<path d="M0 72V16Q0 0 16 0H1424Q1440 0 1440 16V72Z" fill="#203849"/>
+<text x="117" y="46" font-size="27" font-weight="700" text-anchor="middle" fill="white">项目与侧重</text>
+<text x="414" y="46" font-size="27" font-weight="700" text-anchor="middle" fill="white">现场观测</text>
+<text x="819" y="46" font-size="27" font-weight="700" text-anchor="middle" fill="white">模型输出</text>
+<text x="1244" y="46" font-size="27" font-weight="700" text-anchor="middle" fill="white">执行与反馈</text>
+<text x="115" y="127" font-size="32" font-weight="700" text-anchor="middle" fill="#203849">PEAR</text>
+<text x="115" y="160" font-size="23" font-weight="500" text-anchor="middle" fill="#526979">仿真强化学习</text>
+<g transform="translate(252 109)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="36" height="17" rx="5"/><circle cx="12" cy="14.5" r="4.5"/><circle cx="29" cy="14.5" r="3.5"/><path d="M16 23v5h8v-5M9 36l7-8m8 0 7 8M20 31v5" stroke-dasharray="2 3"/></g>
+<text x="304" y="124" font-size="25" font-weight="700" text-anchor="start" fill="#16354c">相机图像</text>
+<text x="304" y="158" font-size="23" font-weight="500" text-anchor="start" fill="#526979">末端位姿与夹爪状态</text>
+<g transform="translate(645 109)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h14v6H13zM16 9l-10 8v12h6v-9l6-5m6-6 10 8v12h-6v-9l-6-5"/><rect x="13" y="20" width="14" height="15" rx="3" fill="#165e8c" fill-opacity=".12"/></g>
+<text x="697" y="124" font-size="25" font-weight="700" text-anchor="start" fill="#16354c">末端位姿与夹爪增量</text>
+<text x="697" y="158" font-size="23" font-weight="500" text-anchor="start" fill="#526979">用 JSON 描述下一步</text>
+<g transform="translate(1056 109)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 36h19l-2-5H6zM9 31l-1-12m7 12 1-12m-1-6 8-6M17 19l10-7m2-1 4 6m-7 4 4-5 6 1m-10 4 2 5m8-9 2 5"/><circle cx="12" cy="16" r="5"/><circle cx="26" cy="8" r="4"/></g>
+<text x="1108" y="124" font-size="25" font-weight="700" text-anchor="start" fill="#16354c">控制器执行动作</text>
+<text x="1108" y="158" font-size="23" font-weight="500" text-anchor="start" fill="#526979">再观测，决定下一步</text>
+<path d="M591 129h26m-8 -8 8 8-8 8" stroke="#8a9aa5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1004 129h26m-8 -8 8 8-8 8" stroke="#8a9aa5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M0 186H1440" stroke="#d9d7cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="115" y="241" font-size="32" font-weight="700" text-anchor="middle" fill="#203849">OpenRUA</text>
+<text x="115" y="274" font-size="23" font-weight="500" text-anchor="middle" fill="#526979">原生 ROS 2</text>
+<g transform="translate(252 223)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="26" height="23" rx="3"/><path d="M10 12V8a3 3 0 0 1 3-3h21a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3h-5M4 31l7-8 5 4 6-8 7 8"/><circle cx="11" cy="19" r="2"/></g>
+<text x="304" y="238" font-size="25" font-weight="700" text-anchor="start" fill="#16354c">读取传感器数据</text>
+<text x="304" y="272" font-size="23" font-weight="500" text-anchor="start" fill="#526979">在工作区中处理图像</text>
+<g transform="translate(645 223)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="34" height="28" rx="4"/><path d="M3 13h34M8 9.5h.1M12 9.5h.1M15 19l-5 4.5 5 4.5m10-9 5 4.5-5 4.5M22 17l-4 13"/></g>
+<text x="697" y="238" font-size="25" font-weight="700" text-anchor="start" fill="#16354c">编写感知与控制程序</text>
+<text x="697" y="272" font-size="23" font-weight="500" text-anchor="start" fill="#526979">通过终端调用 ROS 2</text>
+<g transform="translate(1056 223)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8v24M17 8h17M17 20h10M17 32h17"/><g fill="white"><circle cx="8" cy="8" r="3.5"/><circle cx="8" cy="20" r="3.5"/><circle cx="8" cy="32" r="3.5"/></g></g>
+<text x="1108" y="238" font-size="25" font-weight="700" text-anchor="start" fill="#16354c">运行程序并查看反馈</text>
+<text x="1108" y="272" font-size="23" font-weight="500" text-anchor="start" fill="#526979">根据结果修改程序</text>
+<path d="M591 243h26m-8 -8 8 8-8 8" stroke="#8a9aa5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1004 243h26m-8 -8 8 8-8 8" stroke="#8a9aa5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M0 300H1440" stroke="#d9d7cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="115" y="355" font-size="32" font-weight="700" text-anchor="middle" fill="#203849">Fast-RUA</text>
+<text x="115" y="388" font-size="23" font-weight="500" text-anchor="middle" fill="#526979">模型后训练</text>
+<g transform="translate(252 337)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3l9 5v10l9 5v10l-9 5-9-5-9 5-9-5V23l9-5V8zM11 8l9 5 9-5M20 13v10l-9 5-9-5m9-5 18 10 9-5M11 28v10m18-10v10m-9-15 9-5m-9 5v10"/></g>
+<text x="304" y="352" font-size="25" font-weight="700" text-anchor="start" fill="#16354c">按需取图与测量</text>
+<text x="304" y="386" font-size="23" font-weight="500" text-anchor="start" fill="#526979">调用三维感知工具</text>
+<g transform="translate(645 337)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v23h22M9 8v23h22"/><rect x="14" y="3" width="22" height="23" rx="2"/><path d="M19 9h12M19 14h12m-12 5h7"/></g>
+<text x="697" y="352" font-size="25" font-weight="700" text-anchor="start" fill="#16354c">生成 Python 工具调用</text>
+<text x="697" y="386" font-size="23" font-weight="500" text-anchor="start" fill="#526979">跨轮复用变量</text>
+<g transform="translate(1056 337)" fill="none" stroke="#165e8c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h20l5 5v27H7zM13 12h10M13 18h13M14 26l4 4 8-8"/></g>
+<text x="1108" y="352" font-size="25" font-weight="700" text-anchor="start" fill="#16354c">依次执行调用</text>
+<text x="1108" y="386" font-size="23" font-weight="500" text-anchor="start" fill="#526979">返回图像、输出或错误</text>
+<path d="M591 357h26m-8 -8 8 8-8 8" stroke="#8a9aa5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1004 357h26m-8 -8 8 8-8 8" stroke="#8a9aa5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M0 414H1440V518Q1440 534 1424 534H16Q0 534 0 518Z" fill="#e0f2ec"/>
+<path d="M0 414H230V534H16Q0 534 0 518Z" fill="#0b6a5b"/>
+<path d="M0 414H1440" stroke="#93bfba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="115" y="469" font-size="32" font-weight="700" text-anchor="middle" fill="white">XR-RUA</text>
+<text x="115" y="502" font-size="23" font-weight="500" text-anchor="middle" fill="#ddfff5">全双工调度</text>
+<g transform="translate(252 451)" fill="none" stroke="#0b6a5b" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14V5h10m12 0h10v9M4 26v9h10m12 0h10v-9M9 20h4m14 0h4M20 9v4m0 14v4"/><circle cx="20" cy="20" r="7"/><circle cx="20" cy="20" r="1.5" fill="#0b6a5b"/></g>
+<text x="304" y="466" font-size="25" font-weight="700" text-anchor="start" fill="#0b6a5b">运动中持续跟踪</text>
+<text x="304" y="500" font-size="23" font-weight="500" text-anchor="start" fill="#16354c">实时更新三维场景</text>
+<g transform="translate(645 451)" fill="none" stroke="#0b6a5b" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h10l9 14m-19 14h10l9-14M5 20h31m-6-6 6 6-6 6"/><circle cx="5" cy="6" r="2"/><circle cx="5" cy="20" r="2"/><circle cx="5" cy="34" r="2"/></g>
+<text x="697" y="466" font-size="25" font-weight="700" text-anchor="start" fill="#0b6a5b">逐句提交，提前推理</text>
+<text x="697" y="500" font-size="23" font-weight="500" text-anchor="start" fill="#16354c">当前动作执行时起草下一步</text>
+<g transform="translate(1056 451)" fill="none" stroke="#0b6a5b" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 35h14M6 35V22m5 13V22m-5-6 5-7m0 8 3-5m1-2 4 5-4 4M24 35h14m-5 0V22m-5 13V22m5-6-5-7m0 8-3-5m-1-2-3 5 4 4"/><circle cx="8" cy="19" r="4"/><circle cx="31" cy="19" r="4"/><circle cx="13" cy="8" r="3"/><circle cx="26" cy="8" r="3"/></g>
+<text x="1108" y="466" font-size="25" font-weight="700" text-anchor="start" fill="#0b6a5b">双臂异步执行</text>
+<text x="1108" y="500" font-size="23" font-weight="500" text-anchor="start" fill="#16354c">用户改口后按实测重规划</text>
+<path d="M591 471h26m-8 -8 8 8-8 8" stroke="#0b6a5b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1004 471h26m-8 -8 8 8-8 8" stroke="#0b6a5b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M230 72V414" stroke="#d9d7cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>
