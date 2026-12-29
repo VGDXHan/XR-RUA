@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -15 1632 730" width="1632" height="730" role="img" aria-label="XR-RUA full-duplex architecture and skill orchestration" font-family="Arial, Helvetica, sans-serif">
+<rect x="-16" y="-15" width="1632" height="730" rx="18" fill="#faf6ee" stroke="none" stroke-width="2"/>
+<rect x="3" y="4" width="287" height="176" rx="14" fill="#193c55" stroke="none" stroke-width="2"/>
+<g transform="translate(124 24) scale(0.94)" stroke="#bce6ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="1" y="1" width="44" height="31" rx="4"/><path d="M23 32v8M13 41h20M10 11h24M10 20h14"/></g>
+<text x="146" y="105" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="29">Workbench</text>
+<text x="146" y="148" text-anchor="middle" fill="#d7edf8" font-weight="400" font-size="22">Tasks and interruptions</text>
+<path d="M298 92L339 92" fill="none" stroke="#193c55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(339 92) rotate(0.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#193c55"/>
+<path transform="translate(298 92) rotate(180.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#193c55"/>
+<rect x="348" y="4" width="723" height="176" rx="14" fill="#f2eef9" stroke="#c5b6de" stroke-width="2"/>
+<text x="710" y="42" text-anchor="middle" fill="#564177" font-weight="700" font-size="29">Agent Harness · Robot Agent Protocol (RAP)</text>
+<path d="M588 62v97" fill="none" stroke="#c5b6de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830 62v97" fill="none" stroke="#c5b6de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="468" y="85" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Declarations</text>
+<text x="468" y="120" text-anchor="middle" fill="#172f43" font-weight="400" font-size="20">Arms and cameras</text>
+<text x="468" y="152" text-anchor="middle" fill="#172f43" font-weight="400" font-size="20">Coordinate frames</text>
+<text x="709" y="85" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Observations</text>
+<text x="709" y="120" text-anchor="middle" fill="#172f43" font-weight="400" font-size="20">Gripper contact</text>
+<text x="709" y="152" text-anchor="middle" fill="#172f43" font-weight="400" font-size="20">Object poses and IDs</text>
+<text x="950" y="85" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Events</text>
+<text x="950" y="120" text-anchor="middle" fill="#172f43" font-weight="400" font-size="20">Actions and alerts</text>
+<text x="950" y="152" text-anchor="middle" fill="#172f43" font-weight="400" font-size="20">Results and sources</text>
+<path d="M1080 92L1124 92" fill="none" stroke="#215c85" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1124 92) rotate(0.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#215c85"/>
+<rect x="1133" y="4" width="464" height="176" rx="14" fill="#e3eff9" stroke="#9cbeda" stroke-width="2"/>
+<g transform="translate(1177 34) scale(0.88)" stroke="#215c85" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="5" y="5" width="34" height="34" rx="6"/><rect x="14" y="14" width="16" height="16" rx="3"/><path d="M14 0v5M29 0v5M14 39v5M29 39v5M0 14h5M0 29h5M39 14h5M39 29h5"/></g>
+<text x="1382" y="66" text-anchor="middle" fill="#215c85" font-weight="700" font-size="30">Multimodal agent</text>
+<text x="1365" y="111" text-anchor="middle" fill="#172f43" font-weight="600" font-size="24">OpenAI GPT  /  GLM</text>
+<text x="1365" y="150" text-anchor="middle" fill="#40596a" font-weight="400" font-size="21">Planning · Code generation · Lookahead</text>
+<rect x="3" y="196" width="1594" height="96" rx="14" fill="#f2eef9" stroke="#c5b6de" stroke-width="2"/>
+<rect x="3" y="196" width="287" height="96" rx="14" fill="#564177" stroke="none" stroke-width="2"/>
+<g transform="translate(25 226) scale(0.91)" stroke="#efe9ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 3h9v36H3zM16 3h9v36h-9zM28 6l9-2 8 34-9 2zM4 11h7M17 31h7M31 14l7-2"/></g>
+<text x="179" y="237" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="28">Skills</text>
+<text x="179" y="271" text-anchor="middle" fill="#f7f3ff" font-weight="400" font-size="21">On-demand access</text>
+<text x="448" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Skill catalog</text>
+<text x="448" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21">Names and descriptions</text>
+<text x="766" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Combine skills</text>
+<text x="766" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21">Shake + pour</text>
+<text x="1096" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Load resources</text>
+<text x="1096" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21">Guides and images</text>
+<text x="1423" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Enable tools</text>
+<text x="1423" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21" font-family="Consolas, monospace">shake()  ·  pour()</text>
+<path d="M582 244L622 244" fill="none" stroke="#564177" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(622 244) rotate(0.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#564177"/>
+<path d="M907 244L947 244" fill="none" stroke="#564177" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(947 244) rotate(0.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#564177"/>
+<path d="M1230 244L1270 244" fill="none" stroke="#564177" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1270 244) rotate(0.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#564177"/>
+<path d="M515 341L515 299" fill="none" stroke="#564177" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(515 299) rotate(-90.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#564177"/>
+<text x="534" y="328" text-anchor="start" fill="#564177" font-weight="600" font-size="22">Observations and action results</text>
+<path d="M1355 299L1355 341" fill="none" stroke="#ae461a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1355 341) rotate(90.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#ae461a"/>
+<text x="1335" y="328" text-anchor="end" fill="#ae461a" font-weight="700" font-size="24">①  Streaming</text>
+<text x="1376" y="328" text-anchor="start" fill="#ae461a" font-weight="600" font-size="22">Full statements</text>
+<rect x="3" y="348" width="1594" height="96" rx="14" fill="#e6f0f8" stroke="#a5c4db" stroke-width="2"/>
+<rect x="3" y="348" width="287" height="96" rx="14" fill="#215c85" stroke="none" stroke-width="2"/>
+<g transform="translate(27 377) scale(0.89)" stroke="#d9edff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="0" y="2" width="47" height="38" rx="5"/><path d="M1 12h45M10 20l6 6-6 6M22 32h12M8 7h1M15 7h1"/></g>
+<text x="181" y="390" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="28">RUA tools</text>
+<text x="181" y="424" text-anchor="middle" fill="#e8f4ff" font-weight="400" font-size="18">Isolated Python kernel</text>
+<text x="516" y="388" text-anchor="middle" fill="#215c85" font-weight="700" font-size="26">Object tracking</text>
+<text x="516" y="425" text-anchor="middle" fill="#172f43" font-weight="500" font-size="23" font-family="Consolas, monospace">find()</text>
+<text x="944" y="388" text-anchor="middle" fill="#215c85" font-weight="700" font-size="26">Grasp and move</text>
+<text x="944" y="425" text-anchor="middle" fill="#172f43" font-weight="500" font-size="23" font-family="Consolas, monospace">grasp()  ·  goto()</text>
+<text x="1372" y="388" text-anchor="middle" fill="#215c85" font-weight="700" font-size="26">Place and release</text>
+<text x="1372" y="425" text-anchor="middle" fill="#172f43" font-weight="500" font-size="23" font-family="Consolas, monospace">goto() · gripper()</text>
+<path d="M730 364v64" fill="none" stroke="#b2cbe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1158 364v64" fill="none" stroke="#b2cbe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M516 450L516 482" fill="none" stroke="#215c85" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(516 482) rotate(90.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#215c85"/>
+<path transform="translate(516 450) rotate(270.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#215c85"/>
+<path d="M944 450L944 482" fill="none" stroke="#215c85" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(944 482) rotate(90.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#215c85"/>
+<path transform="translate(944 450) rotate(270.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#215c85"/>
+<path d="M1372 450L1372 482" fill="none" stroke="#215c85" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1372 482) rotate(90.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#215c85"/>
+<path transform="translate(1372 450) rotate(270.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#215c85"/>
+<rect x="3" y="488" width="1594" height="98" rx="14" fill="#e0f2ec" stroke="#94c7b9" stroke-width="2"/>
+<rect x="3" y="488" width="287" height="98" rx="14" fill="#14685c" stroke="none" stroke-width="2"/>
+<g transform="translate(25 517) scale(0.95)" stroke="#c8f5ea" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="22" cy="7" r="6"/><circle cx="6" cy="36" r="6"/><circle cx="38" cy="36" r="6"/><path d="M19 12L9 30M26 12L35 30M12 36h20"/></g>
+<text x="180" y="531" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="29">ROS 2</text>
+<text x="180" y="566" text-anchor="middle" fill="#e3fff6" font-weight="400" font-size="19">Perception and control</text>
+<g transform="translate(372 500) scale(0.82)" stroke="#14685c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="0" y="3" width="44" height="22" rx="6"/><circle cx="13" cy="14" r="5"/><circle cx="33" cy="14" r="2"/><path d="M12 30L6 41M22 30v11M32 30l6 11"/></g>
+<text x="540" y="530" text-anchor="middle" fill="#14685c" font-weight="700" font-size="26">3D perception</text>
+<text x="516" y="566" text-anchor="middle" fill="#172f43" font-weight="400" font-size="19">RGB-D · SAM3 · LingBot-Depth</text>
+<g transform="translate(791 500) scale(0.82)" stroke="#14685c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M1 41h28l-4-7H6zM10 34L6 19M17 34L14 19M14 12L27 3M17 18L31 9M36 10l5 8M35 21l9-4M36 22v7M44 18l4 6"/><circle cx="10" cy="15" r="6"/><circle cx="32" cy="6" r="5"/></g>
+<text x="968" y="530" text-anchor="middle" fill="#14685c" font-weight="700" font-size="26">MoveIt 2 planning</text>
+<text x="944" y="566" text-anchor="middle" fill="#172f43" font-weight="400" font-size="19">Arm paths and collision checks</text>
+<g transform="translate(1234 500) scale(0.82)" stroke="#14685c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M1 7h11M22 7h20M1 22h24M35 22h7M1 37h7M18 37h24"/><circle cx="17" cy="7" r="5"/><circle cx="30" cy="22" r="5"/><circle cx="13" cy="37" r="5"/></g>
+<text x="1396" y="530" text-anchor="middle" fill="#14685c" font-weight="700" font-size="26">50 Hz control</text>
+<text x="1372" y="566" text-anchor="middle" fill="#172f43" font-weight="400" font-size="19">Grip feedback and slip detection</text>
+<path d="M706 537L754 537" fill="none" stroke="#14685c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(754 537) rotate(0.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#14685c"/>
+<path d="M1134 537L1182 537" fill="none" stroke="#14685c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1182 537) rotate(0.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#14685c"/>
+<path d="M516 636L516 593" fill="none" stroke="#ae461a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(516 593) rotate(-90.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#ae461a"/>
+<text x="493" y="623" text-anchor="end" fill="#ae461a" font-weight="700" font-size="21">②  Live perception</text>
+<text x="540" y="623" text-anchor="start" fill="#ae461a" font-weight="600" font-size="21">Camera and joint updates</text>
+<path d="M1372 593L1372 636" fill="none" stroke="#14685c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1372 636) rotate(90.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#14685c"/>
+<text x="1348" y="623" text-anchor="end" fill="#14685c" font-weight="600" font-size="21">Arm and gripper commands</text>
+<rect x="3" y="642" width="1594" height="55" rx="14" fill="#193c55" stroke="none" stroke-width="2"/>
+<text x="146" y="679" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="25">Platforms</text>
+<path d="M290 651v37M944 651v37" fill="none" stroke="#7893a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="617" y="679" text-anchor="middle" fill="#ffffff" font-weight="600" font-size="24">X1 SDK  /  Physical robot</text>
+<text x="1272" y="679" text-anchor="middle" fill="#ffffff" font-weight="600" font-size="24">MuJoCo  /  Simulation</text>
+</svg>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/media/xr-rua-hero.webp" width="100%" alt="XR-RUA switches drinks on request and pours cola into a glass of ice using both arms">
+</p>
+
 <h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>
 
 <p align="center"><strong>Change a robot’s instructions while its arms are moving.</strong></p>
@@ -61,27 +65,15 @@ Each arm can start its grasp independently. To pour, both arms first reach their
 
 <a id="architecture"></a>
 
-## 🏗️ Architecture
+## 🏗️ Full-duplex architecture and skill orchestration
 
-```mermaid
-flowchart TD
-    U["User instructions and updates"] --> A["Agent chooses the next action"]
-    K["Skill catalog and guides"] -.-> A
-    S["3D scene and held objects"] --> A
-    A -->|Python calls| E["Streaming executor"]
-    E --> L["Left arm queue"]
-    E --> R["Right arm queue"]
-    L --> P["MoveIt 2 planning and trajectory coordination"]
-    R --> P
-    S -->|Snapshot| P
-    P --> X["X2Robot X1"]
-    X -->|Camera and joint feedback| S
-    E -->|Execution results| A
-```
+<p align="center">
+  <a href="docs/media/xr-rua-architecture.en.svg"><img src="docs/media/xr-rua-architecture.en.svg" width="100%" alt="XR-RUA full-duplex architecture and skill orchestration from RAP observations and model decisions through Python tools to ROS 2 perception, planning and control"></a>
+</p>
 
 In the drink swap, the [session manager](x1_rua/agent/session.py) interrupts the current turn when the new message arrives. The [next model request](x1_rua/agent/context.py) includes fresh observations so the agent can check the right hand’s grip and decide where to put the Sprite. Planning uses a snapshot while perception continues to update the scene.
 
-[Full diagram](docs/系统架构.html) (download and open locally) · [Agent instructions](prompts/common/rap.md) · [Session and object recovery](docs/会话与恢复.md)
+[Open full-size diagram](docs/media/xr-rua-architecture.en.svg) · [Agent instructions](prompts/common/rap.md) · [Session and object recovery](docs/会话与恢复.md)
 
 <a id="setup"></a>
 
@@ -221,7 +213,3 @@ The supporting guides are in Chinese.
 | Run a simulation or review a session | [MuJoCo guide](SIMULATION.md) · [Simulator](x1_rua/sim/) · [Session recovery](docs/会话与恢复.md) |
 | Change agent behavior or add a task | [Agent](x1_rua/agent/) · [Prompt editor](prompts/README.md) · [Robot API](prompts/common/03_station.md) · [Skills](skills/) |
 | Investigate perception, planning, or execution | [Station](x1_rua/station/) · [ROS 2 nodes](x1_rua/ros2/) · [MoveIt 2](ros2_ws/src/x1_rua_moveit/) · [Tests](tests/) |
-
-## 🤝 Acknowledgments and third-party notices
-
-XR-RUA uses the Fast-RUA tool harness and parts of the X1-VLA hardware integration. PyRUA-Duplex informed the design of streaming observations, execution records, and lookahead. See [third-party notices](THIRD_PARTY_NOTICES.md) for sources, modifications, and licensing details for SAM3, LingBot-Depth, and X1 assets.

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/media/xr-rua-hero.webp" width="100%" alt="XR-RUA 双臂机器人收到换饮料的指令后，将可乐倒入冰杯">
+</p>
+
 <h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>
 
 <p align="center"><strong>具备实时感知能力的全双工交互式机器人智能体框架</strong></p>
@@ -61,27 +65,15 @@
 
 <a id="architecture"></a>
 
-## 🏗️ 系统架构
+## 🏗️ 全双工架构与技能编排
 
-```mermaid
-flowchart TD
-    U["用户指令与中途改口"] --> A["Agent 决定下一步"]
-    K["技能目录与手册"] -.-> A
-    S["三维场景与持物状态"] --> A
-    A -->|Python 调用| E["流式执行器"]
-    E --> L["左臂队列"]
-    E --> R["右臂队列"]
-    L --> P["MoveIt 2 规划与轨迹协调"]
-    R --> P
-    S -->|场景快照| P
-    P --> X["X2Robot X1"]
-    X -->|相机与关节反馈| S
-    E -->|执行结果| A
-```
+<p align="center">
+  <a href="docs/media/xr-rua-architecture.zh.svg"><img src="docs/media/xr-rua-architecture.zh.svg" width="100%" alt="XR-RUA 全双工架构与技能编排，从 RAP 状态协议、模型决策和 Python 工具到 ROS 2 感知、规划与双臂执行"></a>
+</p>
 
 **以换饮料为例**，收到新消息时，[会话管理器](x1_rua/agent/session.py)中断当前轮次。[下一轮输入](x1_rua/agent/context.py)包含最新观测，模型据此判断右手是否仍握住杯子、左手该把雪碧放在哪里。每次规划使用当时的场景快照，感知进程继续更新现场。
 
-[完整架构图](docs/系统架构.html)（下载后用浏览器打开） · [机器人决策规则](prompts/common/rap.md) · [会话与持物状态恢复](docs/会话与恢复.md)
+[放大架构图](docs/media/xr-rua-architecture.zh.svg) · [机器人决策规则](prompts/common/rap.md) · [会话与持物状态恢复](docs/会话与恢复.md)
 
 <a id="setup"></a>
 
@@ -214,7 +206,3 @@ description: 顾客点 7 号时，用带冰的透明杯盛装预调柚子茶。
 | 复现仿真或查看运行记录 | [MuJoCo 指南](SIMULATION.md) · [仿真代码](x1_rua/sim/) · [会话与恢复](docs/会话与恢复.md) |
 | 修改模型决策或扩展任务 | [Agent](x1_rua/agent/) · [提示词编辑](prompts/README.md) · [机器人接口](prompts/common/03_station.md) · [技能目录](skills/) |
 | 排查感知、规划和执行 | [三维工位](x1_rua/station/) · [ROS 2 节点](x1_rua/ros2/) · [MoveIt 2](ros2_ws/src/x1_rua_moveit/) · [测试](tests/) |
-
-## 🤝 致谢与第三方声明
-
-XR-RUA 复用了 Fast-RUA 的工具执行框架和 X1-VLA 的部分设备适配代码。流式观察、执行记录和提前推理的设计参考了 PyRUA-Duplex。代码来源、修改说明及 SAM3、LingBot-Depth 和 X1 机器人资产的许可信息见[第三方声明](THIRD_PARTY_NOTICES.md)。
