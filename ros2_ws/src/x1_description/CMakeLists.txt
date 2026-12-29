@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(x1_description)
+find_package(ament_cmake REQUIRED)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+execute_process(COMMAND "${Python3_EXECUTABLE}" -IB "${CMAKE_CURRENT_SOURCE_DIR}/prepare.py" COMMAND_ERROR_IS_FATAL ANY)
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../../.cache/moveit/model/share/x1_description/" DESTINATION share/${PROJECT_NAME})
+ament_package()

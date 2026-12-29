@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>x1_rua_bringup</name>
+  <version>0.1.0</version>
+  <description>X1 RUA x1_rua_bringup</description>
+  <maintainer email="dev@example.invalid">X1 RUA</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <exec_depend>x1_rua_moveit</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>x1_moveit_config</exec_depend>
+  <depend>x1_rua_interfaces</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

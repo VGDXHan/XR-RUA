@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X1 RUA · 提示词</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#155b49;--muted:#62756e;--line:#dce4df;--pale:#e1eee8}
+body{margin:0;background:#f5f7f5;color:#1d302a;font:14px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:7px;padding:7px 12px}
+button:hover{background:#eaf0ec}
+button:focus-visible,textarea:focus-visible{outline:2px solid #48967d;outline-offset:-2px}
+button:disabled{opacity:.52;cursor:default}
+[hidden]{display:none!important}
+header,.row,footer{display:flex;align-items:center;gap:12px}
+header{height:60px;padding:0 3vw;background:white;border-bottom:1px solid var(--line)}
+strong{color:var(--green);font-size:18px;letter-spacing:1px}
+#pages{display:flex;gap:5px;margin-left:14px;height:100%}
+#pages a{display:flex;align-items:center;padding:0 14px;color:var(--muted);text-decoration:none;font-size:15px}
+#pages a:hover{background:#f5f9f7}
+#pages a[aria-current=page]{color:var(--green);font-weight:650;box-shadow:inset 0 -3px var(--green)}
+#pages a[data-pending]::after{content:"";width:6px;height:6px;border-radius:50%;background:#bc640b;margin-left:4px}
+.usage{display:flex;align-items:baseline;gap:12px;color:var(--green);background:#f1f7f4;padding:9px 14px;margin:10px 0;font-size:14px}
+.usage b{white-space:nowrap}
+article:has(.usage)+article{margin-top:24px;border-top:1px solid var(--line)}
+#connection{margin-left:auto;color:var(--muted);font-size:13px}
+#connection::before{content:"";display:inline-block;width:7px;height:7px;background:#bcc7c1;border-radius:50%;margin-right:7px}
+#connection.ok::before{background:#258760}
+#connection.warn::before{background:#bc640b}
+.layout{display:grid;grid-template-columns:clamp(226px,21vw,300px) 1fr;height:calc(100dvh - 60px);max-width:1620px;margin:auto}
+aside{overflow:auto;padding:24px 16px}
+aside button{width:100%;text-align:left;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+aside button[aria-current=true]{color:var(--green);background:var(--pale);font-weight:650}
+aside button[data-mark]::after{content:attr(data-mark);font-size:12px;color:#934500;white-space:nowrap;margin-left:auto}
+h2{color:var(--muted);font-size:12px;margin:22px 12px 6px;letter-spacing:1px}
+#overview{border:1px solid #cadad2;color:var(--green);font-weight:600;justify-content:center;padding:10px}
+main{margin:24px 3vw 24px 0;min-width:0;border:1px solid var(--line);border-radius:14px;background:white;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 3px 12px #16362904}
+.row{justify-content:space-between;padding:21px clamp(18px,3vw,48px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:21px;margin:0;overflow-wrap:anywhere}
+small,footer{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--green)}
+.primary,.primary:hover{background:var(--green);color:white;padding:8px 18px}
+.primary:hover:enabled{background:#0b4436}
+.warn,#error,#conflict{color:#984a08}
+#error,#conflict{padding:9px 3vw;background:#fff4e3;overflow:auto;max-height:28%;flex:none}
+#conflict button{border:1px solid #d5b38b;margin:4px}
+#panes{display:flex;min-height:0;flex:1}
+textarea{resize:none;flex:1;min-width:0;min-height:0;border:0;display:block;color:#22332d;font:16px/1.95 system-ui,sans-serif;tab-size:2;padding:24px clamp(18px,3vw,48px) 64px;overflow-wrap:anywhere}
+#disk{background:#faf8f3;border-left:1px solid var(--line)}
+#reading{flex:1;overflow:auto;padding:0 clamp(18px,3vw,48px) 60px;scrollbar-gutter:stable}
+#snapshot{max-width:890px;margin:auto;padding:20px 0 16px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#snapshot h2{margin:0;letter-spacing:0;color:var(--green);display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:17px}
+#snapshot h2:nth-of-type(2){margin-top:20px}
+#snapshot h2 small{font-weight:500}
+#snapshot h2 small.warn{color:#984a08}
+#snapshot button{margin-left:auto;font-size:13px;font-weight:500;padding:5px 8px}
+#snapshot pre{margin:9px 0;background:#f1f6f3;padding:11px 16px;border-left:3px solid #669985;max-height:clamp(96px,22vh,220px);overflow:auto;white-space:pre-wrap;font:15px/1.7 monospace}
+#snapshot summary{cursor:pointer;color:var(--green);font-size:13px;width:fit-content;margin-top:8px}
+#snapshot details pre{max-height:35vh;background:#f6f7f6;border-color:var(--line)}
+#snapshot #userText{max-height:max(290px,42vh)}
+#snapshot #progress{display:flex;align-items:center;color:var(--green);margin-top:10px}
+#snapshot #initialLabel{font-weight:600;font-size:14px;margin-top:16px}
+nav button{font-size:13px;padding:5px 12px 5px 20px}
+nav .chapter{font-size:14px;font-weight:650;padding:8px 9px;margin-top:12px;display:block}
+nav .chapter[aria-current=true]{background:transparent;box-shadow:inset 3px 0 var(--green);border-radius:0}
+section{max-width:890px;margin:auto;overflow-wrap:anywhere}
+section+section{border-top:1px solid #b7cec3;margin-top:32px}
+section h2{display:flex;align-items:baseline;gap:14px;margin:0;padding:28px 0 4px;color:var(--green);letter-spacing:0;font-size:clamp(20px,2vw,25px)}
+section h2 span{font:500 15px monospace;color:var(--muted)}
+article{padding-top:20px}
+article h3{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 8px;font-size:18px}
+article small{font:13px monospace}
+article button{margin-left:auto;font-size:13px;color:var(--green);padding:4px 9px;font-weight:500}
+article div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.95}
+article code{color:var(--green);font:600 .92em monospace}
+article h4{margin:16px 0 4px}
+article dl{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 20px}
+article dd{margin:0}
+.reference{white-space:normal}
+.reference .index{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;background:white;border-bottom:1px solid var(--line);padding:8px 0}
+.index select{flex:1;min-width:0;max-width:370px;padding:7px 9px;border-radius:6px;border:1px solid #b7cec3;background:#f6faf8;color:var(--green);font:500 14px system-ui}
+.index button{white-space:nowrap}
+.reference h4{font-size:19px;color:var(--green);margin:0;padding:30px 0 4px}
+.reference h5{font-size:17px;margin:0;padding:21px 0 4px}
+.reference h5 code{font-size:18px}
+.reference p{margin:9px 0;white-space:pre-wrap}
+.reference p code,.reference td code{background:#eef5f1;padding:1px 4px;border-radius:4px;font-weight:500}
+.reference pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 16px;margin:12px 0;background:#edf5f1;border-left:3px solid #669985;font:14px/1.75 monospace;color:#104d3e;tab-size:4}
+.reference .example{margin:16px 0;border-radius:7px;background:#182f2a;color:#ecfaf2}
+.example header{height:36px;background:none;border-color:#37504a;color:#b5d6ca;font:13px system-ui;padding:0 14px}
+.example button{color:#dbf1e8}
+.example button:hover{background:#315249}
+.example pre{background:none;color:inherit;border:none;margin:0;white-space:pre;overflow:auto}
+.reference table{width:100%;border-collapse:collapse;text-align:left;line-height:1.7;font-size:14px;margin:14px 0}
+.reference th,.reference td{vertical-align:top;border-bottom:1px solid var(--line);padding:9px 12px}
+.reference th{background:#f4f7f6;font-weight:600}
+.reference td:first-child{font-weight:550}
+.reference th:last-child{width:49%}
+.reference{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.actions{flex-wrap:wrap}
+#back{color:var(--green);padding:6px}
+footer{border-top:1px solid var(--line);padding:11px 3vw;justify-content:space-between}
+#menu{display:none}
+@media(max-width:760px){
+#menu{display:block;background:var(--pale);color:var(--green)}
+header{height:54px;gap:8px}
+body>header{height:94px;flex-wrap:wrap;row-gap:0}
+#pages{order:1;width:100%;margin:0;height:42px}
+#pages a{flex:1;justify-content:center;font-size:14px;padding:0}
+.usage{display:block}
+.usage b{display:block}
+.reference th,.reference td{padding:7px 5px}
+.reference table{font-size:13px;table-layout:fixed}
+.reference th:last-child{width:43%}
+.reference pre{font-size:13px;padding:12px}
+.layout{display:flex;height:calc(100dvh - 94px)}
+aside{display:none;position:absolute;inset:94px 0 0;background:#f5f7f5;z-index:1;padding-top:12px}
+aside.open{display:block}
+main{margin:0;flex:1;border:0;border-radius:0}
+.row{padding:12px 16px;gap:6px}
+h1{font-size:18px}
+textarea{font-size:16px;padding:16px}
+#panes{flex-direction:column}
+#disk{border-top:1px solid var(--line)}
+footer{font-size:12px}
+}
+</style>
+<header><strong>X1 RUA</strong><select id="task" aria-label="任务手册"></select><nav id="pages" aria-label="提示词分类"><a href="/" data-page="resident">常驻提示词</a><a href="/conditional" data-page="conditional">动态提示词</a></nav><button id="menu" aria-expanded="false" aria-controls="files">文件目录</button><span id="connection">正在连接</span></header>
+<div class="layout">
+<aside id="files"><button id="overview">回到页首</button><nav></nav></aside>
+<main>
+<div class="row">
+<div><h1>正在读取提示词…</h1><small id="path"></small></div>
+<div class="actions"><span id="status" role="status"></span>
+<button id="back" hidden>返回本页</button><button id="copyAll" hidden>复制本页</button><button class="primary" id="copy" hidden>复制系统提示词</button>
+<button class="primary" id="save" hidden disabled>保存</button></div>
+</div>
+<div id="error" role="alert" hidden></div>
+<div id="conflict" hidden>
+磁盘文件已更改，自动保存暂停。第一栏为可编辑草稿，第二栏为磁盘内容。
+<button id="keep">用草稿覆盖磁盘</button><button id="discard">放弃草稿，读取磁盘</button>
+</div>
+<div id="reading" hidden tabindex="0" aria-label="提示词手册">
+<div id="snapshot">
+<h2>当轮用户消息 <small id="phase" role="status">正在读取…</small></h2>
+<small>GLM-5.3-Flash · 只读预览 · 图片仅显示相机名或数量</small>
+<details open hidden><summary id="initialLabel">任务指令</summary><pre id="userText" tabindex="0"></pre></details>
+<div id="skillStatus" hidden></div>
+<div id="progress" hidden><b id="progressLabel">现场状态</b><button id="copyState" disabled>复制现场状态</button></div>
+<pre id="stateBlock" tabindex="0" hidden></pre>
+<div id="previousCell" hidden><h2>最近一次 Python 代码</h2><pre id="previousCode" tabindex="0"></pre></div>
+<div id="executionCell" hidden><h2>执行状态</h2><pre id="executionState" tabindex="0"></pre></div>
+<h2>最新观测 <small id="observationInfo"></small></h2>
+<pre id="feedback" hidden tabindex="0"></pre>
+</div>
+</div>
+<div id="panes">
+<textarea id="editor" aria-label="提示词正文" spellcheck="false" readonly></textarea>
+<textarea id="disk" aria-label="磁盘内容" spellcheck="false" readonly hidden></textarea>
+</div>
+<footer><span id="hint"></span><span id="count"></span></footer>
+</main>
+</div>
+<script>
+'use strict'
+const $ = selector => document.querySelector(selector)
+const editor = $('#editor'), disk = $('#disk'), states = new Map()
+const task = new URLSearchParams(location.search).get('task') || 'cocktail'
+const selector = $('#task')
+const api = '/api/prompts?task=' + encodeURIComponent(task)
+selector.onchange = () => {
+  if (documents.some(pending)) {
+    selector.value = task
+    return alert('请先保存修改或解决版本冲突。')
+  }
+  location.search = '?task=' + encodeURIComponent(selector.value)
+}
+let active, order = [], tag = '', generation = 0, menuKey = '', composing = false
+const dirty = s => s.text !== s.base.text
+const pending = s => dirty(s) || s.saving || s.conflict
+const normalize = text => text.replace(/\r\n?/g, '\n')
+function menu(open) {
+  $('#files').classList.toggle('open', open)
+  $('#menu').setAttribute('aria-expanded', String(open))
+}
+$('#menu').onclick = () => menu(!$('#files').classList.contains('open'))
+const reading = $('#reading')
+const snapshot = $('#snapshot'), phase = $('#phase'), stateBlock = $('#stateBlock'), userText = $('#userText')
+const copyState = $('#copyState'), details = snapshot.querySelector('details')
+const initialLabel = $('#initialLabel'), progress = $('#progress'), progressLabel = $('#progressLabel')
+const observationInfo = $('#observationInfo'), feedback = $('#feedback')
+snapshot.remove()
+let stateTag = '', stateTimer, stateRequest, latest
+copyState.onclick = () => copyText(latest.block)
+function showSnapshot(data, failed) {
+  const idle = !data || data.phase === 'idle'
+  const label = failed ? (data ? '无法更新 · 快照已过期' : '暂时无法获取，正在重试') :
+    idle ? '尚无任务 · 首轮模板' : data.phase === 'running' ? '运行中 · 第 ' + data.turn + ' 轮' :
+    '上次任务 · 第 ' + data.turn + ' 轮' + (data.phase === 'ended' ? '已结束' : '已中断')
+  if (phase.textContent === label && latest === data) return
+  const preserve = active === null && snapshot.isConnected && snapshot.getBoundingClientRect().bottom <= reading.getBoundingClientRect().top
+  if (preserve) remember()
+  phase.textContent = data?.task ? data.task + ' · ' + label : label
+  phase.classList.toggle('warn',failed)
+  if (data) {
+    snapshot.querySelector('#skillStatus').hidden = !data.activeSkills
+    snapshot.querySelector('#skillStatus').textContent = '本轮已读 Skill · ' + (data.activeSkills?.join('、') || '无')
+    const legacy = !!data.previous || !('observation' in data) || typeof data.initial !== 'string'
+    const split = typeof data.initial === 'string'
+    const initial = split ? data.initial : data.user
+    if (userText.textContent !== initial) userText.textContent = initial
+    const rap = data.block.startsWith('[Agent Context]')
+    initialLabel.textContent = legacy || !rap ? '旧快照 · 初始信息' : '任务指令'
+    progressLabel.textContent = rap ? '本轮上下文与观测' : '旧快照 · 任务状态'
+    details.hidden = progress.hidden = false
+    stateBlock.hidden = !split && data.user.includes(data.block)
+    const block = stateBlock.hidden ? '' : data.block
+    if (stateBlock.textContent !== block) stateBlock.textContent = block
+    const observation = data.observation ?? data.previous
+    copyState.textContent = rap ? '复制本轮上下文' : '复制现场状态'
+    observationInfo.hidden = rap
+    const code = data.observation?.code ?? ''
+    const execution = data.observation?.execution ?? ""
+    snapshot.querySelector("#executionCell").hidden = !execution
+    snapshot.querySelector("#executionState").textContent = execution
+    snapshot.querySelector('#previousCell').hidden = !code
+    if (snapshot.querySelector('#previousCode').textContent !== code) snapshot.querySelector('#previousCode').textContent = code
+    const retry = observation?.kind === 'retry' || observation?.role === 'user'
+    observationInfo.textContent = observation ?
+      '第 ' + observation.turn + ' 轮 · ' + (retry ? '重试提示' : '工具反馈 · 附图 ' + observation.images + ' 张') :
+      idle || data.turn === 1 ? '首轮暂无观测' : '暂无观测'
+    feedback.hidden = !observation?.feedback
+    const result = observation?.feedback ?? ''
+    if (feedback.textContent !== result) feedback.textContent = result
+    copyState.disabled = idle || failed
+    latest = data
+  }
+  if (preserve) restore()
+}
+async function pollState() {
+  const request = stateRequest = new AbortController()
+  const timeout = setTimeout(() => request.abort(), 5000)
+  try {
+    const response = await fetch('/api/task-state', {cache:'no-store',signal:request.signal,
+      headers:stateTag ? {'If-None-Match':stateTag} : {}})
+    const data = response.status === 304 ? latest : response.ok && await response.json()
+    if (request !== stateRequest) return
+    if (!data || !['idle','running','ended','interrupted'].includes(data.phase) ||
+        !Array.isArray(data.initialImages) || !Number.isInteger(data.turn) || typeof data.block !== 'string' || typeof data.user !== 'string') {
+      throw Error('无法读取任务状态')
+    }
+    if (response.status !== 304) stateTag = response.headers.get('ETag') || ''
+    showSnapshot(data,false)
+  } catch {
+    if (request === stateRequest) showSnapshot(latest,true)
+  } finally {
+    clearTimeout(timeout)
+    if (request === stateRequest) stateTimer = setTimeout(pollState,1000)
+  }
+}
+let chapters = [], readingTop = 0, jumpTarget, bookmark
+const apiPath = 'common/03_station.md'
+const links = [...document.querySelectorAll('#pages a')]
+const positions = new Map()
+let page, documents = []
+function updatePage() {
+  const current = links.find(link => link.pathname === location.pathname) || links[0]
+  if (page === current.dataset.page) return
+  menu(false)
+  if (page) positions.set(page, active ? readingTop : reading.scrollTop)
+  page = current.dataset.page
+  clearTimeout(stateTimer)
+  stateRequest?.abort()
+  stateRequest = null
+  $('#overview').textContent = page === 'conditional' ? '当轮消息与最新观测' : '回到页首'
+  if (page === 'conditional') {
+    phase.textContent = latest ? '正在核对上次快照…' : '正在读取…'
+    copyState.disabled = true
+    pollState()
+  }
+  for (const link of links) link.setAttribute('aria-current', link === current ? 'page' : 'false')
+  document.title = 'X1 RUA · ' + current.textContent
+  reading.setAttribute('aria-label',current.textContent)
+  if (active === undefined) return
+  editor.blur()
+  editor.value = disk.value = ''
+  composing = false
+  copyNote = ''
+  bookmark = jumpTarget = null
+  readingTop = positions.get(page) || 0
+  active = undefined
+  buildMenu()
+  select(null)
+}
+for (const link of links) {
+  link.onclick = event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (link.dataset.page === page) return jump()
+    history.pushState(null, '', link.pathname + location.search)
+    updatePage()
+  }
+}
+window.addEventListener('popstate',updatePage)
+function remember() {
+  const item = order.find(s => s.button?.getAttribute('aria-current') === 'true')
+  const anchor = item?.members?.[item.index.selectedIndex - 1] || item?.article
+  if (anchor) bookmark = {item, name:anchor !== item.article ? anchor.textContent : '', offset:anchor.getBoundingClientRect().top - reading.getBoundingClientRect().top}
+}
+function restore() {
+  if (!bookmark) return
+  const {item,name,offset} = bookmark
+  const anchor = name ? item.members?.find(node => node.textContent === name) : item.article
+  if (anchor?.isConnected) reading.scrollTop += anchor.getBoundingClientRect().top - reading.getBoundingClientRect().top - offset
+  bookmark = null
+}
+$('#back').onclick = () => select(null)
+$('#overview').onclick = () => jump()
+function select(next) {
+  menu(false)
+  if (active === next) return
+  if (active === null) { readingTop = reading.scrollTop; remember() }
+  active = next
+  render(true)
+  if (!next) {
+    reading.scrollTop = readingTop
+    restore()
+    highlight()
+  }
+}
+function element(tag, text) {
+  const node = document.createElement(tag)
+  if (text !== undefined) node.textContent = text
+  return node
+}
+function jump(node) {
+  if (active === undefined) return
+  select(null)
+  reading.scrollTop = node ? reading.scrollTop + node.getBoundingClientRect().top - reading.getBoundingClientRect().top : 0
+  jumpTarget = node
+  highlight()
+  reading.focus({preventScroll:true})
+}
+function highlight() {
+  if (active || !chapters.length) return
+  const edge = reading.getBoundingClientRect().top + 42
+  const onSnapshot = page === 'conditional' && snapshot.getBoundingClientRect().bottom > edge
+  $('#overview').setAttribute('aria-current', String(onSnapshot))
+  if (onSnapshot) {
+    for (const c of chapters) c.button.removeAttribute('aria-current')
+    for (const s of order) s.button.removeAttribute('aria-current')
+    return
+  }
+  const bottom = (reading.scrollTop > 0 || jumpTarget) && reading.scrollHeight - reading.clientHeight - reading.scrollTop < 2
+  if (!bottom) jumpTarget = null
+  const target = jumpTarget && chapters.find(c => c.node.contains(jumpTarget))
+  const current = bottom ? target || chapters.at(-1) : chapters.findLast(c => c.node.getBoundingClientRect().top <= edge) || chapters[0]
+  const item = target ? current.items.find(s => s.article === jumpTarget) || current.items[0] :
+    bottom ? current.items.at(-1) : current.items.findLast(s => s.article.getBoundingClientRect().top <= edge) || current.items[0]
+  for (const c of chapters) c.button.setAttribute('aria-current', String(c === current))
+  for (const s of order) s.button.setAttribute('aria-current', String(s === item))
+  if (item.members) {
+    const cutoff = edge + item.index.parentNode.offsetHeight - 20
+    item.index.selectedIndex = item.members.findLastIndex(node => node.getBoundingClientRect().top <= cutoff) + 1
+  }
+  const sidebar = $('#files')
+  if (sidebar.clientHeight && !sidebar.classList.contains('open')) {
+    const y = item.button.getBoundingClientRect().top - sidebar.getBoundingClientRect().top
+    if (y < 0 || y > sidebar.clientHeight - 36) sidebar.scrollTop += y - sidebar.clientHeight / 2
+  }
+}
+reading.onscroll = highlight
+window.addEventListener('resize', highlight)
+function buildMenu() {
+  order = documents.filter(s => s.base.page === page)
+  let chapter = ''
+  for (const item of order) {
+    const {live, section, text} = item.base
+    const heading = text.trim().match(/^# (.+)/)?.[1]
+    if (live) chapter = heading || chapter || section
+    item.chapter = live ? chapter : section
+  }
+  const key = JSON.stringify([page, order.map(({base:d,chapter}) => [d.path,chapter,d.title,d.usage])])
+  if (key === menuKey) return
+  menuKey = key
+  const groups = new Map()
+  for (const item of order) {
+    const path = item.base.path.split('/')
+    item.filename = path.pop()
+    const chapter = item.chapter
+    if (!groups.has(chapter)) groups.set(chapter, [])
+    groups.get(chapter).push(item)
+  }
+  chapters = []
+  const nav = $('#files nav')
+  nav.replaceChildren()
+  reading.replaceChildren()
+  if (page === 'conditional') reading.append(snapshot)
+  for (const [label,items] of groups) {
+    const node = element('section')
+    const heading = element('h2')
+    heading.append(element('span', String(chapters.length + 1).padStart(2,'0')), label)
+    node.append(heading)
+    const button = element('button', label)
+    button.className = 'chapter'
+    button.onclick = () => jump(node)
+    nav.append(button)
+    chapters.push({label, items, node, button})
+    reading.append(node)
+    for (const item of items) {
+      const {path} = item.base
+      const title = item.base.title.startsWith('任务手册 · ') ? '操作步骤' : item.base.title
+      item.button = element('button', title)
+      item.button.title = path
+      item.button.onclick = () => jump(item.article)
+      nav.append(item.button)
+      item.article = element('article')
+      const subhead = element('h3', title)
+      const edit = element('button','编辑')
+      edit.onclick = () => { select(item); editor.focus() }
+      subhead.append(element('small', item.filename), edit)
+      item.members = item.index = null
+      item.body = element('div')
+      item.article.append(subhead)
+      if (!item.base.live && item.base.usage) {
+        const usage = element('p')
+        usage.className = 'usage'
+        usage.append(element('b', page === 'conditional' ? '触发条件' : '发送方式'),item.base.usage)
+        item.article.append(usage)
+      }
+      item.article.append(item.body)
+      node.append(item.article)
+    }
+  }
+}
+function replaceText(field, value, reset) {
+  const text = normalize(value)
+  if (!reset && field.value === text) return
+  const {selectionStart:start, selectionEnd:end, scrollTop:top} = field
+  field.value = text
+  field.setSelectionRange(reset ? 0 : start, reset ? 0 : end)
+  field.scrollTop = reset ? 0 : top
+}
+const liveFiles = () => order.filter(item => item.base.live && !item.missing)
+const saved = item => (item.conflict || item.base).text.trim()
+const displayed = item => [saved(item), item.base.appendix].filter(Boolean).join('\n\n')
+const fullText = () => liveFiles().map(displayed).join('\n\n')
+let copyNote = '', copyTimer
+function manualText() {
+  return chapters.map(c => [c.label, ...c.items.filter(item => !item.missing).map(item =>
+    item.base.title + ' · ' + item.filename + '\n' + (!item.base.live && item.base.usage ? item.base.usage + '\n' : '') + displayed(item)
+  )].join('\n\n')).join('\n\n')
+}
+$('#copy').onclick = () => copyText(fullText())
+$('#copyAll').onclick = () => copyText(manualText())
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text)
+    copyNote = '已复制'
+  } catch {
+    copyNote = '无法访问剪贴板'
+  }
+  render()
+  clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => { copyNote = ''; render() }, 2200)
+}
+function toolReference(text) {
+  const output = document.createDocumentFragment()
+  try {
+    const tools = JSON.parse(text)
+    if (!tools || Array.isArray(tools) || !Object.keys(tools).length) return
+    for (const [name,tool] of Object.entries(tools)) {
+      if (typeof tool.description !== 'string' || Object.values(tool).some(v => typeof v !== 'string')) return
+      const params = Object.keys(tool).filter(k => k !== 'description')
+      const heading = element('h4')
+      heading.append(element('code', name + '(' + params.join(', ') + ')'))
+      const list = element('dl')
+      for (const key of params) {
+        const term = element('dt')
+        term.append(element('code',key))
+        list.append(term, element('dd',tool[key]))
+      }
+      output.append(heading, tool.description, list)
+    }
+    return output
+  } catch { return }
+}
+// Render the prompt files' Markdown subset. All document text stays in text nodes.
+function inline(parent, text) {
+  for (const part of text.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*)/g)) {
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) parent.append(element('code',part.slice(1,-1)))
+    else if (part.startsWith('**') && part.endsWith('**') && part.length > 4) parent.append(element('b',part.slice(2,-2)))
+    else parent.append(part)
+  }
+}
+function apiIndex(item) {
+  const bar = element('div')
+  bar.className = 'index'
+  const index = item.index = element('select')
+  const members = item.members = []
+  index.setAttribute('aria-label','接口索引')
+  index.append(element('option','接口索引 · 选择跳转'))
+  index.onchange = () => {
+    const target = members[index.selectedIndex - 1]
+    if (!target) return jump(item.article)
+    reading.scrollTop += target.getBoundingClientRect().top - reading.getBoundingClientRect().top - bar.offsetHeight
+    highlight()
+  }
+  const edit = item.article.querySelector('button')
+  edit.textContent = '编辑原文'
+  bar.append(index,edit)
+  return bar
+}
+function renderMarkdown(item, text) {
+  const body = item.body
+  body.className = 'reference'
+  if (item.base.path === apiPath) body.replaceChildren(apiIndex(item))
+  else body.replaceChildren()
+  const lines = text.split('\n')
+  if (lines[0] === '# ' + item.chapter) lines.shift()
+  while (lines.length && !lines[0].trim()) lines.shift()
+  if (lines[0] === '## ' + item.base.title) lines.shift()
+  const cells = line => line.trim().replace(/^\||\|$/g,'').split('|').map(s => s.trim())
+  let paragraph
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim()
+    const heading = line.match(/^(#{1,3})\s+(.+)/) || (item.members && line.startsWith('robot.') && [line,'###',line])
+    if (!line) { paragraph = null; continue }
+    if (heading) {
+      const node = element(heading[1] === '###' ? 'h5' : 'h4')
+      inline(node, heading[2].replace(/^(robot\.\w+)/,'`$1`'))
+      body.append(node)
+      if (item.members) {
+        item.members.push(node)
+        item.index.append(element('option',node.textContent))
+      }
+    } else if (line.startsWith('```')) {
+      const start = ++i
+      while (i < lines.length && lines[i].trim() !== '```') i++
+      const source = lines.slice(start,i).join('\n')
+      const pre = element('pre',source)
+      if (line.slice(3).trim() === 'python') {
+        const example = element('div')
+        example.className = 'example'
+        const label = element('header','Python')
+        const copy = element('button','复制示例')
+        copy.onclick = () => copyText(source)
+        label.append(copy)
+        example.append(label,pre)
+        body.append(example)
+      } else body.append(pre)
+    } else if (line.includes('|') && lines[i+1]?.includes('|') && cells(lines[i+1]).every(v => /^:?-{3,}:?$/.test(v))) {
+      const table = element('table')
+      const header = i
+      while (true) {
+        const row = table.insertRow()
+        for (const value of cells(lines[i])) {
+          const cell = element(i === header ? 'th' : 'td')
+          inline(cell,value)
+          row.append(cell)
+        }
+        if (i === header) i++
+        if (!lines[i+1]?.includes('|')) break
+        i++
+      }
+      body.append(table)
+    } else {
+      if (!paragraph) {
+        paragraph = element('p')
+        body.append(paragraph)
+      } else paragraph.append('\n')
+      inline(paragraph,lines[i])
+      continue
+    }
+    paragraph = null
+  }
+  if (item.index) item.index.hidden = !item.members.length
+}
+function showReading(reset) {
+  for (const item of order) {
+    const text = item.missing ? '磁盘文件已移除，点击编辑查看本页草稿。' : displayed(item)
+    if (item.body.content === text) continue
+    if (!reset && !bookmark) remember()
+    item.body.content = text
+    if (item.base.path.endsWith('.md')) {
+      renderMarkdown(item, text)
+      continue
+    }
+    const tools = item.base.path === 'tools.json' && toolReference(text)
+    if (tools) {
+      item.body.replaceChildren(tools)
+      continue
+    }
+    item.body.replaceChildren()
+    for (const [i,part] of text.split(/(\b(?:robot|task)\.\w+|\b(?:python|skill|finish)(?=\())/g).entries()) {
+      item.body.append(i % 2 ? element('code',part) : part)
+    }
+  }
+  if (!reset) restore()
+  highlight()
+}
+function render(reset = false) {
+  const s = active
+  if (s === undefined) return
+  for (const link of links) {
+    const unsaved = documents.some(item => item.base.page === link.dataset.page && pending(item))
+    link.toggleAttribute('data-pending',unsaved)
+    link.title = unsaved ? '有未保存的修改' : ''
+  }
+  if (s) $('#overview').removeAttribute('aria-current')
+  if (s) for (const c of chapters) c.button.setAttribute('aria-current', String(c.items.includes(s)))
+  for (const item of order) {
+    if (s) item.button.setAttribute('aria-current', String(s === item))
+    const mark = item.conflict ? '冲突' : item.error ? '失败' : pending(item) ? '待保存' : ''
+    if (mark) item.button.dataset.mark = mark
+    else delete item.button.dataset.mark
+  }
+  const live = liveFiles()
+  const text = s ? s.text : manualText()
+  $('#panes').hidden = $('#back').hidden = !s
+  reading.hidden = $('#copyAll').hidden = !!s
+  $('#copy').hidden = !!s || page !== 'resident'
+  $('#copyAll').textContent = page === 'conditional' ? '复制条件模板' : '复制本页'
+  $('#copyAll').classList.toggle('primary', page === 'conditional')
+  if (!s) showReading(reset)
+  $('h1').textContent = s ? s.base.title : reading.getAttribute('aria-label')
+  $('#path').textContent = s ? s.base.path + (!s.base.live && s.base.usage ? ' · ' + s.base.usage : '') :
+    page === 'resident' ? order.length + ' 个文件 · ' + live.length + ' 段系统正文，工具定义单独发送' :
+    '运行时消息只读 · ' + order.length + ' 个条件模板可编辑'
+  editor.readOnly = !s
+  if (s && !composing) replaceText(editor, text, reset)
+  $('#conflict').hidden = disk.hidden = !s?.conflict
+  if (s?.conflict) replaceText(disk, s.conflict.text, reset)
+  $('#error').hidden = !!s?.conflict || (!s?.error && !s?.missing)
+  $('#error').textContent = s?.missing ? '磁盘文件已移除，草稿仍保留在本页。' : s?.error || ''
+  $('#save').hidden = !s || !!s.conflict
+  $('#save').disabled = !s || s.saving || s.missing || !dirty(s)
+  $('#status').className = s?.error || s?.conflict || s?.missing ? 'warn' : ''
+  $('#status').textContent = !s ? copyNote : s.conflict ? '版本冲突' : s.missing || s.error ? '未保存' :
+    s.saving ? '正在保存…' : dirty(s) ? '等待自动保存' : s.note || '已同步'
+  $('#hint').textContent = s ? '自动保存 · Ctrl / ⌘ + S 立即保存' : order.some(pending) ? '有未保存的修改，本页仅显示磁盘版本' : '修改从下一轮决策生效'
+  $('#count').textContent = Array.from(text).length.toLocaleString('zh-CN') + ' 字符'
+}
+function schedule(s) {
+  clearTimeout(s.timer)
+  s.timer = setTimeout(() => save(s), 800)
+}
+editor.oncompositionstart = () => { composing = true }
+editor.oncompositionend = () => { composing = false; if (active) schedule(active) }
+editor.oninput = () => {
+  if (!active) return
+  active.text = editor.value
+  active.error = active.note = ''
+  schedule(active)
+  render()
+}
+function reconcile(s, d) {
+  if (s.saving) return
+  s.missing = false
+  if (d.version === s.base.version) {
+    s.base = d
+    s.conflict = null
+    return
+  }
+  if ((dirty(s) || s.conflict || (active === s && composing)) && s.text !== d.text) {
+    s.conflict = d
+    clearTimeout(s.timer)
+    return
+  }
+  Object.assign(s, {base:d, text:d.text, conflict:null, error:'', note:'已从磁盘更新'})
+}
+async function poll() {
+  const start = generation
+  try {
+    const response = await fetch(api, {cache:'no-store', headers:tag ? {'If-None-Match':tag} : {},
+      signal:AbortSignal.timeout(6000)})
+    if (response.status !== 304) {
+      const data = await response.json()
+      if (!response.ok) throw Error(data.error || '无法读取文件')
+      if (start !== generation) return
+      if (!selector.options.length) {
+        for (const [key, title] of Object.entries(data.tasks)) selector.add(new Option(title, key))
+        selector.value = task
+        for (const link of links) link.search = location.search
+      }
+      const seen = new Set()
+      documents = data.documents.map(d => {
+        seen.add(d.path)
+        if (!states.has(d.path)) states.set(d.path, {base:d, text:d.text})
+        const s = states.get(d.path)
+        reconcile(s, d)
+        return s
+      })
+      for (const [path,s] of states) {
+        if (seen.has(path)) continue
+        if (pending(s)) {
+          s.missing = true
+          s.conflict = null
+          documents.push(s)
+        } else states.delete(path)
+      }
+      buildMenu()
+      if (active === undefined || (active && !order.includes(active))) select(null)
+      else render()
+      tag = response.headers.get('ETag') || ''
+    }
+    $('#connection').className = 'ok'
+    $('#connection').textContent = '实时同步'
+    $('#connection').title = ''
+  } catch (error) {
+    $('#connection').className = 'warn'
+    $('#connection').textContent = '读取失败，重试中'
+    $('#connection').title = error.message
+    if (active === undefined) $('h1').textContent = '读取失败 · ' + error.message
+  } finally { setTimeout(poll, 1000) }
+}
+async function save(s) {
+  if (!s || s.saving || s.conflict || s.missing || !dirty(s) || (s === active && composing)) return
+  clearTimeout(s.timer)
+  s.saving = true
+  s.error = ''
+  generation++
+  render()
+  const {path,version} = s.base, text = s.text
+  try {
+    const response = await fetch(api, {
+      method:'PUT', headers:{'Content-Type':'application/json','X-RUA-Editor':'1'},
+      body:JSON.stringify({path,version,text}), signal:AbortSignal.timeout(10000)
+    })
+    const data = await response.json()
+    if (response.status === 409 && data.document) {
+      s.conflict = data.document
+      s.error = data.error
+    } else if (!response.ok || !data.document) {
+      throw Error(data.error || '保存失败')
+    } else {
+      s.base = data.document
+      if (s.text === text) s.text = s.base.text
+      s.note = '已保存'
+      if (dirty(s)) schedule(s)
+    }
+  } catch (error) {
+    s.error = error.message + '。草稿保留在本页，可点击保存重试。'
+  } finally {
+    s.saving = false
+    generation++
+    tag = ''
+    render()
+  }
+}
+$('#save').onclick = () => save(active)
+function resolveConflict(keep) {
+  const s = active
+  const d = s.conflict
+  if (!confirm(keep ? '确认用当前草稿覆盖磁盘中的版本？' : '确认放弃当前草稿？此操作无法撤销。')) return
+  s.base = d
+  s.conflict = null
+  s.error = s.note = ''
+  if (!keep) s.text = d.text
+  render()
+  if (keep) save(s)
+}
+$('#keep').onclick = () => resolveConflict(true)
+$('#discard').onclick = () => resolveConflict(false)
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') menu(false)
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault()
+    save(active)
+  }
+})
+window.addEventListener('beforeunload', e => {
+  if (documents.some(pending)) {
+    e.preventDefault()
+    e.returnValue = true
+  }
+})
+if (location.protocol === "file:") {
+  $("h1").textContent = "通过本机服务编辑提示词"
+  $("#path").textContent = "在 x1-rua 项目目录运行 ./run.sh --prompts，然后打开下方链接。"
+  $("#connection").textContent = "本地文件"
+  $("#pages").hidden = $(".actions").hidden = $("aside").hidden = $("#menu").hidden = true
+  $("main").style.gridColumn = "1 / -1"
+  $("main").style.margin = "24px"
+  const link = document.createElement("a")
+  link.href = "http://127.0.0.1:8765/"
+  link.textContent = "打开本机编辑器 · " + link.href
+  link.style.cssText = "margin:24px 3vw;color:var(--green);overflow-wrap:anywhere"
+  $("#panes").replaceChildren(link)
+} else {
+  updatePage()
+  poll()
+}
+</script>
+</html>

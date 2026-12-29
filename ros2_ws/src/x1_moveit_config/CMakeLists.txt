@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(x1_moveit_config)
+find_package(ament_cmake REQUIRED)
+install(FILES planners.yaml grasp.yaml DESTINATION share/${PROJECT_NAME})
+ament_package()

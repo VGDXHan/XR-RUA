@@ -1,0 +1,35 @@
+[
+  {
+    "names": [
+      "雪克壶",
+      "摇酒壶",
+      "shaker",
+      "cocktail shaker",
+      "metal cocktail shaker",
+      "stainless steel cocktail shaker"
+    ],
+    "prompt": "metal cylinder"
+  },
+  {
+    "names": [
+      "透明塑料杯",
+      "塑料杯",
+      "透明杯",
+      "cup",
+      "plastic cup",
+      "transparent plastic cup",
+      "clear plastic cup",
+      "clear cup"
+    ],
+    "prompt": "transparent plastic cup"
+  },
+  {
+    "names": [
+      "带冰杯",
+      "带冰透明杯",
+      "带冰塑料杯",
+      "plastic cup with ice"
+    ],
+    "prompt": "transparent plastic cup"
+  }
+]

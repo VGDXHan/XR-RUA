@@ -1,0 +1,13 @@
+# How the reachable grasps are ranked. Each term runs from 0 to 1, the weights say what matters more.
+/**:
+  ros__parameters:
+    grasp:
+      weights:
+        level: 0.30     # the hand is level, nothing left at 45 degrees down
+        depth: 0.20     # the target sits deep on the soft pads
+        outside: 0.20   # the hand comes from its own side of the robot
+        travel: 0.10    # little arm movement up to the grasp
+        limits: 0.07    # away from the joint limits
+        obstacles: 0.07 # away from everything but the target
+        other: 0.06     # away from where the other arm still has to pass
+      time_weight: 0.10 # taken off per second when the paths of the best grasps are compared

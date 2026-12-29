@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(x1_rua_bringup)
+find_package(ament_cmake REQUIRED)
+install(FILES system.launch.py DESTINATION share/${PROJECT_NAME})
+ament_package()

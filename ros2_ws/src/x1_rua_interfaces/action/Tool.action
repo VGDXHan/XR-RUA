@@ -1,0 +1,8 @@
+string call_id
+string arguments
+---
+bool success
+string payload
+string reason
+---
+string phase

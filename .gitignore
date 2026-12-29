@@ -1,0 +1,59 @@
+# Local environment and settings
+.venv/
+*.local.json
+.env
+.env.local
+
+# Caches
+.cache/
+cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.py[cod]
+
+# Runtime logs
+logs/
+log/
+*.log
+*.log.*
+events.out.tfevents.*
+
+# Model weights (vendor also has Python packages named models)
+/models/
+/model/
+weights/
+checkpoints/
+checkpoint-*/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+*.bin
+
+# Local datasets
+/data/
+/dataset/
+/datasets/
+*.parquet
+*.arrow
+*.hdf5
+*.h5
+
+/.bigmodel-key
+/.bigmodel-key.*
+/.openai-key
+/.openai-key.*
+
+# Offline MuJoCo
+/.sim-venv/
+/sim-output/
+/MUJOCO_LOG.TXT
+
+/robot.local.sh
+/output/
+*.whl
+/assets/*.jpg

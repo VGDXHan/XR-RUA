@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X1 RUA 系统架构</title>
+<style>:root{--bg:#fff;--fg:#1d2723;--mut:#5a6963;--lane:#f3f6f5;--line:#5a6963;--grid:#dbe2df;--a:#d5e6f7;--ab:#33699c;--b:#d3ecdf;--bb:#22795a;--c:#fbe3c4;--cb:#a7661a;--n:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#141a18;--fg:#e6ece9;--mut:#9fada7;--lane:#1c2422;--line:#9fada7;--grid:#2e3936;--a:#1f3a54;--ab:#74a9da;--b:#1b4435;--bb:#62bd98;--c:#523815;--cb:#dda154;--n:#232d2a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1280px;margin:0 auto;padding:0 0 28px}
+details{max-width:1120px;margin:4px auto;padding:0 20px}
+summary{cursor:pointer;font-size:16px;font-weight:600;padding:12px 0;border-top:1px solid var(--grid)}
+details[open] summary{margin-bottom:8px}
+.fig{overflow-x:auto}svg{display:block;min-width:900px;width:100%;height:auto;font-family:inherit}
+.lane{fill:var(--lane)}.box{stroke-width:1.5;fill:var(--n);stroke:var(--line)}
+.a{fill:var(--a);stroke:var(--ab)}.b{fill:var(--b);stroke:var(--bb)}.c{fill:var(--c);stroke:var(--cb)}
+.t{font-size:16px;font-weight:600;text-anchor:middle;fill:var(--fg)}.s,.l{font-size:13px;fill:var(--mut)}.s{text-anchor:middle;fill:var(--fg)}
+.ln{font-size:15px;font-weight:600;fill:var(--fg)}.num{font-size:12px;text-anchor:middle;fill:var(--mut)}.onbar{font-size:13px;text-anchor:middle;fill:var(--fg)}
+.edge{fill:none;stroke:var(--line);stroke-width:1.6}.dash{stroke-dasharray:5 4}.grid{stroke:var(--grid)}#arr path{fill:var(--line)}
+.done{fill:var(--b);stroke:var(--bb)}.svc{fill:var(--a);stroke:var(--ab)}.new{fill:var(--c);stroke:var(--cb)}.todo{fill:var(--n);stroke:var(--line);stroke-dasharray:6 4}
+.key{display:flex;gap:24px;flex-wrap:wrap;margin:0 0 14px;font-size:14px}.key svg{display:inline-block;min-width:0;width:26px;height:16px;vertical-align:-3px;margin-right:6px}
+
+.overview{min-width:0;margin:auto;background:white;print-color-adjust:exact}
+@media print{@page{size:A4 landscape;margin:8mm}main{padding:0}details:not([open]){display:none}details{break-before:page}}
+</style></head><body><main>
+<div class="fig"><svg class="overview" viewBox="0 0 1440 700" role="img" aria-labelledby="figure-title figure-desc" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" xmlns="http://www.w3.org/2000/svg">
+<title id="figure-title">X1 RUA 系统架构</title>
+<desc id="figure-desc">Harness 将静态规则、设备声明和动态观测组装为模型输入。主模型通过 Python 调用机器人接口。图中的 pour 和 shake 由对应 Skill 注入，读取手册后下一轮可用。ROS 2 感知层提供观测和场景快照，规划层接收目标并生成轨迹，X1 执行后回传实测结果。</desc>
+<defs>
+<marker id="head-17232e" orient="auto" markerUnits="userSpaceOnUse" refX="13" refY="6" markerWidth="14" markerHeight="12"><path d="M0 0L14 6 0 12 3 6Z" fill="#17232e"/></marker>
+<marker id="head-007c5e" orient="auto" markerUnits="userSpaceOnUse" refX="13" refY="6" markerWidth="14" markerHeight="12"><path d="M0 0L14 6 0 12 3 6Z" fill="#007c5e"/></marker>
+<marker id="head-475765" orient="auto" markerUnits="userSpaceOnUse" refX="13" refY="6" markerWidth="14" markerHeight="12"><path d="M0 0L14 6 0 12 3 6Z" fill="#475765"/></marker>
+<marker id="head-006ca8" orient="auto" markerUnits="userSpaceOnUse" refX="13" refY="6" markerWidth="14" markerHeight="12"><path d="M0 0L14 6 0 12 3 6Z" fill="#006ca8"/></marker>
+</defs>
+<text x="28" y="46" font-size="30" font-weight="700" fill="#17232e" text-anchor="start">X1 RUA 系统架构</text>
+<path d="M884 37h43" fill="none" stroke="#17232e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-17232e)"/>
+<text x="939" y="44" font-size="19" font-weight="400" fill="#17232e" text-anchor="start">请求与调用</text>
+<path d="M1072 37h43" fill="none" stroke="#475765" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-475765)"/>
+<text x="1127" y="44" font-size="19" font-weight="400" fill="#475765" text-anchor="start">按需读取</text>
+<path d="M1259 37h43" fill="none" stroke="#007c5e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-007c5e)"/>
+<text x="1314" y="44" font-size="19" font-weight="400" fill="#007c5e" text-anchor="start">观测与回执</text>
+<path d="M28 66H1412" fill="none" stroke="#aab7c1" stroke-width="1.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="93" width="454" height="381" rx="7" fill="white" stroke="#006ca8" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="49" y="129" font-size="26" font-weight="700" fill="#006ca8" text-anchor="start">Harness</text>
+<text x="461" y="128" font-size="20" font-weight="400" fill="#475765" text-anchor="end">RAP 上下文</text>
+<rect x="43" y="148" width="424" height="138" rx="4" fill="#f0f3f5" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="82" y="226" font-size="21" font-weight="700" fill="#475765" text-anchor="middle">静态</text>
+<path d="M119 166V268" fill="none" stroke="#aab7c1" stroke-width="1.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(155 171)">
+<path d="M4 1h29l11 11v40H4z M33 1v12h11 M12 18l3 3 6-7 M26 18h10 M12 32l3 3 6-7 M26 32h10 M12 44h24" fill="none" stroke="#475765" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(266 170)">
+<path d="M24 1l21 12v25L24 51 3 38V13z M3 13l21 13 21-13 M24 26v25 M24 26V12 M24 26l-12 7 M24 26l12 7" fill="none" stroke="#475765" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(377 173)">
+<path d="M0 2h50v44H0z M0 13h50 M7 7h2m5 0h2 M17 22l-8 8 8 8 M33 22l8 8-8 8 M28 20l-6 19" fill="none" stroke="#475765" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="179" y="260" font-size="20" font-weight="400" fill="#17232e" text-anchor="middle">通用规则</text>
+<text x="290" y="260" font-size="20" font-weight="400" fill="#17232e" text-anchor="middle">设备声明</text>
+<text x="402" y="260" font-size="20" font-weight="400" fill="#17232e" text-anchor="middle">接口定义</text>
+<rect x="43" y="299" width="424" height="160" rx="4" fill="#def3ea" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="82" y="387" font-size="21" font-weight="700" fill="#007c5e" text-anchor="middle">动态</text>
+<path d="M119 317V441" fill="none" stroke="#83b8a8" stroke-width="1.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(139 326)">
+<path d="M1 2h32v23H15l-9 7v-7H1z M8 10h18M8 17h11" fill="none" stroke="#007c5e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="181" y="350" font-size="19" font-weight="400" fill="#17232e" text-anchor="start">指令与插话</text>
+<g transform="translate(302 326)">
+<path d="M1 3v9h9 M2 12a15 15 0 1 1 1 14 M17 8v10l8 4" fill="none" stroke="#007c5e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="344" y="350" font-size="19" font-weight="400" fill="#17232e" text-anchor="start">会话历史</text>
+<g transform="translate(139 400)">
+<path d="M1 8h7l4-6h10l4 6h7v21H1z M23 18a6 6 0 1 1-12 0 6 6 0 1 1 12 0" fill="none" stroke="#007c5e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="181" y="424" font-size="19" font-weight="400" fill="#17232e" text-anchor="start">现场观测 · 实测、图像与执行动态</text>
+<rect x="604" y="117" width="196" height="89" rx="4" fill="white" stroke="#aab7c1" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="702" y="151" font-size="22" font-weight="700" fill="#475765" text-anchor="middle">Skill</text>
+<text x="702" y="184" font-size="19" font-weight="400" fill="#475765" text-anchor="middle">手册 · 参考资料</text>
+<path d="M601 163H486" fill="none" stroke="#475765" stroke-width="2.4" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-475765)"/>
+<text x="544" y="150" font-size="18" font-weight="400" fill="#475765" text-anchor="middle">补充上下文</text>
+<path d="M922 123H832V163H804" fill="none" stroke="#475765" stroke-width="2.4" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-475765)"/>
+<text x="870" y="111" font-size="18" font-weight="400" fill="#475765" text-anchor="middle">按需读取</text>
+<path d="M484 292H532V333H584" fill="none" stroke="#17232e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-17232e)"/>
+<text x="533" y="275" font-size="19" font-weight="400" fill="#17232e" text-anchor="middle">图文输入</text>
+<rect x="588" y="270" width="228" height="124" rx="5" fill="#deeff8" stroke="#006ca8" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="702" y="322" font-size="29" font-weight="700" fill="#006ca8" text-anchor="middle">主模型</text>
+<text x="702" y="362" font-size="21" font-weight="400" fill="#17232e" text-anchor="middle">多模态决策</text>
+<path d="M819 333H889V165H938" fill="none" stroke="#17232e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-17232e)"/>
+<text x="875" y="285" font-size="19" font-weight="400" fill="#17232e" text-anchor="end">调用</text>
+<path d="M922 444H485" fill="none" stroke="#007c5e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-007c5e)"/>
+<text x="702" y="432" font-size="20" font-weight="700" fill="#007c5e" text-anchor="middle">按票据将执行结果写回发起轮</text>
+<rect x="924" y="93" width="488" height="381" rx="7" fill="none" stroke="#006ca8" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="945" y="129" font-size="26" font-weight="700" fill="#006ca8" text-anchor="start">RUA Tools</text>
+<text x="1391" y="128" font-size="20" font-weight="400" fill="#475765" text-anchor="end">原生工具与本体接口</text>
+<rect x="941" y="140" width="454" height="49" rx="4" fill="#deeff8" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="996" y="171" font-size="20" font-weight="700" fill="#006ca8" text-anchor="middle">skill</text>
+<text x="1168" y="171" font-size="20" font-weight="700" fill="#006ca8" text-anchor="middle">finish</text>
+<text x="1340" y="171" font-size="20" font-weight="700" fill="#006ca8" text-anchor="middle">python</text>
+<path d="M1340 190V223H1311" fill="none" stroke="#006ca8" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-006ca8)"/>
+<g transform="translate(1115 206)">
+<path d="M0 0h42v36H0z M7 9l9 8-9 8 M21 25h13" fill="none" stroke="#006ca8" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1231" y="231" font-size="21" font-weight="700" fill="#17232e" text-anchor="middle">Python 内核</text>
+<text x="1231" y="260" font-size="18" font-weight="400" fill="#475765" text-anchor="middle">按需监测 · 下放调速与全局中断</text>
+<path d="M1100 230H1065V285" fill="none" stroke="#006ca8" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-006ca8)"/>
+<text x="1048" y="261" font-size="18" font-weight="400" fill="#006ca8" text-anchor="end">RPC</text>
+<rect x="941" y="289" width="454" height="170" rx="4" fill="#f1f8fc" stroke="none" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="957" y="319" font-size="22" font-weight="700" fill="#006ca8" text-anchor="start">robot.*</text>
+<path d="M956 334H1234" fill="none" stroke="#a2bfcf" stroke-width="1.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1317" y="317" font-size="19" font-weight="700" fill="#475765" text-anchor="middle">Skill 注入</text>
+<path d="M1252 343V334H1309L1317 326L1325 334H1382V343" fill="none" stroke="#475765" stroke-width="1.8" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(959 354)">
+<path d="M1 13V1h12 M29 1h12v12 M41 29v12H29 M13 41H1V29 M28 19a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M26 26l8 8" fill="none" stroke="#006ca8" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="980" y="432" font-size="20" font-weight="700" fill="#006ca8" text-anchor="middle">find</text>
+<g transform="translate(1034 354)">
+<path d="M13 0h16v10H13z M4 11h34 M4 11v19h6 M38 11v19h-6 M14 27h14v14H14z" fill="none" stroke="#006ca8" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1055" y="432" font-size="20" font-weight="700" fill="#006ca8" text-anchor="middle">grasp</text>
+<g transform="translate(1109 354)">
+<path d="M4 36C21 36 11 7 38 7 M30 1l9 6-9 6 M8 36a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="#006ca8" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1130" y="432" font-size="20" font-weight="700" fill="#006ca8" text-anchor="middle">goto</text>
+<g transform="translate(1184 354)">
+<path d="M12 1h18v12H12z M4 39V19h34v20 M4 38h8 M38 38h-8 M21 13v6" fill="none" stroke="#006ca8" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1205" y="432" font-size="20" font-weight="700" fill="#006ca8" text-anchor="middle">gripper</text>
+<g transform="translate(1259 354)">
+<path d="M1 18L20 1l11 11-19 18z M28 12h7 M24 29l2 12h12l2-12 M33 19l-2 4 M33 19l2 4" fill="none" stroke="#006ca8" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1280" y="432" font-size="20" font-weight="700" fill="#006ca8" text-anchor="middle">pour</text>
+<g transform="translate(1334 354)">
+<path d="M12 8l16-6 10 30-16 6z M15 16l16-6 M6 6l-4 9 9 4 M3 15l7-3 M39 17l4 9-4 9" fill="none" stroke="#006ca8" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1355" y="432" font-size="20" font-weight="700" fill="#006ca8" text-anchor="middle">shake</text>
+<rect x="28" y="540" width="939" height="137" rx="6" fill="#f0f3f5" stroke="#aab7c1" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M308 552V478" fill="none" stroke="#007c5e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-007c5e)"/>
+<text x="326" y="514" font-size="19" font-weight="400" fill="#007c5e" text-anchor="start">图像 · 关节 · 物体几何</text>
+<path d="M1130 478V515H766V552" fill="none" stroke="#17232e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-17232e)"/>
+<text x="938" y="505" font-size="19" font-weight="400" fill="#17232e" text-anchor="middle">运动目标</text>
+<path d="M1245 551V478" fill="none" stroke="#007c5e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-007c5e)"/>
+<text x="1261" y="518" font-size="19" font-weight="400" fill="#007c5e" text-anchor="start">实测反馈</text>
+<text x="91" y="617" font-size="23" font-weight="700" fill="#475765" text-anchor="middle">ROS 2</text>
+<rect x="152" y="556" width="329" height="105" rx="4" fill="white" stroke="#aab7c1" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="316" y="584" font-size="22" font-weight="700" fill="#17232e" text-anchor="middle">感知层</text>
+<text x="316" y="617" font-size="19" font-weight="400" fill="#17232e" text-anchor="middle">SAM3 分割 · LingBot-Depth 定位</text>
+<text x="316" y="645" font-size="19" font-weight="400" fill="#475765" text-anchor="middle">物体融合 · 环境建图</text>
+<path d="M484 621H606" fill="none" stroke="#17232e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-17232e)"/>
+<text x="545" y="606" font-size="19" font-weight="400" fill="#17232e" text-anchor="middle">场景快照</text>
+<rect x="610" y="556" width="340" height="105" rx="4" fill="white" stroke="#aab7c1" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="780" y="584" font-size="22" font-weight="700" fill="#17232e" text-anchor="middle">规划层</text>
+<text x="780" y="617" font-size="19" font-weight="400" fill="#17232e" text-anchor="middle">MoveIt 2 · 双臂共享场景</text>
+<text x="780" y="645" font-size="19" font-weight="400" fill="#475765" text-anchor="middle">路径规划 · 轨迹复核</text>
+<path d="M953 621H1086" fill="none" stroke="#17232e" stroke-width="2.4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-17232e)"/>
+<text x="1023" y="606" font-size="19" font-weight="400" fill="#17232e" text-anchor="middle">定时轨迹</text>
+<rect x="1090" y="556" width="322" height="105" rx="6" fill="#f0f3f5" stroke="#aab7c1" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="1251" y="584" font-size="22" font-weight="700" fill="#17232e" text-anchor="middle">执行层</text>
+<text x="1251" y="617" font-size="19" font-weight="400" fill="#17232e" text-anchor="middle">双臂轨迹协调 · X1 SDK</text>
+<text x="1251" y="645" font-size="19" font-weight="400" fill="#475765" text-anchor="middle">同臂按序 · 异臂独立</text>
+</svg></div>
+<details><summary>系统详图 · 进程、规划、执行与感知</summary>
+<div class="key"><span><svg><rect class="box done" x="1" y="1" width="24" height="14" rx="3"/></svg>已使用话题或标准接口</span><span><svg><rect class="box svc" x="1" y="1" width="24" height="14" rx="3"/></svg>已是独立进程，仍由主程序调用</span><span><svg><rect class="box todo" x="1" y="1" width="24" height="14" rx="3"/></svg>在主程序里</span><span><svg><rect class="box new" x="1" y="1" width="24" height="14" rx="3"/></svg>待开发</span></div>
+<div class="fig"><svg viewBox="0 -600 1120 2875" role="img" aria-label="从入口、工具、规划、执行、感知到设备、评测、抓取预览、统一机器人模型、连接管理和三维障碍显示的完整系统。">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="lane" x="0" y="-590" width="1120" height="118" rx="8"/><text class="ln" x="18" y="-560">复核</text>
+<rect class="lane" x="0" y="-457" width="1120" height="235" rx="8"/><text class="ln" x="18" y="-427">会话</text>
+<rect class="lane" x="0" y="-205" width="1120" height="90" rx="8"/><text class="ln" x="18" y="-175">入口</text>
+<rect class="lane" x="0" y="-100" width="1120" height="190" rx="8"/><text class="ln" x="18" y="-70">决策</text>
+<rect class="lane" x="0" y="105" width="1120" height="205" rx="8"/><text class="ln" x="18" y="135">工具</text>
+<rect class="lane" x="0" y="325" width="1120" height="315" rx="8"/><text class="ln" x="18" y="355">规划</text>
+<rect class="lane" x="0" y="655" width="1120" height="245" rx="8"/><text class="ln" x="18" y="685">执行</text>
+<rect class="lane" x="0" y="915" width="1120" height="370" rx="8"/><text class="ln" x="18" y="945">感知</text>
+<rect class="lane" x="0" y="1300" width="1120" height="100" rx="8"/><text class="ln" x="18" y="1330">设备</text>
+<rect class="lane" x="0" y="1415" width="1120" height="100" rx="8"/><text class="ln" x="18" y="1445">评测</text>
+<rect class="lane" x="0" y="1530" width="1120" height="128" rx="8"/><text class="ln" x="18" y="1560">只读</text>
+<rect class="lane" x="0" y="1673" width="1120" height="248" rx="8"/><text class="ln" x="18" y="1703">模型</text>
+<rect class="lane" x="0" y="1936" width="1120" height="120" rx="8"/><text class="ln" x="18" y="1966">连接</text>
+<rect class="lane" x="0" y="2071" width="1120" height="194" rx="8"/><text class="ln" x="18" y="2101">显示</text>
+<rect class="box todo" x="86" y="-570" width="260" height="76" rx="6"/><text class="t" x="216.0" y="-544">历史会话 · 手动选择</text><text class="s" x="216.0" y="-526">读取最后完整快照、上次轮廓</text><text class="s" x="216.0" y="-509">静态手册与参考资料从源文件读</text>
+<rect class="box todo" x="425" y="-570" width="270" height="76" rx="6"/><text class="t" x="560.0" y="-544">模型 · 只读复核</text><text class="s" x="560.0" y="-526">当前 SAM3 候选与历史目标对应</text><text class="s" x="560.0" y="-509">不能确认的目标保留未知</text>
+<rect class="box todo" x="775" y="-570" width="300" height="76" rx="6"/><text class="t" x="925.0" y="-544">StationScene · 当前跟踪</text><text class="s" x="925.0" y="-526">新图定位、逻辑编号映射、恢复标注</text><text class="s" x="925.0" y="-509">等待新指令，不重放历史动作</text>
+<path class="edge " d="M346 -534H421" marker-end="url(#arr)"/>
+<path class="edge " d="M695 -534H771" marker-end="url(#arr)"/>
+<path class="edge " d="M178 -437V-490" marker-end="url(#arr)"/>
+<path class="edge " d="M775 -508H740V-340H900V-326" marker-end="url(#arr)"/>
+<text class="l" x="747" y="-464" text-anchor="start">实测</text>
+<rect class="box todo" x="86" y="-437" width="260" height="76" rx="6"/><text class="t" x="216.0" y="-411">SessionWriter · 异步归档</text><text class="s" x="216.0" y="-393">每轮原话、执行事件、观测与目标</text><text class="s" x="216.0" y="-376">图片、掩膜、完整快照索引</text>
+<rect class="box todo" x="425" y="-437" width="270" height="76" rx="6"/><text class="t" x="560.0" y="-411">模型 · 后台压缩</text><text class="s" x="560.0" y="-393">128K · 可用输入的 80% 触发</text><text class="s" x="560.0" y="-376">只替换 T−4 之前的前缀，保留原档</text>
+<rect class="box todo" x="775" y="-437" width="300" height="76" rx="6"/><text class="t" x="925.0" y="-411">持物异常 · 本地告警</text><text class="s" x="925.0" y="-393">先提示，再由模型只读分析最新观测</text><text class="s" x="925.0" y="-376">用户决定下一步，正常关闭停止监视</text>
+<path class="edge " d="M346 -413H421" marker-end="url(#arr)"/>
+<text class="l" x="385" y="-422" text-anchor="middle">队首</text>
+<path class="edge dash" d="M425 -379H350" marker-end="url(#arr)"/>
+<text class="l" x="385" y="-387" text-anchor="middle">摘要</text>
+<rect class="box todo" x="86" y="-322" width="260" height="80" rx="6"/><text class="t" x="216.0" y="-294">Conversation · 会话</text><text class="s" x="216.0" y="-276">自动附带历史，后台压缩早期记录</text><text class="s" x="216.0" y="-259">已读技能与对话在同一会话内复用</text>
+<rect class="box todo" x="425" y="-322" width="270" height="80" rx="6"/><text class="t" x="560.0" y="-294">原生工具 · 任务控制</text><text class="s" x="560.0" y="-276">python 调用本体工具，接收执行回执</text><text class="s" x="560.0" y="-259">finish 停稳后结束，保留持物</text>
+<rect class="box todo" x="775" y="-322" width="300" height="80" rx="6"/><text class="t" x="925.0" y="-294">PhysicalState · 设备连接</text><text class="s" x="925.0" y="-276">绑定、原位、实测释放与关系版本</text><text class="s" x="925.0" y="-259">重连用接触、现场辨认与 TF 复核</text>
+<path class="edge " d="M160 -322V-357" marker-end="url(#arr)"/>
+<path class="edge dash" d="M270 -361V-326" marker-end="url(#arr)"/>
+<text class="l" x="216" y="-338" text-anchor="middle">归档 / 读取</text>
+<path class="edge " d="M346 -295H421" marker-end="url(#arr)"/>
+<path class="edge dash" d="M425 -265H350" marker-end="url(#arr)"/>
+<text class="l" x="385" y="-303" text-anchor="middle">上下文</text>
+<text class="l" x="385" y="-272" text-anchor="middle">本轮</text>
+<path class="edge " d="M695 -295H771" marker-end="url(#arr)"/>
+<path class="edge dash" d="M775 -265H699" marker-end="url(#arr)"/>
+<text class="l" x="735" y="-303" text-anchor="middle">交接</text>
+<text class="l" x="735" y="-272" text-anchor="middle">实测</text>
+<path class="edge " d="M925 -322V-357" marker-end="url(#arr)"/>
+<text class="l" x="935" y="-337" text-anchor="start">滑脱或反馈中断</text>
+<path class="edge " d="M560 -192V-238" marker-end="url(#arr)"/>
+<path class="edge " d="M477 -192V-214H295V-238" marker-end="url(#arr)"/>
+<text class="l" x="385" y="-221" text-anchor="middle">新建 / 恢复</text>
+<rect class="box todo" x="110" y="-192" width="220" height="64" rx="6"/><text class="t" x="220.0" y="-164">仿真工作台</text><text class="s" x="220.0" y="-146">./sim.sh --workbench</text>
+<rect class="box todo" x="450" y="-192" width="220" height="64" rx="6"/><text class="t" x="560.0" y="-172">实机工作台 · ./run.sh</text><text class="s" x="560.0" y="-154">流式代码 → 首行注释作标题</text><text class="s" x="560.0" y="-137">执行事件 → 行高亮、回执与异常</text>
+<rect class="box todo" x="790" y="-192" width="220" height="64" rx="6"/><text class="t" x="900.0" y="-164">命令行仿真</text><text class="s" x="900.0" y="-146">./sim.sh --scripted / --glm</text>
+<path class="edge " d="M220 -128V-107H470V-90" marker-end="url(#arr)"/>
+<path class="edge " d="M560 -128V-90" marker-end="url(#arr)"/>
+<text class="l" x="552" y="-111" text-anchor="end">用户插话</text>
+<path class="edge " d="M900 -128V-107H665V-90" marker-end="url(#arr)"/>
+<path class="edge dash" d="M590 -86V-124" marker-end="url(#arr)"/>
+<text class="l" x="598" y="-111" text-anchor="start">执行事件</text>
+<rect class="box todo" x="110" y="-86" width="200" height="64" rx="6"/><text class="t" x="210.0" y="-66">提示词与 Skill</text><text class="s" x="210.0" y="-48">目录、手册、文件、参考图</text><text class="s" x="210.0" y="-31">按需读取，会话复用技能</text>
+<rect class="box todo" x="440" y="-86" width="240" height="64" rx="6"/><text class="t" x="560.0" y="-66">Agent · RAP</text><text class="s" x="560.0" y="-48">现场观测含相机原图、在途票据与告警</text><text class="s" x="560.0" y="-31">完成结果按票据归回发起语句</text>
+<rect class="box todo" x="820" y="-86" width="240" height="64" rx="6"/><text class="t" x="940.0" y="-66">工作台选模型 · GPT / GLM</text><text class="s" x="940.0" y="-48">默认 Astra · Responses · low</text><text class="s" x="940.0" y="-31">GLM · Chat Completions</text>
+<path class="edge " d="M310 -43H436" marker-end="url(#arr)"/>
+<path class="edge dash" d="M440 -66H314" marker-end="url(#arr)"/>
+<text class="l" x="375" y="-73" text-anchor="middle">skill</text>
+<text class="l" x="375" y="-28" text-anchor="middle">手册、参考图</text>
+<path class="edge " d="M680 -64H816" marker-end="url(#arr)"/>
+<text class="l" x="748" y="-72" text-anchor="middle">手册、图像、状态</text>
+<path class="edge " d="M820 -42H684" marker-end="url(#arr)"/>
+<text class="l" x="748" y="-24" text-anchor="middle">多项原生调用</text>
+<path class="edge dash" d="M440 -38H425V108H450V226" marker-end="url(#arr)"/>
+<text class="l" x="419" y="8" text-anchor="end">停下</text>
+<path class="edge " d="M530 -22V9" marker-end="url(#arr)"/>
+<path class="edge dash" d="M590 13V-18" marker-end="url(#arr)"/>
+<text class="l" x="600" y="1" text-anchor="start">结果</text>
+<text class="l" x="520" y="1" text-anchor="end">已开放接口</text>
+<rect class="box svc" x="440" y="13" width="240" height="64" rx="6"/><text class="t" x="560.0" y="42">Python 内核 · 每任务新建</text><text class="s" x="560.0" y="60">逐句执行、按本次权限开放接口</text>
+<path class="edge " d="M440 45H185V116" marker-end="url(#arr)"/>
+<path class="edge dash" d="M1040 263H1077V69H684" marker-end="url(#arr)"/>
+<text class="l" x="1040" y="85" text-anchor="end">跨轮动作反馈、没夹牢</text>
+<rect class="box todo" x="795" y="-5" width="245" height="64" rx="6"/><text class="t" x="917.5" y="15">PourLog · 异步逐帧记录</text><text class="s" x="917.5" y="33">原图、补全深度、同帧关节与持杯状态</text><text class="s" x="917.5" y="50">杯位、液位证据、倾角与收壶原因</text>
+<path class="edge dash" d="M1040 158H1056V27H1044" marker-end="url(#arr)"/>
+<rect class="box done" x="95" y="120" width="180" height="82" rx="6"/><text class="t" x="185.0" y="149">find · 异步查找</text><text class="s" x="185.0" y="167">SAM3 → 辨认与跟踪</text><text class="s" x="185.0" y="184">编号重测与同帧建图并行</text>
+<path class="edge " d="M275 158H291" marker-end="url(#arr)"/>
+<rect class="box todo" x="95" y="230" width="180" height="64" rx="6"/><text class="t" x="185.0" y="258">按次监测 · Astra / GLM</text><text class="s" x="185.0" y="276">观测 → 调速或全局中断</text>
+<path class="edge " d="M185 101H83V262H91" marker-end="url(#arr)"/>
+<path class="edge " d="M275 262H306" marker-end="url(#arr)"/>
+<path class="edge dash" d="M310 280H279" marker-end="url(#arr)"/>
+<rect class="box todo" x="310" y="230" width="730" height="64" rx="6"/><text class="t" x="675.0" y="250">RUA 分臂调度 · Motion · 同臂按序，异臂跨轮独立执行</text><text class="s" x="675.0" y="268">按摆位选手，监测夹爪阻力。按实测反馈绑定持物，未指定方向时自由选向。头图与 LingBot 复测杯口。</text><text class="s" x="675.0" y="285">按杯壁和跟随误差选位 → MoveIt 分段复核。默认分段匀速倾至 85°，立即 1.5 倍速扶正。指定液位时见流回倾、Astra 判满。</text>
+<rect class="box done" x="295" y="126" width="180" height="64" rx="6"/><text class="t" x="385.0" y="146">tracked_object</text><text class="s" x="385.0" y="164">查询跟踪对象</text><text class="s" x="385.0" y="181">位置、持握与最近原位</text>
+<path class="edge " d="M560 77V98H385V122" marker-end="url(#arr)"/>
+<path class="edge " d="M385 190V226" marker-end="url(#arr)"/>
+<rect class="box done" x="485" y="126" width="115" height="64" rx="6"/><text class="t" x="542.5" y="146">grasp</text><text class="s" x="542.5" y="164">夹持区间与开度</text><text class="s" x="542.5" y="181">Skill 夹持参数</text>
+<path class="edge " d="M560 77V98H542V122" marker-end="url(#arr)"/>
+<path class="edge " d="M542 190V226" marker-end="url(#arr)"/>
+<rect class="box done" x="610" y="126" width="115" height="64" rx="6"/><text class="t" x="667.5" y="146">goto</text><text class="s" x="667.5" y="164">脱离与整路规划</text><text class="s" x="667.5" y="181">接触下放可调速</text>
+<path class="edge " d="M560 77V98H667V122" marker-end="url(#arr)"/>
+<path class="edge " d="M667 190V226" marker-end="url(#arr)"/>
+<rect class="box done" x="735" y="126" width="126" height="64" rx="6"/><text class="t" x="798.0" y="146">gripper</text><text class="s" x="798.0" y="164">按阻力合爪或调宽</text><text class="s" x="798.0" y="181">下放后由模型松爪</text>
+<path class="edge " d="M560 77V98H798V122" marker-end="url(#arr)"/>
+<path class="edge " d="M798 190V226" marker-end="url(#arr)"/>
+<rect class="box done" x="871" y="126" width="85" height="64" rx="6"/><text class="t" x="913.5" y="146">shake</text><text class="s" x="913.5" y="164">Skill 注入</text><text class="s" x="913.5" y="181">左手摇酒</text>
+<path class="edge " d="M560 77V98H913V122" marker-end="url(#arr)"/>
+<path class="edge " d="M913 190V226" marker-end="url(#arr)"/>
+<rect class="box done" x="966" y="126" width="74" height="64" rx="6"/><text class="t" x="1003.0" y="146">pour</text><text class="s" x="1003.0" y="164">Skill 注入</text><text class="s" x="1003.0" y="181">持物手倒</text>
+<path class="edge " d="M560 77V98H1003V122" marker-end="url(#arr)"/>
+<path class="edge " d="M1003 190V226" marker-end="url(#arr)"/>
+<rect class="box todo" x="115" y="350" width="220" height="72" rx="6"/><text class="t" x="225.0" y="374">x1_core</text><text class="s" x="225.0" y="392">抓取候选、停止距离</text><text class="s" x="225.0" y="409">指定路径的逆解、局部间距</text>
+<rect class="box todo" x="410" y="350" width="320" height="72" rx="6"/><text class="t" x="570.0" y="374">共享场景快照</text><text class="s" x="570.0" y="392">同帧关节、物体几何、绑定和环境</text><text class="s" x="570.0" y="409">按实体 ID 生成组合碰撞体</text>
+<rect class="box svc" x="805" y="350" width="230" height="72" rx="6"/><text class="t" x="920.0" y="374">shake_planner</text><text class="s" x="920.0" y="392">按夹持关系选择起摇位</text><text class="s" x="920.0" y="409">按录制比例缩放位移与转角、校核轨迹</text>
+<path class="edge " d="M365 294V315H230V346" marker-end="url(#arr)"/>
+<path class="edge " d="M570 294V346" marker-end="url(#arr)"/>
+<path class="edge " d="M885 294V346" marker-end="url(#arr)"/>
+<path class="edge dash" d="M975 350V298" marker-end="url(#arr)"/>
+<path class="edge dash" d="M410 387H339" marker-end="url(#arr)"/>
+<path class="edge dash" d="M730 387H801" marker-end="url(#arr)"/>
+<rect class="box svc" x="115" y="468" width="920" height="150" rx="10"/>
+<text class="t" x="575" y="499">MoveIt 2 · x1_planner · plan_path（仅规划，障碍为八叉树）</text>
+<path class="edge " d="M230 422V445H450V464" marker-end="url(#arr)"/>
+<text class="l" x="310" y="439" text-anchor="middle">抓取候选</text>
+<path class="edge " d="M570 422V464" marker-end="url(#arr)"/>
+<text class="l" x="588" y="448" text-anchor="start">场景</text>
+<rect class="box done" x="135" y="522" width="195" height="74" rx="6"/><text class="t" x="232.5" y="547">left_arm</text><text class="s" x="232.5" y="565">抓法筛选打分 · KDL 逆解</text><text class="s" x="232.5" y="582">先直接前伸，不通再 OMPL</text>
+<rect class="box done" x="350" y="522" width="195" height="74" rx="6"/><text class="t" x="447.5" y="547">right_arm</text><text class="s" x="447.5" y="565">抓法筛选打分 · KDL 逆解</text><text class="s" x="447.5" y="582">先直接前伸，不通再 OMPL</text>
+<rect class="box done" x="565" y="522" width="195" height="74" rx="6"/><text class="t" x="662.5" y="547">both_arms</text><text class="s" x="662.5" y="565">双臂 · 12 轴</text><text class="s" x="662.5" y="582">联合规划和定时</text>
+<rect class="box done" x="780" y="522" width="235" height="74" rx="6"/><text class="t" x="897.5" y="547">复核请求 · coordinate</text><text class="s" x="897.5" y="565">按时间对齐的双臂采样</text><text class="s" x="897.5" y="582">连杆、夹爪、持物互碰检查</text>
+<path class="edge " d="M232 596V644H470V681" marker-end="url(#arr)"/>
+<path class="edge " d="M447 596V644H470V681" marker-end="url(#arr)"/>
+<path class="edge " d="M663 596V644H595V681" marker-end="url(#arr)"/>
+<text class="l" x="479" y="638" text-anchor="start">定时轨迹</text>
+<path class="edge " d="M155 422V443H82V680H407V711H426" marker-end="url(#arr)"/>
+<text class="l" x="111" y="672" text-anchor="start">指定路径、回放、夹爪指令</text>
+<path class="edge " d="M330 294V307H64V680H82" marker-end="url(#arr)"/>
+<text class="l" x="73" y="337" text-anchor="start">开合</text>
+<rect class="box todo" x="115" y="705" width="235" height="68" rx="6"/><text class="t" x="232.5" y="727">Follower / LevelPath</text><text class="s" x="232.5" y="745">跟踪目标、见流回倾或按液位调角</text><text class="s" x="232.5" y="762">探流按新观测延伸，内含回倾轨迹</text>
+<rect class="box done" x="430" y="685" width="285" height="88" rx="6"/><text class="t" x="572.5" y="717">execute_plan</text><text class="s" x="572.5" y="735">按计划编号提交</text><text class="s" x="572.5" y="752">主程序保有控制权</text>
+<path class="edge dash" d="M350 740H426" marker-end="url(#arr)"/>
+<rect class="box todo" x="430" y="805" width="285" height="74" rx="6"/><text class="t" x="572.5" y="830">双臂轨迹协调器</text><text class="s" x="572.5" y="848">按反馈对齐剩余轨迹</text><text class="s" x="572.5" y="865">冲突时推迟新动作，再复核</text>
+<path class="edge " d="M573 773V801" marker-end="url(#arr)"/>
+<path class="edge " d="M715 822H835V600" marker-end="url(#arr)"/>
+<text class="l" x="824" y="695" text-anchor="end">组合轨迹</text>
+<path class="edge dash" d="M966 596V857H719" marker-end="url(#arr)"/>
+<text class="l" x="977" y="700" text-anchor="start">检查结果</text>
+<rect class="box todo" x="115" y="805" width="235" height="74" rx="6"/><text class="t" x="232.5" y="830">执行循环</text><text class="s" x="232.5" y="848">50 Hz 目标频率</text><text class="s" x="232.5" y="865">逐臂完成、取消、夹爪限速</text>
+<path class="edge " d="M430 842H354" marker-end="url(#arr)"/>
+<path class="edge " d="M232 879V905H75V1350H106" marker-end="url(#arr)"/>
+<text class="l" x="91" y="899" text-anchor="start">关节与夹爪指令</text>
+<path class="edge dash" d="M990 1318V1293H1093V315H690V346" marker-end="url(#arr)"/>
+<path class="edge dash" d="M1093 870H719" marker-end="url(#arr)"/>
+<text class="l" x="1084" y="892" text-anchor="end">实测关节和开度</text>
+<text class="l" x="1085" y="336" text-anchor="end">机器人状态</text>
+<path class="edge " d="M970 935V908H1055V432H690V426" marker-end="url(#arr)"/>
+<text class="l" x="1048" y="460" text-anchor="end">场景</text>
+<path class="edge dash" d="M880 1104H813V910H375V762H354" marker-end="url(#arr)"/>
+<text class="l" x="388" y="904" text-anchor="start">目标跟踪</text>
+<path class="edge dash" d="M440 935V897H362V750H354" marker-end="url(#arr)"/>
+<text class="l" x="353" y="896" text-anchor="end">头图、深度与关节</text>
+<g transform="translate(0 345)">
+<rect class="box todo" x="110" y="590" width="150" height="68" rx="6"/><text class="t" x="185.0" y="612">head_camera</text><text class="s" x="185.0" y="630">曝光配对关节反馈</text><text class="s" x="185.0" y="647">URDF 计算相机位姿</text>
+<rect class="box done" x="355" y="590" width="175" height="68" rx="6"/><text class="t" x="442.5" y="620">lingbot_depth</text><text class="s" x="442.5" y="638">只取最新一帧</text>
+<rect class="box svc" x="625" y="590" width="160" height="68" rx="6"/><text class="t" x="705.0" y="620">pointcloud</text><text class="s" x="705.0" y="638">URDF 投影、支撑面</text>
+<rect class="box svc" x="880" y="590" width="180" height="68" rx="6"/><text class="t" x="970.0" y="612">world_model</text><text class="s" x="970.0" y="630">体素化 → 清空目标膨胀区</text><text class="s" x="970.0" y="647">障碍体素 → WorldSnapshot</text>
+<rect class="box svc" x="355" y="725" width="175" height="68" rx="6"/><text class="t" x="442.5" y="756">sam3</text><text class="s" x="442.5" y="774">按英文外观词给全部候选</text>
+<rect class="box svc" x="625" y="725" width="160" height="68" rx="6"/><text class="t" x="705.0" y="747">tracker</text><text class="s" x="705.0" y="765">二维身份关联、光流</text><text class="s" x="705.0" y="782">分割来源与曝光帧号</text>
+<rect class="box svc" x="880" y="725" width="180" height="68" rx="6"/><text class="t" x="970.0" y="747">object_fusion</text><text class="s" x="970.0" y="765">ObjectModel · 位姿与截面</text><text class="s" x="970.0" y="782">边界证据、绑定与释放融合</text>
+<rect class="box todo" x="135" y="850" width="125" height="68" rx="6"/><text class="t" x="197.5" y="880">wrist_cameras</text><text class="s" x="197.5" y="898">左右腕 RGB</text>
+<rect class="box new" x="625" y="850" width="160" height="68" rx="6"/><text class="t" x="705.0" y="880">wrist_tracker</text><text class="s" x="705.0" y="898">相对夹爪的偏差</text>
+<path class="edge " d="M260 624H351" marker-end="url(#arr)"/>
+<text class="l" x="305" y="616" text-anchor="middle">exposure</text>
+<path class="edge " d="M530 624H621" marker-end="url(#arr)"/>
+<text class="l" x="575" y="616" text-anchor="middle">depth</text>
+<path class="edge " d="M575 624V745H621" marker-end="url(#arr)"/>
+<path class="edge " d="M785 624H876" marker-end="url(#arr)"/>
+<path class="edge " d="M785 759H876" marker-end="url(#arr)"/>
+<path class="edge " d="M760 658V672H861V745H876" marker-end="url(#arr)"/>
+<path class="edge dash" d="M530 735H596V690H900V662" marker-end="url(#arr)"/>
+<text class="l" x="700" y="684" text-anchor="start">透明物体轮廓</text>
+<path class="edge " d="M970 725V662" marker-end="url(#arr)"/>
+<text class="l" x="980" y="697" text-anchor="start">models</text>
+<path class="edge dash" d="M625 775H534" marker-end="url(#arr)"/>
+<path class="edge dash" d="M625 870H442V797" marker-end="url(#arr)"/>
+<path class="edge " d="M260 898H621" marker-end="url(#arr)"/>
+<path class="edge " d="M785 898H970V797" marker-end="url(#arr)"/>
+<path class="edge dash" d="M920 793V870H789" marker-end="url(#arr)"/>
+<text class="l" x="910" y="840" text-anchor="end">预计位置</text>
+<rect class="box todo" x="110" y="973" width="445" height="64" rx="6"/><text class="t" x="332.5" y="1002">驱动</text><text class="s" x="332.5" y="1020">X1 SDK / MuJoCo，共用上层工具和规划</text>
+<rect class="box done" x="730" y="973" width="330" height="64" rx="6"/><text class="t" x="895.0" y="1002">robot_state</text><text class="s" x="895.0" y="1020">实测关节与指间距 → joint_states</text>
+<path class="edge dash" d="M555 1005H726" marker-end="url(#arr)"/>
+<path class="edge " d="M122 973V662" marker-end="url(#arr)"/>
+<path class="edge " d="M198 973V922" marker-end="url(#arr)"/>
+<rect class="box todo" x="355" y="1088" width="200" height="64" rx="6"/><text class="t" x="455.0" y="1116">独立评测</text><text class="s" x="455.0" y="1134">入杯量、异常接触</text>
+<rect class="box todo" x="110" y="1088" width="200" height="64" rx="6"/><text class="t" x="210.0" y="1116">运行记录</text><text class="s" x="210.0" y="1134">sim-output、logs，可回放</text>
+<path class="edge " d="M210 1037V1084" marker-end="url(#arr)"/>
+<path class="edge dash" d="M455 1037V1084" marker-end="url(#arr)"/>
+<text class="l" x="465" y="1066" text-anchor="start">仿真真值，只用于评测</text>
+</g>
+<rect class="box todo" x="86" y="1554" width="200" height="78" rx="6"/><text class="t" x="186.0" y="1581">grasp_preview</text><text class="s" x="186.0" y="1599">X1 只读采集</text><text class="s" x="186.0" y="1616">按臂指定目标和英文词</text>
+<rect class="box todo" x="344" y="1554" width="192" height="78" rx="6"/><text class="t" x="440.0" y="1581">同帧场景</text><text class="s" x="440.0" y="1599">find、LingBot-Depth</text><text class="s" x="440.0" y="1616">实测关节与模型开度</text>
+<rect class="box svc" x="598" y="1554" width="205" height="78" rx="6"/><text class="t" x="700.5" y="1581">x1_planner</text><text class="s" x="700.5" y="1599">plan_path · 仅规划</text><text class="s" x="700.5" y="1616">选抓法、分臂求解、互碰复核</text>
+<rect class="box todo" x="862" y="1554" width="228" height="78" rx="6"/><text class="t" x="976.0" y="1581">三维场景回放</text><text class="s" x="976.0" y="1599">SceneView · 轨迹与检查点</text><text class="s" x="976.0" y="1616">本地记录、场景图和视频</text>
+<path class="edge " d="M286 1593H340" marker-end="url(#arr)"/>
+<path class="edge " d="M536 1593H594" marker-end="url(#arr)"/>
+<path class="edge " d="M803 1593H858" marker-end="url(#arr)"/>
+<path class="edge dash" d="M288 1497V1522H974V1550" marker-end="url(#arr)"/>
+<text class="l" x="775" y="1514" text-anchor="start">--replay 只读日志</text>
+<rect class="box todo" x="86" y="1696" width="179" height="76" rx="6"/><text class="t" x="175.5" y="1722">SDK 原版</text><text class="s" x="175.5" y="1740">ex001_robot.urdf</text><text class="s" x="175.5" y="1757">原始网格 · 只读</text>
+<rect class="box todo" x="292" y="1696" width="178" height="76" rx="6"/><text class="t" x="381.0" y="1722">① 厂家部署修正</text><text class="s" x="381.0" y="1740">vendor.yaml</text><text class="s" x="381.0" y="1757">安装参数 · 网格版本</text>
+<rect class="box todo" x="497" y="1696" width="178" height="76" rx="6"/><text class="t" x="586.0" y="1722">② 本机实测修正</text><text class="s" x="586.0" y="1740">local.yaml · local/</text><text class="s" x="586.0" y="1757">夹爪 · 腕部外壳 · TCP</text>
+<rect class="box todo" x="702" y="1696" width="137" height="76" rx="6"/><text class="t" x="770.5" y="1722">prepare.py</text><text class="s" x="770.5" y="1740">生成 URDF</text><text class="s" x="770.5" y="1757">与 SRDF</text>
+<rect class="box done" x="866" y="1696" width="218" height="76" rx="6"/><text class="t" x="975.0" y="1722">统一模型 · x1.urdf</text><text class="s" x="975.0" y="1740">MoveIt · x1_core · 相机投影</text><text class="s" x="975.0" y="1757">自身过滤 · 场景可视化</text>
+<path class="edge " d="M265 1734H288" marker-end="url(#arr)"/>
+<path class="edge " d="M470 1734H493" marker-end="url(#arr)"/>
+<path class="edge " d="M675 1734H698" marker-end="url(#arr)"/>
+<path class="edge " d="M839 1734H862" marker-end="url(#arr)"/>
+<rect class="box done" x="86" y="1818" width="243" height="78" rx="6"/><text class="t" x="207.5" y="1845">实机关节反馈</text><text class="s" x="207.5" y="1863">升降柱、头部、双臂、夹爪、轮轴</text><text class="s" x="207.5" y="1880">robot_state → joint_states</text>
+<rect class="box svc" x="388" y="1818" width="255" height="78" rx="6"/><text class="t" x="515.5" y="1845">robot_state_publisher</text><text class="s" x="515.5" y="1863">实测关节状态 + 统一模型</text><text class="s" x="515.5" y="1880">每次连接使用独立命名空间</text>
+<rect class="box done" x="706" y="1818" width="378" height="78" rx="6"/><text class="t" x="895.0" y="1845">RUA 坐标树</text><text class="s" x="895.0" y="1863">tf · tf_static · robot_description</text><text class="s" x="895.0" y="1880">base_link → lift_link → 头部和双臂</text>
+<path class="edge dash" d="M329 1857H384" marker-end="url(#arr)"/>
+<path class="edge " d="M643 1857H702" marker-end="url(#arr)"/>
+<path class="edge " d="M975 1772V1794H516V1814" marker-end="url(#arr)"/>
+<text class="l" x="744" y="1787" text-anchor="middle">robot_description</text>
+<path class="edge dash" d="M1050 1382H1102V1666H68V1857H82" marker-end="url(#arr)"/>
+<rect class="box todo" x="86" y="1958" width="243" height="76" rx="6"/><text class="t" x="207.5" y="1984">ROS 2 会话</text><text class="s" x="207.5" y="2002">每次连接独立创建管道</text><text class="s" x="207.5" y="2019">断开或主进程退出时关闭</text>
+<rect class="box svc" x="388" y="1958" width="255" height="76" rx="6"/><text class="t" x="515.5" y="1984">planning_nodes</text><text class="s" x="515.5" y="2002">独立管理进程</text><text class="s" x="515.5" y="2019">管道关闭后停止并回收两个节点</text>
+<rect class="box svc" x="706" y="1958" width="378" height="76" rx="6"/><text class="t" x="895.0" y="1984">会话子进程</text><text class="s" x="895.0" y="2002">x1_plan（x1_planner）</text><text class="s" x="895.0" y="2019">robot_state_publisher</text>
+<path class="edge " d="M329 1996H384" marker-end="url(#arr)"/>
+<text class="l" x="357" y="1987" text-anchor="middle">管道</text>
+<path class="edge " d="M643 1996H702" marker-end="url(#arr)"/>
+<text class="l" x="674" y="1987" text-anchor="middle">启停</text>
+<rect class="box todo" x="86" y="2086" width="280" height="72" rx="6"/><text class="t" x="226.0" y="2110">StationScene · 连接后只读观测</text><text class="s" x="226.0" y="2128">world_model → 同帧去重 → 发布快照</text><text class="s" x="226.0" y="2145">几何版本、物理关系版本、关节与障碍</text>
+<rect class="box todo" x="86" y="2177" width="280" height="72" rx="6"/><text class="t" x="226.0" y="2201">正式规划与路径复核</text><text class="s" x="226.0" y="2219">plan_path / check_path 请求</text><text class="s" x="226.0" y="2236">关联场景、接触点、样本与附近体素</text>
+<rect class="box todo" x="473" y="2086" width="236" height="88" rx="6"/><text class="t" x="591.0" y="2110">StationDisplay</text><text class="s" x="591.0" y="2128">实时场景与左右臂规划快照</text><text class="s" x="591.0" y="2144">选定路径异步转为 TCP 轨迹</text><text class="s" x="591.0" y="2162">两臂独立更新</text>
+<rect class="box todo" x="473" y="2207" width="236" height="42" rx="6"/><text class="t" x="591.0" y="2233">双臂轨迹协调器</text>
+<rect class="box todo" x="802" y="2109" width="282" height="118" rx="6"/><text class="t" x="943.0" y="2139">实机工作台 · SceneGL</text><text class="s" x="943.0" y="2157">头图与识别标注同帧更新，过期标示</text><text class="s" x="943.0" y="2174">默认显示实时点云与橙色环境体素</text><text class="s" x="943.0" y="2191">双臂轨迹分色，已执行部分变淡</text><text class="s" x="943.0" y="2208">可查看规划快照或仅显示障碍</text>
+<path class="edge " d="M207 2034V2082" marker-end="url(#arr)"/>
+<path class="edge " d="M366 2122H469" marker-end="url(#arr)"/>
+<text class="l" x="417" y="2113" text-anchor="middle">实时</text>
+<path class="edge " d="M366 2213H415V2155H469" marker-end="url(#arr)"/>
+<text class="l" x="438" y="2175" text-anchor="middle">按臂</text>
+<path class="edge dash" d="M591 2207V2178" marker-end="url(#arr)"/>
+<text class="l" x="602" y="2196" text-anchor="start">执行进度</text>
+<path class="edge " d="M709 2128H798" marker-end="url(#arr)"/>
+<text class="l" x="754" y="2119" text-anchor="middle">场景</text>
+<path class="edge " d="M709 2161H798" marker-end="url(#arr)"/>
+<text class="l" x="754" y="2152" text-anchor="middle">轨迹</text>
+</svg></div></details>
+</main></body></html>

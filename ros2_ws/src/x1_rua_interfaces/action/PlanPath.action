@@ -1,0 +1,16 @@
+# Plan only. One group per request, "coordinate" checks both arms tick by tick.
+moveit_msgs/PlanningScene scene
+Voxels[] voxels
+moveit_msgs/MotionPlanRequest request
+Grasp grasp
+trajectory_msgs/JointTrajectory other  # what the other arm still has to travel, arm and finger joints
+bool coordinate
+---
+moveit_msgs/MoveItErrorCodes error_code
+trajectory_msgs/JointTrajectory trajectory
+GraspScore[] grasps  # best first
+int32 chosen         # index of the one the path leads to
+bool avoids_other    # the path keeps clear of everything the other arm will pass
+bool direct          # reaches straight for the target, no search was needed
+float64 planning_time
+---

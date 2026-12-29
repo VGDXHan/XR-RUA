@@ -1,0 +1,27 @@
+# X1 /robot_description, 2026-12-23, base DVT1, arms PVT1.
+# SHA-256 5ed21fb8ee0b2fa50ab193d35227ae784ff1c69c5505fd5d0cce039e35281430
+# Absolute joint origins in the parent frame (m, rad). Never add these to a TF.
+# Deployment layer: shared installation frames and collision mesh revisions.
+# RUA's measured end effectors are applied separately in local.yaml.
+mesh_groups:
+  ex001_base_evt2: ex001_base_dvt1
+  ex001_6dof_arm_evt1: ex001_6dof_arm_pvt1
+joints:
+  head_yaw_joint: {xyz: [0.1595, 0, 0.3745]}
+  # Nominal factory mount on head_pitch_link. Not an eye-to-hand result.
+  head_camera_connector: {xyz: [0.023835, -0.00767, 0.072827], rpy: [0, 0.59865, 0]}
+  left_arm_joint1: &j1 {xyz: [0, 0, 0.0613]}
+  right_arm_joint1: *j1
+  left_arm_joint2: &j2 {xyz: [0.025, 0, 0.0542]}
+  right_arm_joint2: *j2
+  left_arm_joint5: &j5 {xyz: [0.0825, 0, 0.085]}
+  right_arm_joint5: *j5
+  left_arm_gripper_camera_base_joint: &wrist {xyz: [0.089, 0, 0.032], rpy: [0, 0.209439510239375, 0]}
+  right_arm_gripper_camera_base_joint: *wrist
+  left_up_camera_base_joint: {parent: lift_link, xyz: [0.2305, 0.303, -0.025], rpy: [1.5707963267949, 1.5707963267949, 0]}
+  right_up_camera_base_joint: {parent: lift_link, xyz: [0.2305, -0.303, -0.025], rpy: [1.5707963267949, 1.5707963267949, 0]}
+  left_up_camera_color_frame_joint: {rpy: [1.5707963267949, 0, 1.5707963267949]}
+  right_up_camera_color_frame_joint: {rpy: [-1.5707963267949, 0, -1.5707963267949]}
+  chest_lh_camera_base_joint: {xyz: [0.2319, 0, 0.021], rpy: [3.14159265358979, 0, 0]}
+  chest_lh_camera_color_frame_joint: {xyz: [0.0149, 0, 0], rpy: [1.5707963267949, 0, 1.5707963267949]}
+  2d_laser_joint: {xyz: [0, 0, 0.02972]}

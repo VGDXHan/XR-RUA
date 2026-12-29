@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>x1_core</name>
+  <version>0.1.0</version>
+  <description>X1 kinematics, collision geometry and array kernels, without ROS.</description>
+  <maintainer email="maintainer@example.com">x1</maintainer>
+  <license>Proprietary</license>
+  <depend>eigen</depend>
+  <export><build_type>cmake</build_type></export>
+</package>

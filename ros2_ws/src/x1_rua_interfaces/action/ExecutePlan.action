@@ -1,0 +1,8 @@
+# Single-use local handle. No raw SDK requests or untrusted trajectories.
+string plan_id
+---
+bool reached
+string reason
+---
+string phase
+uint32 step

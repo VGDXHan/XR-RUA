@@ -1,0 +1,48 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 20
+      Color: 177; 190; 200
+      Name: 10 cm
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: RGB-D
+      Color Transformer: RGB8
+      Size (m): 0.008
+      Style: Flat Squares
+      Topic:
+        Value: /x1/points
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Targets and TCP
+      Topic:
+        Value: /x1/scene
+        Reliability Policy: Reliable
+  Enabled: true
+  Global Options:
+    Background Color: 240; 245; 248
+    Fixed Frame: lift_link
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.65
+      Focal Point:
+        X: 0.54
+        Y: 0
+        Z: 0.24
+      Pitch: 0.62
+      Yaw: 0.47
+Window Geometry:
+  Height: 800
+  Width: 1260

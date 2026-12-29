@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X1 · 调酒仿真回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f2;color:#152e33;font:15px system-ui,sans-serif}
+main{max-width:1380px;margin:auto;padding:2.3vw 3vw}header,section,nav,footer,.row{display:flex;align-items:center;gap:14px}
+header{margin:0 0 21px}h1{font-size:23px;margin:0;font-weight:650}b{font-weight:600}.right{margin-left:auto}
+small,footer{font-size:13px;color:#526b70}em{font:600 22px monospace;letter-spacing:1px;background:#0a685b;color:white;padding:6px 10px;border-radius:6px}
+#result{color:#086452;background:#d4ede5;padding:7px 12px;border-radius:5px}#result.fail{color:#a83519;background:#ffe2cc}
+section{align-items:stretch}video{display:block;width:100%;aspect-ratio:16/9;background:#162329;border-radius:11px}article{min-width:0;flex:1}
+aside,.plot{background:white;border:1px solid #d9e2e3;border-radius:11px;padding:18px 22px}
+aside{width:28%;min-width:275px;display:flex;flex-direction:column;justify-content:space-evenly;gap:9px}
+.row{justify-content:space-between;gap:8px}.row strong{font:600 22px ui-monospace,monospace}.line{height:1px;background:#e1e9e9;margin:6px 0}
+progress{width:100%;height:10px;border:0;accent-color:#008476}progress::-webkit-progress-bar{border-radius:7px;background:#eaf0f0}progress::-webkit-progress-value{background:#059581;border-radius:7px}
+nav{gap:6px;margin-top:12px;display:grid;grid-template-columns:repeat(8,1fr)}
+button,select{font:inherit;color:inherit;border:1px solid #d4dddd;border-radius:6px;background:white;cursor:pointer;padding:7px}
+button{display:flex;flex-direction:column;align-items:flex-start;font-size:14px;padding:9px 7px;gap:4px}button small{font:12px monospace}
+button.active{background:#0a685b;color:white;border-color:#0a685b}button.active small{color:#b6ebe1}button:hover{border-color:#0a685b}
+.plot{margin-top:16px;padding:14px 20px}.plot .row{flex-wrap:wrap}canvas{width:100%;height:115px;cursor:crosshair;display:block}
+footer{justify-content:space-between;flex-wrap:wrap;margin-top:14px}.ok{color:#087765}#now{font:600 16px monospace;color:#006958}
+@media(max-width:950px){section{display:block}aside{width:100%;margin-top:14px}nav{grid-template-columns:repeat(4,1fr)}header small{display:none}h1{font-size:18px}header{margin:12px 0}main{padding:12px}.plot{padding:14px}}
+</style>
+<main>
+<header><em>X1</em><h1>调酒仿真回放</h1><small id="policy"></small><b class="right" id="result"></b></header>
+<section><article>
+<video id="video" playsinline controls preload="auto" src="data:video/mp4;base64,__VIDEO__"></video>
+<nav id="stages"></nav>
+</article>
+<aside>
+<div class="row"><b id="current"></b><select aria-label="播放速度" id="rate"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></div>
+<div class="line"></div>
+<div class="row"><small>左爪 · 雪克壶</small><b id="left"></b></div>
+<div class="row"><small>右爪 · 透明杯</small><b id="right"></b></div>
+<div class="row"><small>壶身倾角</small><strong id="tilt"></strong></div>
+<div class="row"><small>壶中心高度</small><strong id="height"></strong></div>
+<div class="line"></div>
+<div class="row"><small>当前入杯液滴</small><strong id="dose"></strong></div>
+<progress id="fill"></progress>
+<div class="row"><small>已流出</small><b id="out"></b></div>
+<div class="row"><small>异常接触计数</small><b id="collision"></b></div>
+<div class="line"></div>
+<small id="summary"></small>
+</aside></section>
+<div class="plot">
+<div class="row"><b>左臂 J2　<span id="now"></span></b><small id="minimum"></small><small>点击曲线跳转　·　虚线为内缩下限</small></div>
+<canvas id="curve" aria-label="J2 关节角时间序列"></canvas>
+</div>
+<footer><span>仿真反馈　/　位置以 lift_link 为基准</span><span>入杯量按离散粒子计数，未模拟连续液体或真实负载参数</span></footer>
+</main>
+<script>
+const {stats, data, titles, hz, inset}=__DATA__;
+const $=id=>document.getElementById(id), player=$("video"), N=data.length, secs=stats.duration_s;
+const marks=Object.entries(stats.stages_s);
+$("policy").textContent=(stats.policy && stats.policy!=="reference"?stats.policy.toUpperCase():"离线参考")+"　/　MuJoCo　/　"+hz+" Hz";
+function clock(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")}
+$("result").textContent=stats.success?"任务通过":"任务未通过";
+$("result").classList.toggle("fail",!stats.success);
+$("summary").textContent=stats.error || ("全程摇动 "+stats.shake_cycles+" 次，最终入杯 "+stats.in_cup+" 滴。"+(stats.returned?"壶和杯已放稳，双爪已松开。":"未确认放回。"));
+$("minimum").textContent=stats.shake_min_margin_rad.length?"摇酒段最小余量　"+stats.shake_min_margin_rad[1].toFixed(3)+" rad":"未进入摇酒段";
+$("rate").onchange=e=>player.playbackRate=parseFloat(e.target.value);
+$("fill").max=stats.dose;
+const buttons=marks.map(([key,t],i)=>{
+ const b=document.createElement("button"),s=document.createElement("small");
+ s.textContent=clock(t);b.append(s,titles[key]);b.onclick=()=>{player.currentTime=t;player.play()};$("stages").append(b);return b;
+});
+const cv=$("curve"),ctx=cv.getContext("2d"),max=Math.max(...data.map(d=>d[0]),.1)*1.1;
+function plot(t){
+ const w=cv.clientWidth,h=cv.clientHeight,k=devicePixelRatio;
+ if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=w*k;cv.height=h*k}
+ ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,w,h);
+ const y=v=>h-20-(h-28)*v/max,x=s=>s/secs*w;
+ ctx.fillStyle="#e4f4ee";
+ if(stats.stages_s.align)ctx.fillRect(x(stats.stages_s.shake),0,x(stats.stages_s.align-stats.stages_s.shake),h-20);
+ ctx.fillStyle="#53666a";ctx.font="11px monospace";ctx.strokeStyle="#d6e2e1";ctx.lineWidth=1;
+ for(let i=0;i<secs;i+=5){ctx.fillText(clock(i),x(i)+1,h-3);ctx.beginPath();ctx.moveTo(x(i),0);ctx.lineTo(x(i),h-20);ctx.stroke()}
+ ctx.strokeStyle="#d4833b";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(0,y(inset));ctx.lineTo(w,y(inset));ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle="#048574";ctx.lineWidth=2;ctx.beginPath();data.forEach((d,i)=>ctx.lineTo(i/N*w,y(d[0])));ctx.stroke();
+ ctx.strokeStyle="#132f35";ctx.beginPath();ctx.moveTo(x(t),0);ctx.lineTo(x(t),h-18);ctx.stroke()
+}
+cv.onclick=e=>player.currentTime=secs*e.offsetX/cv.clientWidth;
+function update(){
+ const t=player.currentTime,i=Math.min(N-1,Math.floor(t*hz)),d=data[i];
+ const j=marks.findLastIndex(([key,start])=>start<=t);
+ buttons.forEach((b,n)=>b.classList.toggle("active",j===n));
+ $("current").textContent=titles[marks[j][0]]+"　"+clock(t);
+ $("now").textContent=d[0].toFixed(3)+" rad";$("height").textContent=d[1]+" mm";$("tilt").textContent=d[2]+"°";
+ ["left","right"].forEach((id,n)=>{$(id).textContent=d[3+n]?"接触且离桌":"未确认提起";$(id).className=d[3+n]?"ok":""});
+ $("dose").textContent=d[5]+" / "+stats.dose;$("fill").value=d[5];$("out").textContent=d[6]+" 滴";$("collision").textContent=d[7];plot(t)
+}
+["timeupdate","seeked","loadeddata","pause","ended"].forEach(k=>player.addEventListener(k,update));
+window.addEventListener("resize",update);update();
+</script></html>

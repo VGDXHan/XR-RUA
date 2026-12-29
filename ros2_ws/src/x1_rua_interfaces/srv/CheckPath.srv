@@ -1,0 +1,15 @@
+# Plan-only path query in the same MoveIt robot model and scene as plan_path.
+moveit_msgs/PlanningScene scene
+Voxels[] voxels
+string group
+trajectory_msgs/JointTrajectory trajectory
+bool measure_clearance
+bool measure_between
+---
+# Empty reason means all samples passed. Distances are metres. Contact points use lift_link.
+string reason
+float64 clearance
+float64 between
+string[] pair
+int32 sample
+float64[3] point

@@ -1,0 +1,28 @@
+[
+  {
+    "target": "透明塑料杯",
+    "names": [
+      "透明塑料杯",
+      "塑料杯",
+      "透明杯",
+      "cup",
+      "plastic cup",
+      "transparent plastic cup",
+      "clear plastic cup",
+      "clear cup"
+    ],
+    "image": "references/empty.png",
+    "caption": "透明空杯 · 卷边圆口，上宽下窄，可透过杯壁看到杯底。"
+  },
+  {
+    "target": "透明塑料杯",
+    "names": [
+      "带冰杯",
+      "带冰透明杯",
+      "带冰塑料杯",
+      "plastic cup with ice"
+    ],
+    "image": "references/with-ice.png",
+    "caption": "带冰透明杯 · 杯内可见冰块和液面，注意区分杯壁与冰块边缘。"
+  }
+]

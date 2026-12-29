@@ -1,0 +1,8 @@
+# Single outstanding request in a private, inherited shared-memory slot.
+# No external paths, object payloads or executable requests on DDS.
+uint64 sequence
+uint32 size
+---
+uint64 sequence
+uint32 size
+string error

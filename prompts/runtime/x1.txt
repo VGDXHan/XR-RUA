@@ -1,0 +1,14 @@
+### 本体与坐标
+本体：X1 双臂机器人（升降柱 lift_link + 头部 RGB-D 相机 head + 左右 6-DoF 机械臂与二指夹爪，各配腕部相机）。
+参考系：lift_link，X 向前（-X 向后），Y 向左（-Y 向右），Z 向上；位置 m，姿态角 °，关节角 rad；抓取点为两指垫中心，pitch 0° 水平前伸、90° 指尖垂直向下，yaw 正向左；夹爪 0 闭合、1 张开；像素原点在左上，先列后行。
+TF 链（实机校正 URDF）：
+base_link
+└─ lift_link                  [动态：升降柱 lift_joint]
+   ├─ head_pitch_link         [动态：头部 head_yaw_joint / head_pitch_joint]
+   │  └─ head                 [静态：头部相机安装外参]
+   ├─ left_arm_link6          [动态：左臂 J1–J6]
+   │  ├─ left_tcp             [静态：抓取点偏移 (0.135, 0, -0.015) m]
+   │  └─ left_wrist           [静态：左腕相机手眼外参]
+   └─ right_arm_link6         [动态：右臂 J1–J6]
+      ├─ right_tcp            [静态：抓取点偏移 (0.135, 0, -0.015) m]
+      └─ right_wrist          [静态：右腕相机手眼外参]

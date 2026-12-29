@@ -1,0 +1,63 @@
+# This X1 only. Absolute overrides on top of vendor.yaml, metres and radians.
+joints:
+  left_arm_gripper_camera_base_joint: &lens {xyz: ["0.090", 0, 0.035], rpy: [0, 0, 0]}
+  right_arm_gripper_camera_base_joint: *lens
+  # Joint zeros and head camera mount solved together on 2026-12-23 from 51 photographed poses and
+  # a ruler. Only rpy changes: the zero is a turn about the joint's own axis. The camera mount belongs
+  # to these zeros and to the factory intrinsics.
+  head_camera_connector: {xyz: [0.02364, -0.00451, 0.06737], rpy: [0.00964, 0.59678, 0.0036]}
+  left_arm_joint1: {rpy: [0, 0, 0.00579]}
+  left_arm_joint3: {rpy: [0, 0.01386, 0]}
+  left_arm_joint5: {rpy: [0, 0, 0.0403]}
+  right_arm_joint1: {rpy: [0, 0, -0.00902]}
+  right_arm_joint3: {rpy: [0, 0.01059, 0]}
+  right_arm_joint5: {rpy: [0, 0, -0.02]}
+
+# Measured meshes in local/. The stock meshes in assets/mesh are never edited.
+gripper:
+  tcp_xyz: [0.135, 0, -0.015]  # middle of the finger height there
+  finger_limits_m: [-0.08, 0.08]
+  meshes: [gripper_base_link, gripper_left_link, gripper_right_link]
+  auxiliary:
+    left: [rail, rear, ear, left0, left1, left2, left3, left4, left5, right0, right1, right2, right3, right4, right5]
+  flange_mesh: arm_link6.STL
+
+# Housing bounding planes in the flange frame. Changing these must not move the lens.
+wrist_housing:
+  rear_x: 0
+  half_width: 0.038
+  bottom_z: 0.020
+  top_z: 0.047
+  front_x: 0.088
+  # Right: RGB edge fit at fixed top_z, rounded to 1 mm. Left: same value based on the visible rim.
+  # The left top is 13 mm above the housing itself for the cable bundle taped on it. 60 mm is the most
+  # the user allows (2026-12-23). The depth sometimes puts the bundle higher.
+  # No hand-eye or joint offset change.
+  overrides:
+    left: {front_x: 0.104, top_z: 0.060}
+    right: {front_x: 0.097}  # was 0.104. On three photos after the new arm calibration, not measured (user, 2026-12-24)
+
+# Stock meshes pressed flat where link2 and link4 rest on each other with the arm folded, metres in the
+# link's frame. The real arm folds that far without touching. The meshes are up to 1.6 mm larger than the CAD
+# there, and the J3 zero brings them 3-4 mm closer. 7 mm in all, both arms (user, 2026-12-24).
+trimmed:
+  arm_link2: {from_x: -0.1, max_z: 0.036}  # top of the J2 hub, was 0.0396
+  arm_link4: {from_x: 0, min_z: -0.0365}  # rib under the elbow, was -0.0399
+
+# Cables and other parts fixed to a link that the stock meshes lack. One box each, corners in the
+# link's frame, metres, on both arms: the arms are the same part, the larger extent goes to both.
+attached:
+  # Cable loop standing out of the side of J4, tied down as far as it goes (user, 2026-12-23).
+  # Right arm: depth and outline of the loop on one photo, and the voxels seen on it in two looks.
+  # The left arm shows this side only away from the head camera, so its loop has not been seen.
+  elbow_cable: {link: arm_link4, min: [-0.012, 0.040, -0.024], max: [0.044, 0.070, 0.026]}
+  # Loop across joint 3. Right arm, one photo with joint 3 at -83 deg: up to 57 mm to the side, with 5 mm
+  # added for the voxel size. It bends with joint 3, so other angles may show it a little elsewhere.
+  shoulder_cable: {link: arm_link3, min: [-0.012, 0.040, -0.020], max: [0.075, 0.062, 0.075]}
+  # Cable and plug over the rear of the wrist, cannot be tied lower (user, 2026-12-23). Seen by the
+  # sensor on both hands: above 60 mm at x -8 to 54 and y -39 to 27. The width is made even on both
+  # sides. The highest part, x -8 to 13, reaches 93 mm and has a second box, 20 mm long (user agreed
+  # to 100). Both start level with the housing: farther back they would turn into the forearm, where
+  # the soft cable gives way.
+  wrist_cable: {link: arm_link6, min: [0, -0.040, 0.040], max: [0.055, 0.040, 0.070]}
+  wrist_cable_rear: {link: arm_link6, min: [0, -0.040, 0.040], max: [0.020, 0.040, 0.100]}
