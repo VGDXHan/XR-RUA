@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/xr-rua-hero.webp" width="100%" alt="XR-RUA switches drinks on request and pours cola into a glass of ice using both arms">
+  <img src="docs/media/xr-rua-hero.webp" width="100%" alt="XR-RUA in a Chinese riverside pavilion, a dual-arm robot with blue porcelain motifs pouring cola over ice">
 </p>
 
 <h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/xr-rua-hero.webp" width="100%" alt="XR-RUA 双臂机器人收到换饮料的指令后，将可乐倒入冰杯">
+  <img src="docs/media/xr-rua-hero.webp" width="100%" alt="XR-RUA 国风插画，青花瓷纹双臂机器人在江南水榭中将可乐倒入冰杯">
 </p>
 
 <h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>
