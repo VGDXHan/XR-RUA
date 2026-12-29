@@ -2,11 +2,31 @@
 
 <p align="center"><strong>具备实时感知能力的全双工交互式机器人智能体框架</strong></p>
 
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
 <p align="center">
-  <b>简体中文</b> · <a href="README.en.md">English</a>
-  <br>
-  <a href="#核心能力">核心能力</a> · <a href="#快速开始">快速开始</a> · <a href="#开发示例">开发示例</a> · <a href="#文档">文档</a>
+  <a href="DEPLOY.md"><img src="https://img.shields.io/badge/Robot-X2Robot%20X1-0F766E?style=flat-square" alt="X2Robot X1"></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12"></a>
+  <a href="ros2_ws/src/"><img src="https://img.shields.io/badge/ROS%202-Jazzy-22314E?style=flat-square" alt="ROS 2 Jazzy"></a>
+  <a href="ros2_ws/src/x1_rua_moveit/"><img src="https://img.shields.io/badge/Planning-MoveIt%202-7C3AED?style=flat-square" alt="MoveIt 2"></a>
+  <a href="SIMULATION.md"><img src="https://img.shields.io/badge/Simulation-MuJoCo-2563EB?style=flat-square" alt="MuJoCo"></a>
 </p>
+
+<p align="center">
+  <a href="#demos">实机演示</a> ·
+  <a href="#features">核心能力</a> ·
+  <a href="#architecture">系统架构</a> ·
+  <a href="#setup">配置速查</a> ·
+  <a href="#quickstart">快速开始</a> ·
+  <a href="#examples">开发示例</a> ·
+  <a href="#docs">仓库与文档</a>
+</p>
+
+<a id="demos"></a>
+
+## 🥤 实机演示
+
+> **「算了，我要可乐吧。」** X1 已经左手拿着雪碧，右手拿着杯子。收到新消息后，它用右手继续持杯，左手放回雪碧，换拿可乐。
 
 <p align="center">
   <a href="docs/demos/2/RUA-合剪.mp4"><img src="docs/demos/2/preview.webp" width="100%" alt="X1 右手继续拿杯，左手放回雪碧，改拿可乐"></a>
@@ -14,17 +34,11 @@
   <strong>中途改指令，雪碧换可乐</strong> · 动作 8 倍速 · <a href="docs/demos/2/RUA-合剪.mp4">▶ 查看原速视频 (1:52)</a>
 </p>
 
-## 核心能力
+**XR-RUA** 让用户在机器人执行动作时继续发指令。智能体根据新消息、现场图像和双手的持物状态决定下一步，生成 Python 调用。本地控制器负责规划轨迹、协调两臂并反馈执行结果。
 
-- **[流式代码执行](x1_rua/agent/executor.py)**　模型还在生成代码时，执行器就能运行完整的顶层 Python 语句。循环、条件分支等复合语句要等整轮回复结束。
-- **[实时感知与异步决策](x1_rua/agent/lookahead.py)**　模型推理和机械臂运动期间，相机与关节反馈持续更新三维场景。
-- **[双臂异步调度](#moveit-2-双臂异步规划)**　左右臂独立接收动作，跨轮执行。倾倒前，控制器会等两臂都准备好。
-- **[全双工交互](x1_rua/agent/session.py)**　任务中途可以发消息打断当前轮次，模型会结合新指令和现场状态重新规划。
-- **[动态技能加载](#为垂类任务添加技能)**　门店配方、设备操作规程等垂类知识可以写进技能手册。遇到通用知识无法覆盖的任务，模型能按需读取手册、组合技能。
+### 双臂协作倒可乐
 
-X1 已经抓住了雪碧和杯子，用户这时发来一句「算了，我要可乐吧」。机器人右手继续拿杯，左手放回雪碧，改拿可乐。
-
-XR-RUA 让机器人在执行任务时也能接收新指令。大模型根据实时三维场景生成 Python 代码，本地控制器负责规划和执行动作。机械臂还在运动时，模型就可以准备下一步。
+抓取时，两臂可以各自出发。倾倒时，两臂都要先到准备位。系统重新测量杯口位置，让接杯手保持不动，再规划另一只手的倾转路径。
 
 <p align="center">
   <a href="docs/demos/1/RUA-合剪.mp4"><img src="docs/demos/1/preview.webp" width="100%" alt="X1 双臂分别拿起饮料罐和杯子，配合完成倾倒"></a>
@@ -32,30 +46,86 @@ XR-RUA 让机器人在执行任务时也能接收新指令。大模型根据实�
   <strong>双臂协作倒可乐</strong> · 8 倍速预览 · <a href="docs/demos/1/RUA-合剪.mp4">▶ 查看原速视频 (1:33)</a>
 </p>
 
-## 快速开始
+<a id="features"></a>
 
-**适配平台**　X2Robot X1 · Ubuntu 24.04（x86-64）· Python 3.12 · ROS 2 Jazzy · MoveIt 2
+## ✨ 六项核心能力
 
-工作站需要图形桌面和支持 BF16 的 NVIDIA GPU。请另行准备 X1 SDK 1.0.9 的 wheel 包、SAM3 源码与权重、LingBot-Depth v0.5 ViT-L 权重。
+| 能力 | 在一次任务中如何工作 |
+| --- | --- |
+| [全双工交互](x1_rua/agent/session.py) | 新消息打断当前轮次。智能体结合最新观测重新规划，保留已经完成且仍然有效的动作结果。 |
+| [实时三维感知](x1_rua/station/scene.py) | 推理和运动期间，相机与关节反馈持续更新。SAM3 分割目标，LingBot-Depth 补充深度，场景同时记录目标、持物和障碍。 |
+| [流式代码执行](x1_rua/agent/executor.py) | 满足流式执行条件时，完整的顶层表达式和赋值可以先执行。循环和条件分支等待整轮回复结束。 |
+| [提前推理](x1_rua/agent/lookahead.py) | 部分同步动作尚未结束时，模型可以先生成下一轮代码。当前动作正常返回后才可能采用这份代码。 |
+| [双臂异步调度](#moveit-2-双臂异步规划) | 两臂共享场景，分别排队、规划和执行。动作票据可跨轮查询，倾倒等协作动作在准备位同步。 |
+| [按需加载技能](#为垂类任务添加技能) | 模型先看目录，再按任务读取手册、参考图和参数。门店配方可以复用已有的抓取和倾倒工具。 |
 
-按 [X1 部署指南](DEPLOY.md) 安装系统依赖、配置 SSH，并在项目根目录完成安装。
+<a id="architecture"></a>
 
-<details>
-<summary>展开配置与安装命令</summary>
+## 🏗️ 系统架构
+
+```mermaid
+flowchart TD
+    U["用户指令与中途改口"] --> A["Agent 决定下一步"]
+    K["技能目录与手册"] -.-> A
+    S["三维场景与持物状态"] --> A
+    A -->|Python 调用| E["流式执行器"]
+    E --> L["左臂队列"]
+    E --> R["右臂队列"]
+    L --> P["MoveIt 2 规划与轨迹协调"]
+    R --> P
+    S -->|场景快照| P
+    P --> X["X2Robot X1"]
+    X -->|相机与关节反馈| S
+    E -->|执行结果| A
+```
+
+**以换饮料为例**，收到新消息时，[会话管理器](x1_rua/agent/session.py)中断当前轮次。[下一轮输入](x1_rua/agent/context.py)包含最新观测，模型据此判断右手是否仍握住杯子、左手该把雪碧放在哪里。每次规划使用当时的场景快照，感知进程继续更新现场。
+
+[完整架构图](docs/系统架构.html)（下载后用浏览器打开） · [机器人决策规则](prompts/common/rap.md) · [会话与持物状态恢复](docs/会话与恢复.md)
+
+<a id="setup"></a>
+
+## 📋 X1 配置速查
+
+| 组件 | 部署要求 | 配置入口 |
+| --- | --- | --- |
+| 工作站 | Ubuntu 24.04 x86-64、图形桌面、Python 3.12、支持 BF16 的 NVIDIA GPU | [部署指南](DEPLOY.md) · [Python 依赖](requirements.txt) |
+| 机器人 | X2Robot X1、SDK 1.0.9 wheel、可通过 SSH 访问的 ROS 反馈容器 | [本地配置模板](robot.example.sh) |
+| 视觉 | 配套 SAM3 源码及权重、LingBot-Depth v0.5 ViT-L 权重 | `weights/sam3/sam3.pt`、`weights/lingbot-depth/model.pt` |
+| 运动规划 | ROS 2 Jazzy、MoveIt 2、与实机一致的相机和末端几何 | [构建脚本](deploy.sh) · [标定参数](docs/标定参数.md) |
+| 模型服务 | 工作台支持 OpenAI 和 GLM，需具备所选模型的访问权限 | [密钥设置](set-api-key.sh) · [模型切换](DEPLOY.md#工作台) |
+
+<a id="quickstart"></a>
+
+## 🚀 快速开始
+
+### 克隆仓库并离线检查技能
+
+以下命令使用 SSH 克隆仓库。离线检查只需 Python 3.12 和标准库，无需安装 SDK、下载权重或配置 API 密钥。
+
+```bash
+git clone git@github.com:VGDXHan/XR-RUA.git
+cd XR-RUA
+python3.12 -X utf8 -B -S -m unittest tests.test_skills
+```
+
+预期看到 `Ran 4 tests` 和 `OK`。测试会核对随仓库提供的[透明杯](skills/cup/SKILL.md)、[倾倒](skills/pour/SKILL.md)、[摇酒](skills/shake/SKILL.md)三份手册及配套数据。新增技能后，请同步更新[测试中的目录断言](tests/test_skills.py)。
+
+### 安装工作站环境
+
+按 [X1 部署指南](DEPLOY.md) 安装系统依赖，另行准备 SDK、SAM3 源码和两份权重。以下命令均在 Ubuntu 项目根目录运行。
 
 ```bash
 cp robot.example.sh robot.local.sh
 ```
 
-在 `robot.local.sh` 中填写 SDK wheel 和 SAM3 源码路径、机器人地址、SSH 别名、容器名和设备标识。权重默认放在 `weights/sam3/sam3.pt` 和 `weights/lingbot-depth/model.pt`，也可以在配置中指定其他位置。
+编辑 `robot.local.sh`，填写 `X1_SDK_WHEEL`、`SAM3_SOURCE` 的绝对路径和机器人连接参数。`RUA_SSH` 与 `RUA_SDK` 应指向同一台 X1，`RUA_SDK_CONTAINER` 填实际容器名。每台设备使用唯一且稳定的 `RUA_DEVICE_ID`，避免混用持物记录。
 
 ```bash
 ./deploy.sh
 ```
 
-脚本会创建本地环境，安装 ROS 2 Jazzy 和 MoveIt 2 依赖，编译项目组件并运行本地检查。安装期间不会连接机器人。请确认输出中有 `CUDA True`。
-
-</details>
+脚本创建本地环境、安装依赖、编译规划组件并运行测试，全程不连接机器人。确认输出包含 `CUDA True`。
 
 ### 离线预览抓取
 
@@ -64,6 +134,8 @@ cp robot.example.sh robot.local.sh
 ```
 
 窗口中会出现一个放着雪克壶和杯子的虚拟桌面。选中一种抓法，就能查看机械臂的接近路径。预览使用本地规划器，无需连接 X1 或调用模型 API。
+
+> 想在 MuJoCo 中运行完整任务？先按[仿真指南](SIMULATION.md)准备独立的 `.sim-venv` 和本地依赖。`./sim.sh --workbench` 可打开仿真工作台，启动模型任务会调用外部服务。
 
 ### 实机只读预检
 
@@ -87,11 +159,17 @@ cp robot.example.sh robot.local.sh
 ./run.sh
 ```
 
-工作台启动后会自动连接机器人。模型请求可能将任务指令、相机画面和机器人状态发送给所选服务商。请勿公开密钥、本地配置或会话日志。
+工作台启动后会自动连接机器人。先核对三维场景和相机画面，再发送「观察桌面并描述物体，不要移动」，对照现场检查模型的回答。右侧对话区可以查看代码和执行反馈，详见[工作台操作](WORKBENCH.md)。
 
-## 开发示例
+模型请求可能将任务指令、相机画面和机器人状态发送给所选服务商。请勿公开密钥、本地配置或会话日志。
+
+<a id="examples"></a>
+
+## 🛠️ 开发示例
 
 ### MoveIt 2 双臂异步规划
+
+[部署脚本](deploy.sh)会构建 ROS 2 接口和 MoveIt 2 规划节点。分步构建和日志位置见[工作台操作](WORKBENCH.md#moveit-2-双臂异步规划)。
 
 模型用 `robot.find` 定位饮料罐 `can` 和杯子 `cup` 后，可以在同一轮中提交两个抓取动作。下面的代码在智能体的 Python 会话中运行，接入真机时会驱动机械臂。
 
@@ -100,7 +178,7 @@ left = robot.grasp(can, "left", wait=False)
 right = robot.grasp(cup, "right", wait=False)
 ```
 
-传入 `wait=False` 后，调用会返回动作票据。模型在后续轮次中仍能用 `left.status` 和 `right.status` 分别查询进度。[MoveIt 2](ros2_ws/src/x1_rua_moveit/src/plan.cpp) 根据共享场景的快照为两臂分别规划路径。[轨迹协调器](x1_rua/station/coordinator.py) 将两条轨迹按时间对齐，检查是否有冲突，再下发动作。
+传入 `wait=False` 后，调用会返回动作票据。模型在后续轮次中仍能用 `left.status` 和 `right.status` 分别查询进度。[MoveIt 2](ros2_ws/src/x1_rua_moveit/src/plan.cpp) 根据共享场景的快照为两臂分别规划路径。[轨迹协调器](x1_rua/station/coordinator.py) 以 50 Hz 的统一时钟协调两臂，下发前检查轨迹冲突。规划使用场景快照，采样检查无法保证两次采样之间或环境变化后的路径安全。
 
 ### 监测器何时介入
 
@@ -126,8 +204,17 @@ description: 顾客点 7 号时，用带冰的透明杯盛装预调柚子茶。
 
 如果门店把 7 号改成去冰，更新这份手册即可。只要现有工具能完成所需动作，就无需改动底层控制代码或重新训练模型。
 
-## 文档
+<a id="docs"></a>
 
-- **实机与仿真**　[X1 部署](DEPLOY.md) · [工作台操作](WORKBENCH.md) · [标定参数](docs/标定参数.md) · [MuJoCo 仿真](SIMULATION.md)
-- **开发**　[机器人接口](prompts/common/03_station.md) · [技能手册](skills/) · [会话与恢复](docs/会话与恢复.md)
-- **项目资料**　[系统架构图](docs/系统架构.html)（下载后打开） · [第三方声明](THIRD_PARTY_NOTICES.md)
+## 📂 仓库与文档
+
+| 想做什么 | 从哪里开始 |
+| --- | --- |
+| 部署 X1，检查工作台反馈 | [部署](DEPLOY.md) · [工作台操作](WORKBENCH.md) · [标定](docs/标定参数.md) |
+| 复现仿真或查看运行记录 | [MuJoCo 指南](SIMULATION.md) · [仿真代码](x1_rua/sim/) · [会话与恢复](docs/会话与恢复.md) |
+| 修改模型决策或扩展任务 | [Agent](x1_rua/agent/) · [提示词编辑](prompts/README.md) · [机器人接口](prompts/common/03_station.md) · [技能目录](skills/) |
+| 排查感知、规划和执行 | [三维工位](x1_rua/station/) · [ROS 2 节点](x1_rua/ros2/) · [MoveIt 2](ros2_ws/src/x1_rua_moveit/) · [测试](tests/) |
+
+## 🤝 致谢与第三方声明
+
+XR-RUA 复用了 Fast-RUA 的工具执行框架和 X1-VLA 的部分设备适配代码。流式观察、执行记录和提前推理的设计参考了 PyRUA-Duplex。代码来源、修改说明及 SAM3、LingBot-Depth 和 X1 机器人资产的许可信息见[第三方声明](THIRD_PARTY_NOTICES.md)。

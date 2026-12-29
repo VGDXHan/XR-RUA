@@ -1,10 +1,32 @@
 <h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>
 
+<p align="center"><strong>Change a robot’s instructions while its arms are moving.</strong></p>
+
+<p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
+
 <p align="center">
-  <a href="README.md">简体中文</a> · <b>English</b>
-  <br>
-  <a href="#features">Features</a> · <a href="#quickstart">Quickstart</a> · <a href="#examples">Examples</a> · <a href="#documentation">Documentation</a>
+  <a href="DEPLOY.md"><img src="https://img.shields.io/badge/Robot-X2Robot%20X1-0F766E?style=flat-square" alt="X2Robot X1"></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12"></a>
+  <a href="ros2_ws/src/"><img src="https://img.shields.io/badge/ROS%202-Jazzy-22314E?style=flat-square" alt="ROS 2 Jazzy"></a>
+  <a href="ros2_ws/src/x1_rua_moveit/"><img src="https://img.shields.io/badge/Planning-MoveIt%202-7C3AED?style=flat-square" alt="MoveIt 2"></a>
+  <a href="SIMULATION.md"><img src="https://img.shields.io/badge/Simulation-MuJoCo-2563EB?style=flat-square" alt="MuJoCo"></a>
 </p>
+
+<p align="center">
+  <a href="#demos">Demos</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#setup">Requirements</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#examples">Examples</a> ·
+  <a href="#docs">Repository guide</a>
+</p>
+
+<a id="demos"></a>
+
+## 🥤 Hardware demos
+
+> **“Actually, make that a Coke.”** The X1 already has a Sprite in its left hand and a cup in its right. It keeps holding the cup, puts the Sprite back, and picks up a Coke.
 
 <p align="center">
   <a href="docs/demos/2/RUA-合剪.mp4"><img src="docs/demos/2/preview.webp" width="100%" alt="The X1 keeps the cup in one hand and swaps cans with the other."></a>
@@ -12,17 +34,11 @@
   <strong>Switching from Sprite to Coke mid-task</strong> · 8× motion · <a href="docs/demos/2/RUA-合剪.mp4">▶ Watch at normal speed (1:52)</a>
 </p>
 
-## Features
+**XR-RUA** accepts new instructions during a task. The agent uses the latest message, camera views, and an estimate of what each hand holds to write Python calls. The local controller plans paths, coordinates the arms, and reports what happened.
 
-- **[Streaming code execution](x1_rua/agent/executor.py)**. Complete top-level Python statements can run as the response streams in. Compound statements wait for the full response.
-- **[Real-time perception and asynchronous reasoning](x1_rua/agent/lookahead.py)**. Cameras and joint sensors keep updating the 3D scene while the model plans and the arms move.
-- **[Asynchronous dual-arm control](#two-arms-one-scene)**. Each arm has its own queue across turns. A pour waits for both arms.
-- **[Full-duplex interaction](x1_rua/agent/session.py)**. A follow-up message interrupts the current turn. The agent replans using your new instruction and the latest robot state.
-- **[Dynamic skill loading](#adding-domain-specific-skills)**. A general-purpose model may lack the recipes or equipment procedures specific to your workplace. Write them into skill guides that the agent can load and combine as needed.
+### Pouring a Coke with both arms
 
-“Actually, make that a Coke.” The X1 is already holding a Sprite and a cup when the user changes the order. It keeps the cup in its right hand, puts the Sprite back, and picks up a Coke with its left.
-
-XR-RUA lets you change a robot’s instructions while its arms are moving. The agent uses a live 3D view of the workspace to write Python commands. While the local controller moves the arms, the model can plan the next step.
+Each arm can start its grasp independently. To pour, both arms first reach their ready poses. The system measures the cup rim again and plans the tilt around that measurement while the receiving hand holds still.
 
 <p align="center">
   <a href="docs/demos/1/RUA-合剪.mp4"><img src="docs/demos/1/preview.webp" width="100%" alt="The X1 picks up the can and cup with separate arms and tilts the can over the cup."></a>
@@ -30,30 +46,86 @@ XR-RUA lets you change a robot’s instructions while its arms are moving. The a
   <strong>Pouring a Coke with both arms</strong> · 8× preview · <a href="docs/demos/1/RUA-合剪.mp4">▶ Watch at normal speed (1:33)</a>
 </p>
 
-## Quickstart
+<a id="features"></a>
 
-**Platform** &nbsp; X2Robot X1 · Ubuntu 24.04 (x86-64) · Python 3.12 · ROS 2 Jazzy · MoveIt 2
+## ✨ Features
 
-The workstation needs a graphical desktop and an NVIDIA GPU with BF16 support. Obtain the X1 SDK 1.0.9 wheel, SAM3 source and weights, and LingBot-Depth v0.5 ViT-L weights separately.
+| Capability | How it works |
+| --- | --- |
+| [Full-duplex interaction](x1_rua/agent/session.py) | A follow-up interrupts the current turn. The agent checks fresh observations and accounts for completed actions when it replans. |
+| [Live 3D perception](x1_rua/station/scene.py) | Camera and joint updates continue during inference and motion. SAM3 masks and LingBot-Depth estimates help track targets, held objects, and obstacles. |
+| [Streaming execution](x1_rua/agent/executor.py) | Eligible top-level expressions and assignments can run as soon as they arrive. Loops and branches wait for the full response. |
+| [Lookahead](x1_rua/agent/lookahead.py) | The model can draft the next turn during eligible synchronous motions. The executor can use the draft only after the current action returns successfully. |
+| [Asynchronous arms](#two-arms-one-scene) | Each arm has its own queue. Both use the same scene for planning. Tickets carry across turns, and a pour waits for both arms. |
+| [On-demand skills](#adding-domain-specific-skills) | The agent browses a catalog, then loads guides, reference photos, and parameters as needed. A café recipe can reuse the existing grasp and pour tools. |
 
-Follow the [X1 deployment guide](DEPLOY.md) to install system packages and set up SSH. Run the installation commands from the project root.
+<a id="architecture"></a>
 
-<details>
-<summary>Show configuration and build commands</summary>
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    U["User instructions and updates"] --> A["Agent chooses the next action"]
+    K["Skill catalog and guides"] -.-> A
+    S["3D scene and held objects"] --> A
+    A -->|Python calls| E["Streaming executor"]
+    E --> L["Left arm queue"]
+    E --> R["Right arm queue"]
+    L --> P["MoveIt 2 planning and trajectory coordination"]
+    R --> P
+    S -->|Snapshot| P
+    P --> X["X2Robot X1"]
+    X -->|Camera and joint feedback| S
+    E -->|Execution results| A
+```
+
+In the drink swap, the [session manager](x1_rua/agent/session.py) interrupts the current turn when the new message arrives. The [next model request](x1_rua/agent/context.py) includes fresh observations so the agent can check the right hand’s grip and decide where to put the Sprite. Planning uses a snapshot while perception continues to update the scene.
+
+[Full diagram](docs/系统架构.html) (download and open locally) · [Agent instructions](prompts/common/rap.md) · [Session and object recovery](docs/会话与恢复.md)
+
+<a id="setup"></a>
+
+## 📋 X1 requirements
+
+| Component | What to prepare | Reference |
+| --- | --- | --- |
+| Workstation | Ubuntu 24.04 x86-64, graphical desktop, Python 3.12, NVIDIA GPU with BF16 support | [Deployment](DEPLOY.md) · [Python packages](requirements.txt) |
+| Robot | X2Robot X1, SDK 1.0.9 wheel, SSH access to the ROS feedback container | [Configuration template](robot.example.sh) |
+| Vision | Compatible SAM3 source and weights, LingBot-Depth v0.5 ViT-L weights | `weights/sam3/sam3.pt` and `weights/lingbot-depth/model.pt` |
+| Motion | ROS 2 Jazzy, MoveIt 2, camera and tooling geometry matching your X1 | [Build script](deploy.sh) · [Calibration](docs/标定参数.md) |
+| Model access | An OpenAI or GLM account with access to the selected model | [API key setup](set-api-key.sh) · [Switching models](DEPLOY.md#工作台) |
+
+<a id="quickstart"></a>
+
+## 🚀 Quickstart
+
+### Clone and check the skills offline
+
+Clone over SSH using a key with repository access. The offline check uses only Python 3.12 and its standard library. You can run it without the SDK, model weights, or API keys.
+
+```bash
+git clone git@github.com:VGDXHan/XR-RUA.git
+cd XR-RUA
+python3.12 -X utf8 -B -S -m unittest tests.test_skills
+```
+
+Expect `Ran 4 tests` and `OK`. The tests check the bundled [cup](skills/cup/SKILL.md), [pour](skills/pour/SKILL.md), and [shake](skills/shake/SKILL.md) guides and their data. If you add a skill, update the [expected catalog](tests/test_skills.py) as well.
+
+### Set up the workstation
+
+Follow the [X1 deployment guide](DEPLOY.md) to install system packages. Obtain the SDK, SAM3 source, and both sets of weights separately. Run the following commands from the project root on Ubuntu.
 
 ```bash
 cp robot.example.sh robot.local.sh
 ```
 
-In `robot.local.sh`, set the SDK wheel and SAM3 source paths, robot address, SSH alias, container name, and device ID. Place the weights at `weights/sam3/sam3.pt` and `weights/lingbot-depth/model.pt`, or set their paths in the same file.
+Edit `robot.local.sh`. Set absolute paths for `X1_SDK_WHEEL` and `SAM3_SOURCE`. Point `RUA_SSH` and `RUA_SDK` at the same X1 and set `RUA_SDK_CONTAINER` to its container name. Give each robot a unique, stable `RUA_DEVICE_ID` to keep held-object records separate.
 
 ```bash
 ./deploy.sh
 ```
 
-This script builds the local environment along with the ROS 2 Jazzy and MoveIt 2 components, then runs local checks without connecting to the robot. Look for `CUDA True` in the output.
-
-</details>
+The script creates a local environment, installs dependencies, builds the planner, and runs tests without connecting to the robot. Look for `CUDA True` in the output.
 
 ### Preview a grasp offline
 
@@ -62,6 +134,8 @@ This script builds the local environment along with the ROS 2 Jazzy and MoveIt 2
 ```
 
 The viewer opens a synthetic tabletop with a shaker and a cup. Select a grasp candidate to inspect its approach path. This preview uses the local planner without connecting to an X1 or calling a model API.
+
+> To run a full task in MuJoCo, first prepare the separate `.sim-venv` and local dependencies described in the [simulation guide](SIMULATION.md). Use `./sim.sh --workbench` to open the simulator. Starting a model-driven task calls an external service.
 
 <a id="实机只读预检"></a>
 
@@ -87,13 +161,19 @@ Once you’ve checked the calibration and workspace, set your OpenAI API key.
 ./run.sh
 ```
 
-The workbench connects to the robot on startup. Model requests can send instructions, camera images, and robot state to your chosen provider. Keep keys, local configuration, and session logs private.
+The workbench connects to the robot on startup. Check the 3D scene and camera views, then try “Describe the tabletop without moving.” The conversation panel shows generated code and execution feedback. See the [workbench guide](WORKBENCH.md) for details.
 
-## Examples
+Model requests can send instructions, camera images, and robot state to your chosen provider. Keep keys, local configuration, and session logs private.
+
+<a id="examples"></a>
+
+## 🛠️ Examples
 
 <a id="moveit-2-双臂异步规划"></a>
 
 ### Two arms, one scene
+
+The [deployment script](deploy.sh) builds the ROS 2 interfaces and MoveIt 2 planning node. See the [workbench guide](WORKBENCH.md#moveit-2-双臂异步规划) for individual build steps and log locations.
 
 The agent can submit both grasps in the same turn, using `can` and `cup` objects already located with `robot.find`. This snippet runs inside the agent's Python session and commands real motion on hardware.
 
@@ -102,7 +182,7 @@ left = robot.grasp(can, "left", wait=False)
 right = robot.grasp(cup, "right", wait=False)
 ```
 
-Each call returns a ticket so the agent can check `left.status` and `right.status` in later turns. [MoveIt 2](ros2_ws/src/x1_rua_moveit/src/plan.cpp) plans each arm's path from a snapshot of the shared scene, and the [trajectory coordinator](x1_rua/station/coordinator.py) checks how the paths align in time before dispatching them.
+Each call returns a ticket so the agent can check `left.status` and `right.status` in later turns. [MoveIt 2](ros2_ws/src/x1_rua_moveit/src/plan.cpp) plans each arm's path from a snapshot of the shared scene, and the [trajectory coordinator](x1_rua/station/coordinator.py) coordinates both arms on a shared 50 Hz clock and checks for conflicts before dispatch. Snapshot-based checks can miss collisions between samples or after the scene changes.
 
 ### When the monitor runs
 
@@ -129,10 +209,19 @@ The [catalog](x1_rua/skills.py) initially shows the agent each skill’s name an
 
 If the café switches to serving number 7 without ice, edit the recipe. As long as the existing tools support the required actions, there’s no need to change the controller or retrain the model.
 
-## Documentation
+<a id="docs"></a>
 
-The following guides are in Chinese.
+## 📂 Repository guide
 
-- **Hardware and simulation** &nbsp; [X1 deployment](DEPLOY.md) · [Workbench](WORKBENCH.md) · [Calibration](docs/标定参数.md) · [MuJoCo](SIMULATION.md)
-- **Development** &nbsp; [Robot API](prompts/common/03_station.md) · [Skill guides](skills/) · [Session recovery](docs/会话与恢复.md)
-- **Project** &nbsp; [Architecture diagram](docs/系统架构.html) (open locally) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The supporting guides are in Chinese.
+
+| Goal | Start here |
+| --- | --- |
+| Deploy the X1 and inspect feedback | [Deployment](DEPLOY.md) · [Workbench](WORKBENCH.md) · [Calibration](docs/标定参数.md) |
+| Run a simulation or review a session | [MuJoCo guide](SIMULATION.md) · [Simulator](x1_rua/sim/) · [Session recovery](docs/会话与恢复.md) |
+| Change agent behavior or add a task | [Agent](x1_rua/agent/) · [Prompt editor](prompts/README.md) · [Robot API](prompts/common/03_station.md) · [Skills](skills/) |
+| Investigate perception, planning, or execution | [Station](x1_rua/station/) · [ROS 2 nodes](x1_rua/ros2/) · [MoveIt 2](ros2_ws/src/x1_rua_moveit/) · [Tests](tests/) |
+
+## 🤝 Acknowledgments and third-party notices
+
+XR-RUA uses the Fast-RUA tool harness and parts of the X1-VLA hardware integration. PyRUA-Duplex informed the design of streaming observations, execution records, and lookahead. See [third-party notices](THIRD_PARTY_NOTICES.md) for sources, modifications, and licensing details for SAM3, LingBot-Depth, and X1 assets.
