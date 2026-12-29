@@ -1,4 +1,4 @@
-<h1 align="center">XR-RUA</h1>
+<h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>
 
 <p align="center"><strong>具备实时感知能力的全双工交互式机器人智能体框架</strong></p>
 
