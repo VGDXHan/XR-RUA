@@ -35,11 +35,11 @@
 <text x="448" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Skill catalog</text>
 <text x="448" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21">Names and descriptions</text>
 <text x="766" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Combine skills</text>
-<text x="766" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21">Shake + pour</text>
+<text x="766" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21">Identify cup + pour</text>
 <text x="1096" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Load resources</text>
 <text x="1096" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21">Guides and images</text>
-<text x="1423" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Enable tools</text>
-<text x="1423" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21" font-family="Consolas, monospace">shake()  ·  pour()</text>
+<text x="1423" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">Enable pouring</text>
+<text x="1423" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="21" font-family="Consolas, monospace">robot.pour()</text>
 <path d="M582 244L622 244" fill="none" stroke="#564177" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path transform="translate(622 244) rotate(0.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#564177"/>
 <path d="M907 244L947 244" fill="none" stroke="#564177" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>

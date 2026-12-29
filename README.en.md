@@ -141,7 +141,7 @@ cd XR-RUA
 python3.12 -X utf8 -B -S -m unittest tests.test_skills
 ```
 
-Expect `Ran 4 tests` and `OK`. The tests check the bundled [cup](skills/cup/SKILL.md), [pour](skills/pour/SKILL.md), and [shake](skills/shake/SKILL.md) guides and their data. If you add a skill, update the [expected catalog](tests/test_skills.py) as well.
+Expect `Ran 4 tests` and `OK`. The tests check the skill catalog, guides, and supporting data. For the drink demo, see [cup identification](skills/cup/SKILL.md) and [pouring](skills/pour/SKILL.md). If you add a skill, update the [expected catalog](tests/test_skills.py) as well.
 
 ### Set up the workstation
 
@@ -165,7 +165,7 @@ The script creates a local environment, installs dependencies, builds the planne
 ./run.sh --scene-demo
 ```
 
-The viewer opens a synthetic tabletop with a shaker and a cup. Select a grasp candidate to inspect its approach path. This preview uses the local planner without connecting to an X1 or calling a model API.
+Select a grasp candidate in the virtual tabletop scene to inspect the arm’s approach path. This preview uses the local planner without connecting to an X1 or calling a model API.
 
 > To run a full task in MuJoCo, first prepare the separate `.sim-venv` and local dependencies described in the [simulation guide](SIMULATION.md). Use `./sim.sh --workbench` to open the simulator. Starting a model-driven task calls an external service.
 

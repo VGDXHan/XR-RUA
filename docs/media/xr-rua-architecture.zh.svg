@@ -35,11 +35,11 @@
 <text x="448" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">常驻技能目录</text>
 <text x="448" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="22">技能名称与描述</text>
 <text x="766" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">按任务组合技能</text>
-<text x="766" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="22">摇酒 + 倾倒</text>
+<text x="766" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="22">识别透明杯 + 倾倒</text>
 <text x="1096" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">按需加载资料</text>
 <text x="1096" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="22">操作手册与参考图</text>
-<text x="1423" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">内核开放接口</text>
-<text x="1423" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="22" font-family="Consolas, monospace">shake()  ·  pour()</text>
+<text x="1423" y="236" text-anchor="middle" fill="#564177" font-weight="700" font-size="25">开放倾倒接口</text>
+<text x="1423" y="271" text-anchor="middle" fill="#172f43" font-weight="500" font-size="22" font-family="Consolas, monospace">robot.pour()</text>
 <path d="M582 244L622 244" fill="none" stroke="#564177" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path transform="translate(622 244) rotate(0.0)" d="M2 0 L-12 8 L-12 -8Z" fill="#564177"/>
 <path d="M907 244L947 244" fill="none" stroke="#564177" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>

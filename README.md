@@ -141,7 +141,7 @@ cd XR-RUA
 python3.12 -X utf8 -B -S -m unittest tests.test_skills
 ```
 
-预期看到 `Ran 4 tests` 和 `OK`。测试会核对随仓库提供的[透明杯](skills/cup/SKILL.md)、[倾倒](skills/pour/SKILL.md)、[摇酒](skills/shake/SKILL.md)三份手册及配套数据。新增技能后，请同步更新[测试中的目录断言](tests/test_skills.py)。
+预期看到 `Ran 4 tests` 和 `OK`。测试会核对技能目录、手册及配套数据。双臂倒饮料示例涉及[透明杯识别](skills/cup/SKILL.md)和[倾倒](skills/pour/SKILL.md)。新增技能后，请同步更新[测试中的目录断言](tests/test_skills.py)。
 
 ### 安装工作站环境
 
@@ -165,7 +165,7 @@ cp robot.example.sh robot.local.sh
 ./run.sh --scene-demo
 ```
 
-窗口中会出现一个放着雪克壶和杯子的虚拟桌面。选中一种抓法，就能查看机械臂的接近路径。预览使用本地规划器，无需连接 X1 或调用模型 API。
+在虚拟桌面上选择一种候选抓法，就能查看机械臂接近目标的路径。预览使用本地规划器，无需连接 X1 或调用模型 API。
 
 > 想在 MuJoCo 中运行完整任务？先按[仿真指南](SIMULATION.md)准备独立的 `.sim-venv` 和本地依赖。`./sim.sh --workbench` 可打开仿真工作台，启动模型任务会调用外部服务。
 
