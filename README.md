@@ -257,4 +257,7 @@ description: 顾客点 7 号时，用带冰的透明杯盛装预调柚子茶。
 <p>
   <a href="https://github.com/VGDXHan" title="@VGDXHan"><img src="docs/media/contributors/VGDXHan.svg" width="64" height="64" alt="@VGDXHan"></a>
   <a href="https://github.com/loulouzy" title="@loulouzy"><img src="docs/media/contributors/loulouzy.svg" width="64" height="64" alt="@loulouzy"></a>
+  <a href="https://github.com/fingt" title="@fingt"><img src="docs/media/contributors/fingt.svg" width="64" height="64" alt="@fingt"></a>
+  <a href="https://github.com/kaijuTAT" title="@kaijuTAT"><img src="docs/media/contributors/kaijuTAT.svg" width="64" height="64" alt="@kaijuTAT"></a>
+  <a href="https://github.com/MakerWang0629" title="@MakerWang0629"><img src="docs/media/contributors/MakerWang0629.svg" width="64" height="64" alt="@MakerWang0629"></a>
 </p>
