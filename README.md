@@ -42,14 +42,14 @@
 
 **XR-RUA** 让用户在机器人执行动作时继续发指令。智能体根据新消息、现场图像和双手的持物状态决定下一步，生成 Python 调用。本地控制器负责规划轨迹、协调两臂并反馈执行结果。
 
-### 双臂协作倒可乐
+### 双臂倾倒与避障归位
 
-抓取时，两臂可以各自出发。倾倒时，两臂都要先到准备位。系统重新测量杯口位置，让接杯手保持不动，再规划另一只手的倾转路径。
+**从 0:14 看左臂。** X1 把饮料罐和杯子放回原位后，规划器发现左夹爪连杆直接归位会碰到水瓶。智能体用 `dry_run=True` 分段试算，先抬高左臂，再确认回撤路径可行，绕开水瓶归位。
 
 <p align="center">
-  <a href="docs/demos/1/RUA-合剪.mp4"><img src="docs/demos/1/preview.webp" width="100%" alt="X1 双臂分别拿起饮料罐和杯子，配合完成倾倒"></a>
+  <a href="docs/demos/1/RUA-合剪.mp4"><img src="docs/demos/1/preview.webp" width="100%" alt="X1 双臂倒可乐后，左臂抬高绕过水瓶归位。实机画面、三维场景和规划日志同步显示。"></a>
   <br>
-  <strong>双臂协作倒可乐</strong> · 8 倍速预览 · <a href="docs/demos/1/RUA-合剪.mp4">▶ 查看原速视频 (1:33)</a>
+  <strong>双臂倾倒与避障归位</strong> · <a href="docs/demos/1/RUA-合剪.mp4">▶ 查看完整演示（0:32）</a>
 </p>
 
 <a id="features"></a>

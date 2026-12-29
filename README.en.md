@@ -42,14 +42,14 @@
 
 **XR-RUA** accepts new instructions during a task. The agent uses the latest message, camera views, and an estimate of what each hand holds to write Python calls. The local controller plans paths, coordinates the arms, and reports what happened.
 
-### Pouring a Coke with both arms
+### Pouring and returning around an obstacle
 
-Each arm can start its grasp independently. To pour, both arms first reach their ready poses. The system measures the cup rim again and plans the tilt around that measurement while the receiving hand holds still.
+**Watch the left arm from 0:14.** After the X1 puts the can and cup back, the planner detects that a link on the left gripper would hit the water bottle on the direct path home. The agent checks the route in stages with `dry_run=True`, raises the arm, then verifies the return path before moving past the bottle.
 
 <p align="center">
-  <a href="docs/demos/1/RUA-合剪.mp4"><img src="docs/demos/1/preview.webp" width="100%" alt="The X1 picks up the can and cup with separate arms and tilts the can over the cup."></a>
+  <a href="docs/demos/1/RUA-合剪.mp4"><img src="docs/demos/1/preview.webp" width="100%" alt="The X1 pours a drink, then raises its left arm to clear a water bottle on the way home. The video shows the robot, 3D scene and planning log together."></a>
   <br>
-  <strong>Pouring a Coke with both arms</strong> · 8× preview · <a href="docs/demos/1/RUA-合剪.mp4">▶ Watch at normal speed (1:33)</a>
+  <strong>Pouring and returning around an obstacle</strong> · <a href="docs/demos/1/RUA-合剪.mp4">▶ Watch the full demo (0:32)</a>
 </p>
 
 <a id="features"></a>
