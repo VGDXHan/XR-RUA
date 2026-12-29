@@ -2,11 +2,14 @@
   <img src="docs/media/xr-rua-hero.webp" width="100%" alt="XR-RUA 国风插画，青花瓷纹双臂机器人在江南水榭中将可乐倒入冰杯">
 </p>
 
-<h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>
+<h1 align="center">
+  <img src="docs/media/xr-rua-logo.svg" width="72%" alt="XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception" title="XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception">
+</h1>
 
-**XR-RUA 让人机交互贯穿双臂操作的全过程。** 即使双臂已经开始动作，用户仍可补充要求、纠正偏差或改变目标。机器人持续感知现场变化，结合双手的持物状态调整后续动作，让任务在已有进展的基础上继续。
-
-<p align="center"><strong>具备实时感知能力的全双工交互式机器人智能体框架</strong></p>
+<p align="center">
+  <strong>面向真实双臂操作的全双工机器人智能体框架<br>
+  实时三维感知 · 交互式重规划 · 双臂避障 · 技能编排</strong>
+</p>
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 

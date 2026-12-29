@@ -2,11 +2,14 @@
   <img src="docs/media/xr-rua-hero.webp" width="100%" alt="XR-RUA in a Chinese riverside pavilion, a dual-arm robot with blue porcelain motifs pouring cola over ice">
 </p>
 
-<h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>
+<h1 align="center">
+  <img src="docs/media/xr-rua-logo.svg" width="72%" alt="XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception" title="XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception">
+</h1>
 
-**XR-RUA brings continuous human–robot interaction to bimanual manipulation.** Even while the arms are moving, users can clarify a request, correct a mistake, or change the goal. The robot tracks changes in the scene and what each hand holds, then adapts its next actions while building on the work already done.
-
-<p align="center"><strong>A full-duplex robot agent for real-world bimanual tasks.</strong></p>
+<p align="center">
+  <strong>A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception<br>
+  Live 3D tracking · Mid-task replanning · Dual-arm obstacle avoidance · On-demand skills</strong>
+</p>
 
 <p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
 

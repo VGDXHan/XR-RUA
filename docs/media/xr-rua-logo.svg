@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 254" width="1130" height="254" role="img" aria-labelledby="name desc">
+  <title id="name">XR-RUA</title>
+  <desc id="desc">Two robot grippers holding a cube. Two arms, one conversation.</desc>
+  <style>
+    .ink { fill: #162f56 }
+    .blue { fill: #1762cf }
+    .jade { fill: #058f86 }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #e3efff }
+      .blue { fill: #61acff }
+      .jade { fill: #36dcca }
+    }
+  </style>
+  <g transform="translate(18 7)">
+    <!-- Opposing arms and parallel jaws -->
+    <g id="arm">
+      <path fill="#15439b" d="M104 7H73L6 74V157L59 210L90 179L47 136V90L104 33Z"/>
+      <path fill="#2976df" d="M6 74L73 7H104L104 33L47 90Z"/>
+      <path fill="#55b7ff" d="M6 74L73 7H104L47 64Z"/>
+      <path fill="#123378" d="M6 74L47 90V136L6 157Z"/>
+      <path fill="#2165d5" d="M6 157L47 136L90 179L59 210Z"/>
+      <path fill="#183f95" d="M104 33L140 69L127 81L99 60L72 87V118L80 123V139L53 124V78Z"/>
+      <path fill="#307fe5" d="M104 33L140 69L127 81L99 60L72 87L53 78Z"/>
+      <circle cx="57" cy="80" r="20" fill="#123378"/>
+      <circle cx="57" cy="80" r="10" fill="#d4f3ff"/>
+      <circle cx="57" cy="80" r="6" fill="#2477d6"/>
+    </g>
+    <g transform="rotate(180 120 120)">
+      <path fill="#057870" d="M104 7H73L6 74V157L59 210L90 179L47 136V90L104 33Z"/>
+      <path fill="#0ea998" d="M6 74L73 7H104L104 33L47 90Z"/>
+      <path fill="#33d2ba" d="M6 74L73 7H104L47 64Z"/>
+      <path fill="#075765" d="M6 74L47 90V136L6 157Z"/>
+      <path fill="#0d9e94" d="M6 157L47 136L90 179L59 210Z"/>
+      <path fill="#086969" d="M104 33L140 69L127 81L99 60L72 87V118L80 123V139L53 124V78Z"/>
+      <path fill="#13b7a3" d="M104 33L140 69L127 81L99 60L72 87L53 78Z"/>
+      <circle cx="57" cy="80" r="20" fill="#085362"/>
+      <circle cx="57" cy="80" r="10" fill="#d4fff8"/>
+      <circle cx="57" cy="80" r="6" fill="#05a493"/>
+    </g>
+    <!-- The shared object -->
+    <path fill="#ffb23e" d="M120 82L153 101L120 120L87 101Z"/>
+    <path fill="#ff7828" d="M87 101L120 120V158L87 139Z"/>
+    <path fill="#de481e" d="M153 101L120 120V158L153 139Z"/>
+  </g>
+  <!-- Custom XR-RUA lettering -->
+  <g transform="translate(316 34) scale(0.951 1) skewX(-12)">
+    <path class="jade" d="M0 124L91 0H139L48 124Z"/>
+    <path class="blue" d="M0 0H49L140 124H91Z"/>
+    <path class="blue" fill-rule="evenodd" d="M151 124V0H232Q283 0 283 43Q283 72 254 83L288 124H239L211 88H192V124ZM192 30V59H226Q242 59 242 44Q242 30 226 30Z"/>
+    <path fill="#ff7828" d="M302 52H366V81H302Z"/>
+    <g class="ink">
+      <path fill-rule="evenodd" d="M385 124V0H466Q517 0 517 43Q517 72 488 83L522 124H473L445 88H426V124ZM426 30V59H460Q476 59 476 44Q476 30 460 30Z"/>
+      <path d="M533 0H575V69Q575 93 602 93Q629 93 629 69V0H671V71Q671 127 602 127Q533 127 533 71Z"/>
+      <path fill-rule="evenodd" d="M677 124L735 0H787L846 124H801L792 103H728L719 124ZM740 74H780L760 28Z"/>
+    </g>
+  </g>
+  <text x="290" y="219" class="ink" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="700" font-size="50" textLength="796" lengthAdjust="spacingAndGlyphs">Two arms, one conversation.</text>
+</svg>
