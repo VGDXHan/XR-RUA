@@ -4,7 +4,9 @@
 
 <h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>
 
-<p align="center"><strong>Change a robot’s instructions while its arms are moving.</strong></p>
+**XR-RUA brings continuous human–robot interaction to bimanual manipulation.** Even while the arms are moving, users can clarify a request, correct a mistake, or change the goal. The robot tracks changes in the scene and what each hand holds, then adapts its next actions while building on the work already done.
+
+<p align="center"><strong>A full-duplex robot agent for real-world bimanual tasks.</strong></p>
 
 <p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
 
@@ -39,8 +41,6 @@
   <br>
   <strong>Switching from Sprite to Coke mid-task</strong> · 8× motion · <a href="docs/demos/2/RUA-合剪.mp4">▶ Watch at normal speed (1:52)</a>
 </p>
-
-**XR-RUA** accepts new instructions during a task. The agent uses the latest message, camera views, and an estimate of what each hand holds to write Python calls. The local controller plans paths, coordinates the arms, and reports what happened.
 
 ### Pouring and returning around an obstacle
 

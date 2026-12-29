@@ -4,6 +4,8 @@
 
 <h1 align="center">XR-RUA: A Full-Duplex Interactive Robot Agent Framework with Real-Time Perception</h1>
 
+**XR-RUA 让人机交互贯穿双臂操作的全过程。** 即使双臂已经开始动作，用户仍可补充要求、纠正偏差或改变目标。机器人持续感知现场变化，结合双手的持物状态调整后续动作，让任务在已有进展的基础上继续。
+
 <p align="center"><strong>具备实时感知能力的全双工交互式机器人智能体框架</strong></p>
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
@@ -39,8 +41,6 @@
   <br>
   <strong>中途改指令，雪碧换可乐</strong> · 动作 8 倍速 · <a href="docs/demos/2/RUA-合剪.mp4">▶ 查看原速视频 (1:52)</a>
 </p>
-
-**XR-RUA** 让用户在机器人执行动作时继续发指令。智能体根据新消息、现场图像和双手的持物状态决定下一步，生成 Python 调用。本地控制器负责规划轨迹、协调两臂并反馈执行结果。
 
 ### 双臂倾倒与避障归位
 
