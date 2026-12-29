@@ -23,7 +23,8 @@
   <a href="#setup">配置速查</a> ·
   <a href="#quickstart">快速开始</a> ·
   <a href="#examples">开发示例</a> ·
-  <a href="#docs">仓库与文档</a>
+  <a href="#docs">仓库与文档</a> ·
+  <a href="#contributors">贡献者</a>
 </p>
 
 <a id="demos"></a>
@@ -206,3 +207,12 @@ description: 顾客点 7 号时，用带冰的透明杯盛装预调柚子茶。
 | 复现仿真或查看运行记录 | [MuJoCo 指南](SIMULATION.md) · [仿真代码](x1_rua/sim/) · [会话与恢复](docs/会话与恢复.md) |
 | 修改模型决策或扩展任务 | [Agent](x1_rua/agent/) · [提示词编辑](prompts/README.md) · [机器人接口](prompts/common/03_station.md) · [技能目录](skills/) |
 | 排查感知、规划和执行 | [三维工位](x1_rua/station/) · [ROS 2 节点](x1_rua/ros2/) · [MoveIt 2](ros2_ws/src/x1_rua_moveit/) · [测试](tests/) |
+
+<a id="contributors"></a>
+
+## 🤝 贡献者
+
+<p>
+  <a href="https://github.com/VGDXHan" title="@VGDXHan"><img src="docs/media/contributors/VGDXHan.svg" width="64" height="64" alt="@VGDXHan"></a>
+  <a href="https://github.com/loulouzy" title="@loulouzy"><img src="docs/media/contributors/loulouzy.svg" width="64" height="64" alt="@loulouzy"></a>
+</p>

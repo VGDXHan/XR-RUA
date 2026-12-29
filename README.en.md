@@ -23,7 +23,8 @@
   <a href="#setup">Requirements</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#examples">Examples</a> ·
-  <a href="#docs">Repository guide</a>
+  <a href="#docs">Repository guide</a> ·
+  <a href="#contributors">Contributors</a>
 </p>
 
 <a id="demos"></a>
@@ -213,3 +214,12 @@ The supporting guides are in Chinese.
 | Run a simulation or review a session | [MuJoCo guide](SIMULATION.md) · [Simulator](x1_rua/sim/) · [Session recovery](docs/会话与恢复.md) |
 | Change agent behavior or add a task | [Agent](x1_rua/agent/) · [Prompt editor](prompts/README.md) · [Robot API](prompts/common/03_station.md) · [Skills](skills/) |
 | Investigate perception, planning, or execution | [Station](x1_rua/station/) · [ROS 2 nodes](x1_rua/ros2/) · [MoveIt 2](ros2_ws/src/x1_rua_moveit/) · [Tests](tests/) |
+
+<a id="contributors"></a>
+
+## 🤝 Contributors
+
+<p>
+  <a href="https://github.com/VGDXHan" title="@VGDXHan"><img src="docs/media/contributors/VGDXHan.svg" width="64" height="64" alt="@VGDXHan"></a>
+  <a href="https://github.com/loulouzy" title="@loulouzy"><img src="docs/media/contributors/loulouzy.svg" width="64" height="64" alt="@loulouzy"></a>
+</p>
