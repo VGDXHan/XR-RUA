@@ -6,24 +6,29 @@
   <a href="#features">Features</a> · <a href="#quickstart">Quickstart</a> · <a href="#examples">Examples</a> · <a href="#documentation">Documentation</a>
 </p>
 
-| [▶ Pouring a Coke with both arms · 1:33](docs/demos/1/RUA-合剪.mp4) | [▶ Switching from Sprite to Coke mid-task · 1:52](docs/demos/2/RUA-合剪.mp4) |
-| :---: | :---: |
-| [![The X1 picks up the can and cup with separate arms and tilts the can over the cup.](docs/demos/1/preview.webp)](docs/demos/1/RUA-合剪.mp4) | [![The X1 keeps hold of the cup while switching from Sprite to Coke.](docs/demos/2/preview.webp)](docs/demos/2/RUA-合剪.mp4) |
-
-<p align="center"><sub>X2Robot X1 · 8× previews · Click either video to watch at normal speed</sub></p>
-
-“Actually, make that a Coke.” In the second demo, the X1 is already holding a Sprite and a cup. It keeps the cup in its right hand, puts the Sprite back, and picks up a Coke with its left.
-
-XR-RUA lets you change a robot’s instructions while its arms are moving. The agent uses a live 3D view of the workspace to write Python commands. While the local controller moves the arms, the model can plan the next step.
+<p align="center">
+  <a href="docs/demos/2/RUA-合剪.mp4"><img src="docs/demos/2/preview.webp" width="100%" alt="The X1 keeps the cup in one hand and swaps cans with the other."></a>
+  <br>
+  <strong>Switching from Sprite to Coke mid-task</strong> · 8× motion · <a href="docs/demos/2/RUA-合剪.mp4">▶ Watch at normal speed (1:52)</a>
+</p>
 
 ## Features
 
-- **[Full-duplex interaction](x1_rua/agent/session.py)**. A follow-up message interrupts the current turn. The agent replans using your new instruction and the latest robot state.
-- **[Real-time perception and asynchronous reasoning](x1_rua/agent/lookahead.py)**. Cameras and joint sensors keep updating the 3D scene while the model plans and the arms move.
 - **[Streaming code execution](x1_rua/agent/executor.py)**. Complete top-level Python statements can run as the response streams in. Compound statements wait for the full response.
-- **[VLM-based execution monitoring](#when-the-monitor-runs)**. A separate vision-language model can watch selected actions, adjust descent speed, or interrupt both arms.
+- **[Real-time perception and asynchronous reasoning](x1_rua/agent/lookahead.py)**. Cameras and joint sensors keep updating the 3D scene while the model plans and the arms move.
 - **[Asynchronous dual-arm control](#two-arms-one-scene)**. Each arm has its own queue across turns. A pour waits for both arms.
-- **[Dynamic skill loading](#add-a-skill)**. The agent reads and combines guides on demand, such as [cup](skills/cup/SKILL.md) and [pour](skills/pour/SKILL.md).
+- **[Full-duplex interaction](x1_rua/agent/session.py)**. A follow-up message interrupts the current turn. The agent replans using your new instruction and the latest robot state.
+- **[Dynamic skill loading](#adding-domain-specific-skills)**. A general-purpose model may lack the recipes or equipment procedures specific to your workplace. Write them into skill guides that the agent can load and combine as needed.
+
+“Actually, make that a Coke.” The X1 is already holding a Sprite and a cup when the user changes the order. It keeps the cup in its right hand, puts the Sprite back, and picks up a Coke with its left.
+
+XR-RUA lets you change a robot’s instructions while its arms are moving. The agent uses a live 3D view of the workspace to write Python commands. While the local controller moves the arms, the model can plan the next step.
+
+<p align="center">
+  <a href="docs/demos/1/RUA-合剪.mp4"><img src="docs/demos/1/preview.webp" width="100%" alt="The X1 picks up the can and cup with separate arms and tilts the can over the cup."></a>
+  <br>
+  <strong>Pouring a Coke with both arms</strong> · 8× preview · <a href="docs/demos/1/RUA-合剪.mp4">▶ Watch at normal speed (1:33)</a>
+</p>
 
 ## Quickstart
 
@@ -101,24 +106,28 @@ Each call returns a ticket so the agent can check `left.status` and `right.statu
 
 ### When the monitor runs
 
-During a placement, the agent can have the [monitor](x1_rua/agent/monitor.py) watch the cup approach the table. The monitor can adjust the vertical descent speed for that call (`contact=True`), and a stop request interrupts all active motions. Monitoring ends when the actions from that call finish, even if they span several turns.
+The agent can ask a separate [vision-language model (VLM)](x1_rua/agent/monitor.py) to watch the cup approach the table. The monitor can adjust the vertical descent speed for that call (`contact=True`), and a stop request interrupts all active motions. Monitoring ends when the actions from that call finish, even if they span several turns.
 
 The executor waits for all arguments before starting a monitored call. To allow [streaming execution](x1_rua/agent/executor.py), the model puts `"monitor": null` first in the Python tool arguments.
 
-### Add a skill
+### Adding domain-specific skills
 
-For a task that uses existing tools, add a file such as `skills/inventory/SKILL.md`.
+“Make me a number 7” only makes sense if you know the menu. Suppose a café serves premixed yuzu tea as number 7 and always uses a clear cup with ice. The café can put that rule in `skills/drink-07/SKILL.md`.
 
 ```markdown
 ---
-name: Tabletop inventory
-description: List the cups and cans on the table without moving the arms.
+name: Number 7 yuzu tea
+description: Serve number 7 as premixed yuzu tea in a clear cup with ice.
 ---
-Use the head camera to count visible cups and cans. If an object is partly
-hidden and you can't identify it, describe where it is and what you can see.
+Use the pitcher marked “Yuzu Tea”.
+Follow the cup guide to identify a clear cup with ice. If you can't tell
+whether the cup contains ice, ask a staff member before proceeding.
+Once confirmed, follow the pouring guide.
 ```
 
-The [catalog](x1_rua/skills.py) shows the model the name and description first. The model reads the instructions when it selects the skill. See [cup](skills/cup/SKILL.md) for an example with reference photos.
+The [catalog](x1_rua/skills.py) initially shows the agent each skill’s name and description. When a customer orders a number 7, the agent can read the café’s instructions, consult the reference photos in the [cup guide](skills/cup/SKILL.md), and follow the [pouring guide](skills/pour/SKILL.md).
+
+If the café switches to serving number 7 without ice, edit the recipe. As long as the existing tools support the required actions, there’s no need to change the controller or retrain the model.
 
 ## Documentation
 
