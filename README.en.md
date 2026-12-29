@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="#demos">Demos</a> ·
-  <a href="#features">Features</a> ·
+  <a href="#features">Comparison</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#setup">Requirements</a> ·
   <a href="#quickstart">Quickstart</a> ·
@@ -53,16 +53,25 @@ Each arm can start its grasp independently. To pour, both arms first reach their
 
 <a id="features"></a>
 
-## ✨ Features
+## ⚡ Fast-RUA vs. XR-RUA in motion
 
-| Capability | How it works |
-| --- | --- |
-| [Full-duplex interaction](x1_rua/agent/session.py) | A follow-up interrupts the current turn. The agent checks fresh observations and accounts for completed actions when it replans. |
-| [Live 3D perception](x1_rua/station/scene.py) | Camera and joint updates continue during inference and motion. SAM3 masks and LingBot-Depth estimates help track targets, held objects, and obstacles. |
-| [Streaming execution](x1_rua/agent/executor.py) | Eligible top-level expressions and assignments can run as soon as they arrive. Loops and branches wait for the full response. |
-| [Lookahead](x1_rua/agent/lookahead.py) | The model can draft the next turn during eligible synchronous motions. The executor can use the draft only after the current action returns successfully. |
-| [Asynchronous arms](#two-arms-one-scene) | Each arm has its own queue. Both use the same scene for planning. Tickets carry across turns, and a pour waits for both arms. |
-| [On-demand skills](#adding-domain-specific-skills) | The agent browses a catalog, then loads guides, reference photos, and parameters as needed. A café recipe can reuse the existing grasp and pour tools. |
+**What can the model do while the arms are moving?** In the synchronous [Fast-RUA](https://roboterax.github.io/Fast-RUA/) example on the left, the model submits a block of code and waits for its result before the next turn. On the right, XR-RUA can start executing as code streams in, update the 3D scene during motion, and draft the next step when conditions allow.
+
+<p align="center">
+  <a href="docs/media/xr-rua-comparison.en.svg"><img src="docs/media/xr-rua-comparison.en.svg" width="100%" alt="The synchronous Fast-RUA example alternates generation and execution. XR-RUA overlaps them, tracks objects continuously, plans each arm independently, and replans from live feedback when interrupted."></a>
+</p>
+
+> **Watch the right hand.** When the user changes the order from Sprite to Coke, the X1 keeps hold of the cup while its left arm returns the Sprite and picks up a Coke. [▶ Watch the switch at normal speed (1:52)](docs/demos/2/RUA-合剪.mp4)
+
+<details>
+<summary>Execution conditions and source code</summary>
+
+- **What can run early?** The [streaming executor](x1_rua/agent/executor.py) can submit complete top-level expressions and assignments. Loops and branches wait for the full response. Monitored calls require all arguments first.
+- **Can a draft move the arms?** [Lookahead](x1_rua/agent/lookahead.py) only drafts code. The foreground turn can use it after the synchronous motion succeeds and the context and scene checks pass.
+- **When do the arms synchronize?** [Each arm has its own queue](#two-arms-one-scene). The [coordinator](x1_rua/station/coordinator.py) checks both trajectories on a shared clock. A pour waits for both arms to reach their ready poses.
+- **What happens when the user changes the order?** The [session manager](x1_rua/agent/session.py) interrupts the turn. The agent checks the [latest scene](x1_rua/station/scene.py), replans, and [loads skills as needed](#adding-domain-specific-skills).
+
+</details>
 
 <a id="architecture"></a>
 

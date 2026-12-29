@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="#demos">实机演示</a> ·
-  <a href="#features">核心能力</a> ·
+  <a href="#features">执行对比</a> ·
   <a href="#architecture">系统架构</a> ·
   <a href="#setup">配置速查</a> ·
   <a href="#quickstart">快速开始</a> ·
@@ -53,16 +53,25 @@
 
 <a id="features"></a>
 
-## ✨ 六项核心能力
+## ⚡ Fast-RUA 与 XR-RUA 的执行对比
 
-| 能力 | 在一次任务中如何工作 |
-| --- | --- |
-| [全双工交互](x1_rua/agent/session.py) | 新消息打断当前轮次。智能体结合最新观测重新规划，保留已经完成且仍然有效的动作结果。 |
-| [实时三维感知](x1_rua/station/scene.py) | 推理和运动期间，相机与关节反馈持续更新。SAM3 分割目标，LingBot-Depth 补充深度，场景同时记录目标、持物和障碍。 |
-| [流式代码执行](x1_rua/agent/executor.py) | 满足流式执行条件时，完整的顶层表达式和赋值可以先执行。循环和条件分支等待整轮回复结束。 |
-| [提前推理](x1_rua/agent/lookahead.py) | 部分同步动作尚未结束时，模型可以先生成下一轮代码。当前动作正常返回后才可能采用这份代码。 |
-| [双臂异步调度](#moveit-2-双臂异步规划) | 两臂共享场景，分别排队、规划和执行。动作票据可跨轮查询，倾倒等协作动作在准备位同步。 |
-| [按需加载技能](#为垂类任务添加技能) | 模型先看目录，再按任务读取手册、参考图和参数。门店配方可以复用已有的抓取和倾倒工具。 |
+**机械臂还在动，模型能做什么？** 左侧以 [Fast-RUA](https://roboterax.github.io/Fast-RUA/) 的同步调用为例，模型提交整段代码，等执行结果返回后再开始下一轮。右侧的 XR-RUA 可以边生成边执行，运动期间持续更新三维场景，条件允许时提前起草下一步。
+
+<p align="center">
+  <a href="docs/media/xr-rua-comparison.zh.svg"><img src="docs/media/xr-rua-comparison.zh.svg" width="100%" alt="Fast-RUA 同步示例中推理与执行交替进行。XR-RUA 让代码生成和动作执行重叠，持续跟踪目标，双臂异步规划，收到新指令后按实测状态重规划。"></a>
+</p>
+
+> **真机回看**　用户把雪碧换成可乐时，观察右手的杯子。X1 保持右手持杯，左手放回雪碧再拿可乐。[▶ 查看中途改指令的原速视频（1:52）](docs/demos/2/RUA-合剪.mp4)
+
+<details>
+<summary>查看执行条件和源码</summary>
+
+- **什么时候能先执行？** [流式执行器](x1_rua/agent/executor.py)可以先提交完整的顶层表达式和赋值。循环和条件分支等待整轮回复结束，带监测的调用等待参数齐全。
+- **提前生成的代码会直接驱动机械臂吗？** [后台推理](x1_rua/agent/lookahead.py)只生成草稿。当前同步动作正常返回、上下文和场景通过复核后，前台才会采用草稿。
+- **两臂何时同步？** [左右臂独立排队](#moveit-2-双臂异步规划)，[轨迹协调器](x1_rua/station/coordinator.py)按统一时钟检查冲突。倾倒前，两臂都要到达准备位。
+- **执行中如何改指令？** [会话管理器](x1_rua/agent/session.py)中断当前轮次，模型结合[最新场景](x1_rua/station/scene.py)重新决策，再[按需读取技能](#为垂类任务添加技能)。
+
+</details>
 
 <a id="architecture"></a>
 
